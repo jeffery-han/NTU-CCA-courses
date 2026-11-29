@@ -411,6 +411,39 @@ Physical check: a constant acceleration \(u\) held for \(T\) gives speed \(uT\) 
 <h3>S2. Transfer function, poles, state recursion <span class="badge ref">Refresh</span></h3>
 <div class="formula">\[G(z)=\mathbf C(z\mathbf I-\mathbf\Phi)^{-1}\mathbf\Theta+D,\qquad \text{poles}=\text{roots of }\det(z\mathbf I-\mathbf\Phi),\qquad \mathbf x(k)=\mathbf\Phi^k\mathbf x(0)+\sum_{j=0}^{k-1}\mathbf\Phi^{k-1-j}\mathbf\Theta u(j).\]</div>
 <p>Discrete poles are \(e^{s_iT}\). Two quick checks for any \(G(z)\) you derive: its poles are those numbers, and \(G(1)\) equals the continuous DC gain.</p>
+<details class="start"><summary>Start here: where \(G(z)\), the poles, the \(G(1)\) check and the recursion come from</summary>
+<p><b>Picture.</b> Everything on this card is one equation used in three ways: transform it (gives \(G(z)\) and the poles), set it to steady state (gives \(G(1)\)), or unroll it step by step (gives the recursion). Lee's version is on <a class="cite" href="../../resources/lph-lecture-01-discrete-state-space-models.pdf#page=21" data-pages="lph-lecture-01-discrete-state-space-models:21-28">Lect 1 pp. 21&ndash;28</a>; the derivations below are my own working.</p>
+<div class="tbl-wrap"><table class="sym"><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>\(\mathbf\Phi,\mathbf\Theta\)</td><td>one-period drift and input matrices from S1</td></tr>
+<tr><td>\(z\)</td><td>the \(z\)-transform variable; multiplying by \(z\) means "advance one step"</td></tr>
+<tr><td>\(\mathbf x(0)\)</td><td>the starting state; transfer functions assume it is \(\mathbf 0\)</td></tr>
+<tr><td>\(s_i\)</td><td>continuous poles, the eigenvalues of \(\mathbf A\)</td></tr>
+</tbody></table></div>
+<p><b>Base.</b> \(\mathbf x(k+1)=\mathbf\Phi\mathbf x(k)+\mathbf\Theta u(k),\quad y(k)=\mathbf C\mathbf x(k)+Du(k)\).</p>
+<p><b>Derived 1: \(G(z)\).</b></p>
+<ol>
+<li>Take the \(z\)-transform with \(\mathbf x(0)=\mathbf 0\): \(z\mathbf X=\mathbf\Phi\mathbf X+\mathbf\Theta U\).</li>
+<li>Collect \(\mathbf X\): \((z\mathbf I-\mathbf\Phi)\mathbf X=\mathbf\Theta U\), so \(\mathbf X=(z\mathbf I-\mathbf\Phi)^{-1}\mathbf\Theta U\). (We write \(z\mathbf I\), not \(z\), because \(\mathbf\Phi\) is a matrix.)</li>
+<li>Insert into \(Y=\mathbf C\mathbf X+DU\): \(G(z)=Y/U=\mathbf C(z\mathbf I-\mathbf\Phi)^{-1}\mathbf\Theta+D\).</li>
+</ol>
+<p><b>Derived 2: poles.</b> \((z\mathbf I-\mathbf\Phi)^{-1}=\operatorname{adj}(z\mathbf I-\mathbf\Phi)/\det(z\mathbf I-\mathbf\Phi)\). The determinant sits in the denominator, so \(G(z)\) blows up exactly where \(\det(z\mathbf I-\mathbf\Phi)=0\): the eigenvalues of \(\mathbf\Phi\).</p>
+<p><b>Derived 3: \(e^{s_iT}\).</b> \(\mathbf\Phi=e^{\mathbf AT}\), and the eigenvalues of \(e^{\mathbf AT}\) are \(e^{\lambda T}\) for each eigenvalue \(\lambda=s_i\) of \(\mathbf A\). So a check on any \(G(z)\) is that its poles equal \(e^{s_iT}\). Stability maps too: \(\operatorname{Re}s_i\lt0\) gives \(|e^{s_iT}|\lt1\).</p>
+<p><b>Derived 4: \(G(1)\) is the DC gain.</b> A constant input makes the state settle, \(\mathbf x=\mathbf\Phi\mathbf x+\mathbf\Theta u\), so \(\mathbf x=(\mathbf I-\mathbf\Phi)^{-1}\mathbf\Theta u\): that is \(G\) at \(z=1\). Now use \(\mathbf\Theta=\mathbf A^{-1}(\mathbf\Phi-\mathbf I)\mathbf B\) (it follows from \(\int_0^Te^{\mathbf A\sigma}d\sigma=\mathbf A^{-1}(e^{\mathbf AT}-\mathbf I)\), valid when \(\mathbf A\) is invertible):
+\[(\mathbf I-\mathbf\Phi)^{-1}\mathbf\Theta=(\mathbf I-\mathbf\Phi)^{-1}\mathbf A^{-1}(\mathbf\Phi-\mathbf I)\mathbf B=-\mathbf A^{-1}\mathbf B,\quad\text{so}\quad G(1)=-\mathbf C\mathbf A^{-1}\mathbf B+D=G_{\text{cont}}(0).\]
+If \(\mathbf A\) has a zero eigenvalue (an integrator), \(G(1)\) is infinite, as for the double integrator below.</p>
+<p><b>Derived 5: the recursion.</b> Unroll the base equation:</p>
+<ul>
+<li>\(\mathbf x(1)=\mathbf\Phi\mathbf x(0)+\mathbf\Theta u(0)\)</li>
+<li>\(\mathbf x(2)=\mathbf\Phi\mathbf x(1)+\mathbf\Theta u(1)=\mathbf\Phi^2\mathbf x(0)+\mathbf\Phi\mathbf\Theta u(0)+\mathbf\Theta u(1)\)</li>
+</ul>
+<p>The input at step \(j\) is multiplied by \(\mathbf\Phi\) once for each later step, \(k-1-j\) times, which is the sum on the card.</p>
+<p><b>Why the example is controllability.</b> Setting \(\mathbf x(2)=\mathbf 0\) gives \([\mathbf\Theta\ \ \mathbf\Phi\mathbf\Theta]\begin{bmatrix}u(1)\\u(0)\end{bmatrix}=-\mathbf\Phi^2\mathbf x(0)\). A square linear system has a solution for every \(\mathbf x(0)\) exactly when its matrix is non-singular, and that matrix is the controllability matrix.</p>
+<p><b>Worked example (the check below).</b> Double integrator, \(T=0.5\): \(\mathbf\Phi=\begin{bmatrix}1&0.5\\0&1\end{bmatrix}\), \(\mathbf\Theta=\begin{bmatrix}0.125\\0.5\end{bmatrix}\), \(\mathbf C=[1\ \ 0]\), \(\mathbf x(0)=\mathbf 0\), \(u(0)=u(1)=1\).
+\[\mathbf x(1)=\mathbf\Theta=\begin{bmatrix}0.125\\0.5\end{bmatrix},\qquad \mathbf x(2)=\mathbf\Phi\mathbf x(1)+\mathbf\Theta=\begin{bmatrix}0.125+0.25\\0.5\end{bmatrix}+\begin{bmatrix}0.125\\0.5\end{bmatrix}=\begin{bmatrix}0.5\\1\end{bmatrix}.\]
+Physical check: acceleration \(1\) for \(1\) s gives distance \(\tfrac12\cdot1\cdot1^2=0.5\) and speed \(1\). Both match.</p>
+<p><b>Self-check.</b> Same system, same inputs, but \(u(1)=-1\). Find \(\mathbf x(2)\).</p>
+<details><summary>Answer</summary><p>\(\mathbf x(1)=[0.125;\ 0.5]\), then \(\mathbf\Phi\mathbf x(1)=[0.375;\ 0.5]\) and \(\mathbf\Theta u(1)=[-0.125;\ -0.5]\), so \(\mathbf x(2)=[0.25;\ 0]\). Physically: accelerate for \(0.5\) s, brake for \(0.5\) s, ending at rest after \(0.25\) m.</p></details>
+</details>
 <div class="ex"><p><b>Example.</b> "Find \(u(0),u(1)\) so that \(\mathbf x(2)=\mathbf 0\)": write \(\mathbf 0=\mathbf\Phi^2\mathbf x(0)+\mathbf\Phi\mathbf\Theta u(0)+\mathbf\Theta u(1)\) and solve the \(2\times2\) system. It is solvable exactly when \([\mathbf\Theta\ \ \mathbf\Phi\mathbf\Theta]\) is non-singular: controllability.</p></div>
 <div class="refs"><b>References:</b> <a class="cite" href="../../resources/lph-lecture-01-discrete-state-space-models.pdf#page=21" data-pages="lph-lecture-01-discrete-state-space-models:21-28">Lee Lect 1 pp. 21&ndash;28 (transfer function, poles, state transition equation)</a></div>
 <div class="chk">Double integrator, \(T=0.5\), \(\mathbf x(0)=\mathbf 0\), \(u(0)=u(1)=1\): \(y(2)=x_1(2)=\) <input aria-label="y(2)"> <button class="btn">check</button><span class="fb"></span></div>
