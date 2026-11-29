@@ -65,6 +65,7 @@ Wrong paths: Z{G(s)} without the hold (gives (z−1)-free answer with wrong nume
 - **R2 (E1-3).**  x(t) = t for 0 ≤ t < 1.5, 1.5 for t ≥ 1.5, T = 0.5: samples 0, 0.5, 1, 1.5, 1.5, …  X = 0.5z⁻¹ + z⁻² + 1.5z⁻²/(z − 1) = **0.5(z² + z + 1)/(z²(z − 1))**; FVT → 1.5 ✓.
 - **R3 (E1-4).**  Yₐ = 3z/(z−1)²: FVT not allowed, yₐ = 3k → ∞.  Y_b = z²/((z−1)(z+1)): FVT not allowed (pole at −1), y_b = 0.5 + 0.5(−1)ᵏ = 1, 0, 1, 0, … no limit.
 - **R4 (E1-2).**  G(s) = 2/((s+1)(s+3)), ZOH, T = ln 2: G/s = (2/3)/s − 1/(s+1) + (1/3)/(s+3); **G_ZAS = (5/24)(z + 0.4)/((z − 0.5)(z − 0.125))**; checks G_ZAS(1) = 2/3 = G(0), leading 5/24 = 2/3 − 1/2 + 1/24.
+- **R6 (E2-1…E2-4, after E2 = 20/25 on 2026-11-29).**  G(z) = 0.2(z + 0.5)/((z − 1)(z − 0.6)), T = 0.05 s.  (a) C = K: z² + (0.2K − 1.6)z + (0.6 + 0.1K); at the limit a₂ = 1 (K = 4): z² − 0.8z + 1 → cos θ = 0.4, θ = 1.1593 rad, **ω = 23.19 rad/s**; K = 2: Kv = lim (z − 1)·2G/(Tz) = 2·0.2·1.5/(0.4·0.05) = 30, **ramp error 1/30 = 0.0333**.  (b) G_cl = K(z + 0.5)/z², K = 1/1.5 = 2/3; 1 − G_cl = (z − 1)(z + 1/3)/z² → **C = (10/3)(z − 0.6)/(z + 1/3)**; U = (10/3)(1 − 0.6z⁻¹) → **u = 3.333, −2, 0, 0, …**; Y = G_cl R → **y = 0, 0.667, 1, 1, …**, settles in 2 samples.  (b) minimal-time version: C = (z − 0.6)/(0.2(z + 0.5)) = 5(z − 0.6)/(z + 0.5), U = 5(z − 0.6)/(z + 0.5) = 5 − 5.5/(z + 0.5): **u(0) = 5**, u(k) = −5.5(−0.5)^{k−1} for k ≥ 1 → u = 5, −5.5, 2.75, … (rings, so y ripples between samples).
 
 ---
 

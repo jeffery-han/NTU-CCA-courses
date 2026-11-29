@@ -26,6 +26,15 @@ E1 sat 2026-11-28: 16.5/25 (`final-primer-e1-attempt-2026-11-28-marked.md`).  Re
 | E1-4 | 1 | E1(b) Y₂ = z/(z−1)² behaviour | y₂ = k·1^(k−1), "lim = 1" | 1^(k−1) = 1 but the factor k grows: y₂ = k → ∞ | A double pole at z = 1 is a ramp; a pole at −1 is a non-decaying ±1 oscillation; neither has a limit | R3 open |
 | E1-5 | (R1′) | Unit step written z/(1−z); failed check not acted on (2nd time) | (z² − 0.75z + 0.125)Y = z²/(1−z) → y(k) = −8/3 − (4/3)0.25ᵏ + 4(0.5)ᵏ; check gave y(2) = −7/4 against recursion 1.75, left as is | Step is 1/(1−z⁻¹) = z/(z−1); writing 1 − z for 1 − z⁻¹ flips the sign (same mix-up as E1-3) | Convert z⁻¹ form by multiplying top and bottom by z: 1/(1−az⁻¹) = z/(z−a), never 1−z.  A check that disagrees means stop: same size, wrong sign → look for a sign slip in X | R5 open |
 
+E2 sat 2026-11-29: 20.0/25 (`final-primer-e2-attempt-2026-11-29-marked.md`).  C1 progress: conditions and K = 1/1.8 now right; C(z), u, y not reached → still open (retry R6).  C3/C4/C6 (bilinear, standard programming) and C5/C7 (Jury, type) were all right in E2(a), (c).
+
+| # | Marks lost | Item | What was written | Why wrong | Rule | Retry |
+|---|---|---|---|---|---|---|
+| E2-4 | 3 | E2(b)(ii) C(z), u, y (= C1, concept + technique) | expanded G_cl/[G(1−G_cl)] in mixed z and z⁻¹, 1 − 0.566z⁻¹; "just too much…" | 1 − G_cl was never factored: it must contain (z − 1), which cancels the plant pole and collapses C | Write G_cl = K(z+b)/zⁿ, so 1 − G_cl = (zⁿ − K(z+b))/zⁿ; divide out the known root (z − 1) → C = G_cl/[G(1−G_cl)] shrinks to a ratio of two first-order terms.  Then U = G_cl R/G, Y = G_cl R | R6 open |
+| E2-1 | 1 | E2(a)(ii) ω at the stability limit (blank) | "K = 3.75, ω = ?" | Did not know that a₂ = 1 puts the roots on the circle at e^{±jθ} | At the Jury limit |a₂| = a₀: roots e^{±jθ}, 2cos θ = −a₁, ω = θ/T (rad/s) | R6 open |
+| E2-2 | ½ | E2(a)(iii) ramp error (slip) | numerator 0.18/0.3 → Kv = 6 → 0.167 | K = 2 dropped in 0.2(z+0.8) at z = 1: 0.36 not 0.18 | Plug the actual K into 1 + CG before taking the limit; sanity: higher K, smaller error | R6 open |
+| E2-3 | ½ | E2(b)(i) u(0) (slip) | u(0) = 10 − 7/(−0.8) = 18.75 | Row 19 (a^{k−1}) holds for k ≥ 1 only; at k = 0 that term is zero, so u(0) = 10 | Initial value: u(0) = lim z→∞ U(z) = 10; apply a^{k−1} rows from k = 1 | R6 open |
+
 ## Mock B
 
 Not yet sat.
