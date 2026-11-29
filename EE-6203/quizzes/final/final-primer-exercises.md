@@ -105,7 +105,7 @@ D(z) = (20(z − 1) + 2(z + 1)) / (20(z − 1) + 10(z + 1)) = (22z − 18)/(30z 
   **D(z) = 0.7333(z − 0.8182)/(z − 0.3333) = 0.7333(1 − 0.8182z⁻¹)/(1 − 0.3333z⁻¹).**  [1]
 DC: D(1) = 4/20 = 0.2 = D(s = 0) = 2/10 ✓ (bilinear keeps DC gain).  [1]
 
-**(ii) 3.**  **m(k) = e(k) + 0.3333 m(k − 1),  u(k) = 0.7333 m(k) − 0.6 m(k − 1).**  [2]
+**(ii) 3.**  **h(k) = e(k) + 0.3333 h(k − 1),  u(k) = 0.7333 h(k) − 0.6 h(k − 1).**  [2]
 **One delay** (standard: n = 1); direct programming needs n + m = **2**.  [1]
 
 Wrong paths: not dividing by 30 (leading coefficient) before reading the difference equation; sign of the 0.3333 term flipped; 2 delays for standard.

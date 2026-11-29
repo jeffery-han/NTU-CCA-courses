@@ -193,7 +193,7 @@ has(r4(Kr), '5.556(z − 0.7)/(z + 0.4444)', '5.556, −3.889, 0, 0')
 c = 2 / 0.1
 nz, nc, dz, dc = c + 2, -c + 2, c + 10, -c + 10
 assert (nz, nc, dz, dc) == (22, -18, 30, -10)
-has(r4(nz / dz), r4(-nc / nz), r4(-dc / dz), '0.6 m(k − 1)'); assert abs(nz / dz * (-nc / nz) - 0.6) < 1e-12
+has(r4(nz / dz), r4(-nc / nz), r4(-dc / dz), '0.6 h(k − 1)'); assert abs(nz / dz * (-nc / nz) - 0.6) < 1e-12
 assert abs((nz + nc) / (dz + dc) - 0.2) < 1e-12
 # E3
 T = 0.2; e2 = exp(-2 * T)

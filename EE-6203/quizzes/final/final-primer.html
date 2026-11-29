@@ -323,7 +323,7 @@ Type = number of poles of \(CG\) at \(z=1\). \(K_p=\lim_{z\to1}CG\), \(K_v=\lim_
 <tr><td>\(z^{-1}\)</td><td>one-sample delay: \(z^{-1}E(z)\leftrightarrow e(k-1)\)</td></tr>
 <tr><td>\(b_0,\dots,b_m\)</td><td>numerator coefficients; \(m\) = numerator degree</td></tr>
 <tr><td>\(a_1,\dots,a_n\)</td><td>denominator coefficients after the leading 1; \(n\) = denominator degree, \(n\ge m\) for causality</td></tr>
-<tr><td>\(h(k)\)</td><td>an internal signal used only by standard programming (the card's example calls it \(m(k)\); it is not the degree \(m\))</td></tr>
+<tr><td>\(h(k)\)</td><td>an internal signal used only by standard programming (the slides' \(H(z)\), p. 108; older pages call it \(m(k)\), which is not the degree \(m\))</td></tr>
 </tbody></table></div>
 <p><b>Base: the general form</b> (<a class="cite" href="../../resources/lecture-notes-chapters-05-06.pdf#page=104" data-pages="lecture-notes-chapters-05-06:104-104">p. 104, eq. 6.1</a>): \(D(z)=\dfrac{U(z)}{E(z)}=\dfrac{b_0+b_1z^{-1}+\dots+b_mz^{-m}}{1+a_1z^{-1}+\dots+a_nz^{-n}}\). Why "leading coefficient 1": then the \(u(k)\) term stands alone and the equation directly says "new \(u(k)\) = …". If the denominator starts with 2, divide everything by 2 first.</p>
 <p><b>Derived: direct programming</b> (<a class="cite" href="../../resources/lecture-notes-chapters-05-06.pdf#page=105" data-pages="lecture-notes-chapters-05-06:105-107">pp. 105&ndash;107</a>). Cross-multiply: \((1+a_1z^{-1}+\dots)U=(b_0+b_1z^{-1}+\dots)E\). Move the \(a\) terms right (their signs flip) and read \(z^{-i}\) as "\(i\) samples ago":
@@ -338,7 +338,7 @@ Both lines use the <em>same</em> past values \(h(k-1),\dots\), so one chain of s
 <p><b>Self-check.</b> \(D(z)=\dfrac{6z^2-3z}{2z^2-z+0.12}\). Write the standard-programming equations, count the delays for standard and for direct, and find \(u(0),u(1),u(2)\) for a unit step \(e\).</p>
 <details><summary>Answer</summary><p>Divide by \(2z^2\): \(D=\dfrac{3-1.5z^{-1}}{1-0.5z^{-1}+0.06z^{-2}}\), so \(n=2\), \(m=1\). Standard: \(h(k)=e(k)+0.5h(k-1)-0.06h(k-2)\), \(u(k)=3h(k)-1.5h(k-1)\): 2 delays (direct needs \(2+1=3\)). Step: \(h=1,\ 1.5,\ 1.69\), so \(u=3,\ 3,\ 2.82\). Direct \(u(k)=0.5u(k-1)-0.06u(k-2)+3e(k)-1.5e(k-1)\) gives the same.</p></details>
 </details>
-<div class="ex"><p><b>Example.</b> \(D(z)=\dfrac{2(1-0.5z^{-1})}{1-0.2z^{-1}}\), standard: \(m(k)=e(k)+0.2m(k-1)\), \(u(k)=2[m(k)-0.5m(k-1)]\). One delay.</p></div>
+<div class="ex"><p><b>Example.</b> \(D(z)=\dfrac{2(1-0.5z^{-1})}{1-0.2z^{-1}}\), standard: \(h(k)=e(k)+0.2h(k-1)\), \(u(k)=2[h(k)-0.5h(k-1)]\). One delay, \(h(k-1)\).</p></div>
 <div class="pit"><b>Pitfalls (Quiz 3 Mock D).</b> Divide by the leading coefficient before reading off the difference equation; the denominator signs flip when moved to the right-hand side.</div>
 <div class="refs"><b>References:</b> <a class="cite" href="../../resources/lecture-notes-chapters-05-06.pdf#page=14" data-pages="lecture-notes-chapters-05-06:14-20">Wen Ch 5 pp. 14&ndash;20 (pole-zero matching, Examples 5.2&ndash;5.3)</a> &middot; <a class="cite" href="../../resources/lecture-notes-chapters-05-06.pdf#page=104" data-pages="lecture-notes-chapters-05-06:104-110">Ch 6 pp. 104&ndash;110 (direct and standard programming)</a> &middot; bilinear and series programming: <a href="../quiz-03/quiz-03-primer.html">Quiz 3 primer</a></div>
 <div class="chk">\(D(s)=\dfrac{2(s+1)}{s+4}\), \(T=0.5\) s, pole-zero matched with DC gain kept: \(\alpha=\) <input aria-label="alpha"> <button class="btn">check</button><span class="fb"></span></div>
