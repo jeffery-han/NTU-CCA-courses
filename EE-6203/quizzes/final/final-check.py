@@ -49,6 +49,22 @@ for k in range(1, 4): u.append(exp(-0.5) * u[-1] + al)
 assert [round(v, 3) for v in u] == [0, 0.393, 0.632, 0.777] and all(abs(u[k] - (1 - exp(-0.5 * k))) < 1e-12 for k in range(4))
 # P1 self-check: D(s) = 6/((s+2)(s+3)), T = 0.2, one (z+1): alpha = (1-e^-0.4)(1-e^-0.6)/2
 assert round((1 - exp(-0.4)) * (1 - exp(-0.6)) / 2, 4) == 0.0744
+# P1 programming start-here: direct (n+m delays) and standard (n delays) give the same u
+def prog_direct(a, b, e):
+    u = []
+    for k in range(len(e)):
+        u.append(sum(b[i] * e[k - i] for i in range(len(b)) if k >= i) - sum(a[i - 1] * u[k - i] for i in range(1, len(a) + 1) if k >= i))
+    return u
+def prog_standard(a, b, e):
+    h, u = [], []
+    for k in range(len(e)):
+        h.append(e[k] - sum(a[i - 1] * h[k - i] for i in range(1, len(a) + 1) if k >= i))
+        u.append(sum(b[i] * h[k - i] for i in range(len(b)) if k >= i))
+    return h, u
+for a_, b_, hh, uu_ in (([-0.2], [2, -1], [1, 1.2, 1.24], [2, 1.4, 1.28]), ([-0.5, 0.06], [3, -1.5], [1, 1.5, 1.69], [3, 3, 2.82])):
+    h_, u_ = prog_standard(a_, b_, [1] * 3)
+    assert all(abs(x - y) < 1e-12 for x, y in zip(u_, prog_direct(a_, b_, [1] * 3)))
+    assert [round(v, 2) for v in h_] == hh and [round(v, 2) for v in u_] == uu_, (h_, u_)
 # S1: double integrator T = 0.5: Theta = [T^2/2, T]
 T = F(1, 2)
 A = [[F(1), T], [F(0), F(1)]]; B = [[T * T / 2], [T]]
