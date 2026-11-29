@@ -372,6 +372,33 @@ Both lines use the <em>same</em> past values \(h(k-1),\dots\), so one chain of s
 <p>With a zero-order hold, the input is constant over each period, so the exact discrete model is</p>
 <div class="formula">\[\mathbf x(k+1)=\mathbf\Phi\mathbf x(k)+\mathbf\Theta u(k),\qquad \mathbf\Phi=e^{\mathbf AT}=\mathcal L^{-1}\!\left[(s\mathbf I-\mathbf A)^{-1}\right]_{t=T},\qquad \mathbf\Theta=\int_0^T e^{\mathbf A\tau}\,d\tau\,\mathbf B,\]
 and \(\mathbf C,\mathbf D\) are unchanged.</div>
+<details class="start"><summary>Start here: where \(\mathbf\Phi\) and \(\mathbf\Theta\) come from, and why \(\mathbf\Theta\ne T\mathbf B\)</summary>
+<p><b>Picture.</b> The plant runs continuously, \(\dot{\mathbf x}=\mathbf A\mathbf x+\mathbf B u\), but the computer only touches it at \(t=0,T,2T,\dots\). The zero-order hold keeps \(u\) constant between touches. So one period is a self-contained problem: start at \(\mathbf x(k)\), hold \(u(k)\) for \(T\) seconds, land at \(\mathbf x(k+1)\). \(\mathbf\Phi\) and \(\mathbf\Theta\) are the two numbers-in-a-matrix that describe that one hop (<a class="cite" href="../../resources/lph-lecture-01-discrete-state-space-models.pdf#page=16" data-pages="lph-lecture-01-discrete-state-space-models:16-20">Lee Lect 1 pp. 16&ndash;20</a>).</p>
+<div class="tbl-wrap"><table class="sym"><thead><tr><th>Symbol</th><th>Meaning</th><th>Who sets it</th></tr></thead><tbody>
+<tr><td>\(\mathbf A,\mathbf B\)</td><td>continuous plant matrices</td><td>given (from the ODE or circuit)</td></tr>
+<tr><td>\(T\)</td><td>sampling period</td><td>given</td></tr>
+<tr><td>\(\mathbf x(k)\)</td><td>state at time \(kT\)</td><td>the recursion computes it</td></tr>
+<tr><td>\(u(k)\)</td><td>input held on \(kT\le t<(k+1)T\)</td><td>the controller</td></tr>
+<tr><td>\(\mathbf\Phi\)</td><td>how the state drifts <em>alone</em> for one period</td><td>you compute it</td></tr>
+<tr><td>\(\mathbf\Theta\)</td><td>effect of one held input value, after it is carried through the drift</td><td>you compute it</td></tr>
+</tbody></table></div>
+<p><b>Base: the continuous solution.</b> \(\mathbf x(t)=e^{\mathbf A(t-t_0)}\mathbf x(t_0)+\displaystyle\int_{t_0}^{t}e^{\mathbf A(t-\tau)}\mathbf B u(\tau)\,d\tau\). Why (my own derivation, scalar case \(\dot x=ax+bu\)): multiply by \(e^{-at}\), so \(\tfrac{d}{dt}\big(e^{-at}x\big)=e^{-at}bu\); integrate from \(t_0\) to \(t\) and multiply back by \(e^{at}\). The matrix case is identical because \(\tfrac{d}{dt}e^{\mathbf At}=\mathbf Ae^{\mathbf At}\). First term: the state drifting alone. Second term: every input so far, each carried forward to time \(t\) by \(e^{\mathbf A(t-\tau)}\).</p>
+<p><b>Derived: \(\mathbf\Phi\) and \(\mathbf\Theta\).</b></p>
+<ol>
+<li>One period: \(t_0=kT\), \(t=kT+T\), so \(\mathbf x(t_0)=\mathbf x(k)\) and \(\mathbf x(t)=\mathbf x(k+1)\).</li>
+<li>The hold makes \(u(\tau)=u(k)\) constant on this interval, so it leaves the integral: \(\mathbf x(k+1)=e^{\mathbf AT}\mathbf x(k)+\Big[\displaystyle\int_{kT}^{kT+T}e^{\mathbf A(kT+T-\tau)}d\tau\Big]\mathbf B\,u(k)\).</li>
+<li>Substitute \(\sigma=kT+T-\tau\) (time left until the end of the period). The bracket becomes \(\displaystyle\int_0^T e^{\mathbf A\sigma}d\sigma\), which does not depend on \(k\).</li>
+</ol>
+<p>Reading off: \(\mathbf\Phi=e^{\mathbf AT}\) and \(\mathbf\Theta=\Big(\displaystyle\int_0^T e^{\mathbf A\sigma}d\sigma\Big)\mathbf B\). \(\mathbf C,\mathbf D\) do not change because \(\mathbf y=\mathbf C\mathbf x+\mathbf D u\) has no dynamics: it holds at the sampling instants as it is.</p>
+<p><b>Why \(\mathbf\Theta\ne T\mathbf B\).</b> \(T\mathbf B\) would be right only if \(e^{\mathbf A\sigma}=\mathbf I\), i.e. \(\mathbf A=\mathbf 0\). Otherwise the state keeps moving under \(\mathbf A\) while the input acts, and input applied early in the period is itself carried forward. When \(\mathbf A=\mathbf 0\) the drift vanishes, \(\mathbf\Phi=\mathbf I\), and \(\mathbf\Theta\) collapses to \(T\mathbf B\).</p>
+<p><b>Worked example</b> (\(\ddot y=u\), \(x_1=y\), \(x_2=\dot y\)). \(\mathbf A=\begin{bmatrix}0&1\\0&0\end{bmatrix}\), \(\mathbf B=\begin{bmatrix}0\\1\end{bmatrix}\). Find \(e^{\mathbf At}\) with the table: \(s\mathbf I-\mathbf A=\begin{bmatrix}s&-1\\0&s\end{bmatrix}\), so \((s\mathbf I-\mathbf A)^{-1}=\begin{bmatrix}1/s&1/s^2\\0&1/s\end{bmatrix}\). Row 3 turns \(1/s\) into \(1\) and row 5 turns \(1/s^2\) into \(t\): \(e^{\mathbf At}=\begin{bmatrix}1&t\\0&1\end{bmatrix}\). (Check: \(\mathbf A^2=\mathbf 0\), so the series stops at \(\mathbf I+\mathbf At\).) Then \(\mathbf\Phi=\begin{bmatrix}1&T\\0&1\end{bmatrix}\) and
+\[\mathbf\Theta=\int_0^T\begin{bmatrix}1&\sigma\\0&1\end{bmatrix}d\sigma\begin{bmatrix}0\\1\end{bmatrix}=\begin{bmatrix}T&T^2/2\\0&T\end{bmatrix}\begin{bmatrix}0\\1\end{bmatrix}=\begin{bmatrix}T^2/2\\T\end{bmatrix}.\]
+Physical check: a constant acceleration \(u\) held for \(T\) gives speed \(uT\) (\(\Theta_2\)) and distance \(\tfrac12uT^2\) (\(\Theta_1\)). \(T\mathbf B=[0;\ T]\) would say the position does not move at all.</p>
+<p><b>Scalar case (rows 4 and 8).</b> \(\dot x=-ax+bu\): \(\Phi=e^{-aT}\) (row 4) and \(\Theta=\dfrac ba\big(1-e^{-aT}\big)\) (row 8, since \(\int_0^Te^{-a\sigma}d\sigma=\tfrac1a(1-e^{-aT})\)). "Give the final numbers" means evaluating these: for \(a=1\), \(T=0.1\), \(\Phi=0.9048\) and \(\Theta=0.0952\,b\), while \(T b=0.1\,b\) is close but not exact.</p>
+<p><b>Method to remember:</b> \((s\mathbf I-\mathbf A)^{-1}\) → inverse Laplace with the table → \(e^{\mathbf At}\) → \(\mathbf\Phi\) is \(t=T\), \(\mathbf\Theta\) is \(\int_0^T\) of it, times \(\mathbf B\).</p>
+<p><b>Self-check.</b> \(\dot x=-2x+4u\), \(T=0.5\). Find \(\Phi\) and \(\Theta\) as numbers.</p>
+<details><summary>Answer</summary><p>\(\Phi=e^{-2(0.5)}=e^{-1}=0.3679\). \(\Theta=\dfrac42\big(1-e^{-1}\big)=2(0.6321)=1.2642\), not \(Tb=2\).</p></details>
+</details>
 <p>Modelling first: from an ODE, choose \(x_1=y\), \(x_2=\dot y\); from a circuit, the capacitor voltages and inductor currents (Lee's RLC and servo-motor examples).</p>
 <div class="ex"><p><b>Example.</b> \(\ddot y=u\): \(\mathbf A=\begin{bmatrix}0&1\\0&0\end{bmatrix}\), \(e^{\mathbf At}=\begin{bmatrix}1&t\\0&1\end{bmatrix}\), \(\mathbf\Phi=\begin{bmatrix}1&T\\0&1\end{bmatrix}\), \(\mathbf\Theta=\begin{bmatrix}T^2/2\\T\end{bmatrix}\).</p></div>
 <div class="pit"><b>Pitfall.</b> Lee's Week 5 remark: give the final numbers, do not stop at \(e^{-0.1}\). \(\mathbf\Theta\ne T\mathbf B\).</div>
