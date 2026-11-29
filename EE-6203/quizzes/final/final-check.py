@@ -42,6 +42,13 @@ for k in range(10):
 assert abs(yy[1] - 0.625) < 1e-12 and all(abs(v - 1) < 1e-12 for v in yy[2:]), yy
 # P1: D(s) = 2(s+1)/(s+4), T = 0.5, D(0) = 0.5
 got['pz'] = 0.5 * (1 - exp(-2)) / (1 - exp(-0.5))
+# P1 start-here: D(s) = 5/(s+5), T = 0.1 -> alpha = 1 - e^-0.5; u(k) = 0.6065 u(k-1) + 0.3935 e(k-1) samples 1 - e^{-5t}
+al = 1 - exp(-0.5); assert round(al, 4) == 0.3935
+u = [0.0]
+for k in range(1, 4): u.append(exp(-0.5) * u[-1] + al)
+assert [round(v, 3) for v in u] == [0, 0.393, 0.632, 0.777] and all(abs(u[k] - (1 - exp(-0.5 * k))) < 1e-12 for k in range(4))
+# P1 self-check: D(s) = 6/((s+2)(s+3)), T = 0.2, one (z+1): alpha = (1-e^-0.4)(1-e^-0.6)/2
+assert round((1 - exp(-0.4)) * (1 - exp(-0.6)) / 2, 4) == 0.0744
 # S1: double integrator T = 0.5: Theta = [T^2/2, T]
 T = F(1, 2)
 A = [[F(1), T], [F(0), F(1)]]; B = [[T * T / 2], [T]]
