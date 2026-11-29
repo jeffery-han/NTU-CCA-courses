@@ -248,6 +248,32 @@ Type = number of poles of \(CG\) at \(z=1\). \(K_p=\lim_{z\to1}CG\), \(K_v=\lim_
 <h3>D1. Direct design: deadbeat and ripple-free <span class="badge focus">Exam focus &middot; open mistake</span><span class="tag">recalled in 5 of 5 papers 2019&ndash;2023</span></h3>
 <p>You choose the closed loop \(G_{cl}(z)\) you want, then the controller follows from \(G_{cl}=\dfrac{CG}{1+CG}\):</p>
 <div class="formula">\[C(z)=\frac{G_{cl}(z)}{G(z)\,[1-G_{cl}(z)]},\qquad U(z)=\frac{G_{cl}(z)}{G(z)}R(z),\qquad Y(z)=G_{cl}(z)R(z).\]</div>
+<details class="start"><summary>Start here: what the three formulas mean and where they come from</summary>
+<p><b>Picture.</b> Normal design goes "pick a controller \(C\), then see what the loop does". Direct design runs it backwards: first write down the loop behaviour you want, \(G_{cl}(z)\) (for example "output = reference, one sample late"), then solve for the \(C\) that produces it. The loop is the usual one: \(E=R-Y\) goes into \(C\), \(C\) makes the control \(U\), and the plant \(G\) (the slides call it \(G_{ZAS}\)) turns \(U\) into \(Y\) (<a class="cite" href="../../resources/lecture-notes-chapters-05-06.pdf#page=49" data-pages="lecture-notes-chapters-05-06:49-51">Wen Ch 5 p. 49, eq. 5.11</a>).</p>
+<div class="tbl-wrap"><table class="sym"><thead><tr><th>Symbol</th><th>Meaning</th><th>Who sets it</th></tr></thead><tbody>
+<tr><td>\(G(z)\)</td><td>plant with ZOH, input \(U\) to output \(Y\)</td><td>given</td></tr>
+<tr><td>\(G_{cl}(z)\)</td><td>closed loop you want, \(R\) to \(Y\)</td><td>you choose it</td></tr>
+<tr><td>\(C(z)\)</td><td>controller, \(E\) to \(U\)</td><td>computed from \(G_{cl}\)</td></tr>
+<tr><td>\(R,\ U,\ Y\)</td><td>reference, control samples, output samples</td><td>\(R\) given; \(U,Y\) result</td></tr>
+</tbody></table></div>
+<p><b>Derivations</b> (one base equation, \(G_{cl}=\dfrac{CG}{1+CG}\), from walking round the loop: \(Y=CG(R-Y)\)).</p>
+<ol class="steps">
+<li>\(Y=G_{cl}R\): base, the definition of \(G_{cl}\) as "output over reference". It says what the output samples will be.</li>
+<li>\(C=\dfrac{G_{cl}}{G\,(1-G_{cl})}\): derived from the base. Multiply out: \(G_{cl}(1+CG)=CG\), so \(G_{cl}=CG(1-G_{cl})\); divide by \(G(1-G_{cl})\). It says which controller to build.</li>
+<li>\(U=\dfrac{G_{cl}}{G}R\): derived from \(Y=GU\) (the plant) and \(Y=G_{cl}R\): set them equal, \(GU=G_{cl}R\), divide by \(G\). It says what the controller will actually send to the plant. You need it because \(Y\) only shows the sampling instants; \(U\) shows whether the plant is pushed smoothly or keeps getting kicked.</li>
+</ol>
+<p><b>Why \(1/G\) matters.</b> Both \(C\) and \(U\) contain \(1/G\): the controller "inverts" the plant. A plant <em>zero</em> becomes a <em>pole</em> of \(C\) and of \(U\); a plant pole becomes a zero. That is where the conditions in the next block come from: an inverted zero outside the circle makes \(u\) blow up, an inverted zero inside the circle near \(-1\) makes \(u\) ring (ripple).</p>
+<p><b>Worked on the example below</b>, plain deadbeat \(G_{cl}=z^{-1}\), \(G=\dfrac{0.5(z+0.2)}{(z-1)(z-0.5)}\), unit step \(R=\dfrac{z}{z-1}\).</p>
+<ul>
+<li>\(1-G_{cl}=\dfrac{z-1}{z}\), so \(C=\dfrac{1/z}{G\cdot(z-1)/z}=\dfrac{1}{G(z-1)}=\dfrac{2(z-0.5)}{z+0.2}\). The plant pole \(z=0.5\) became a zero of \(C\); the plant zero \(-0.2\) became a pole of \(C\).</li>
+<li>\(Y=z^{-1}\cdot\dfrac{z}{z-1}=\dfrac{1}{z-1}\): \(y=0,1,1,1,\dots\) Perfect at the samples.</li>
+<li>\(U=\dfrac{1}{z}\cdot\dfrac{z}{z-1}\cdot\dfrac{(z-1)(z-0.5)}{0.5(z+0.2)}=\dfrac{2(1-0.5z^{-1})}{1+0.2z^{-1}}\): \(u=2,\ -1.4,\ 0.28,\ -0.056,\dots\) It never stops alternating, because of the pole at \(-0.2\) that came from the plant zero. That ringing \(u\) is the ripple between samples.</li>
+</ul>
+<p>Check (my own): driving the plant's difference equation \(y(k)=1.5y(k-1)-0.5y(k-2)+0.5u(k-1)+0.1u(k-2)\) with that \(u\) gives \(y=0,1,1,1,\dots\), as \(Y=G_{cl}R\) promised.</p>
+<p><b>Method to remember:</b> choose \(G_{cl}\) → \(Y=G_{cl}R\) gives the output → \(C=G_{cl}/[G(1-G_{cl})]\) gives the controller → \(U=G_{cl}R/G\) tells you whether the control settles (no ripple) or rings.</p>
+<p><b>Self-check.</b> \(G=\dfrac{0.2(z+0.6)}{(z-1)(z-0.3)}\), plain deadbeat \(G_{cl}=z^{-1}\), unit step. Find \(C\) and \(u(0),u(1)\). Does \(u\) settle?</p>
+<details><summary>Answer</summary><p>\(C=\dfrac{1}{G(z-1)}=\dfrac{5(z-0.3)}{z+0.6}\). \(U=C\) here (the error is \(e=1,0,0,\dots\)), so \(U=\dfrac{5(1-0.3z^{-1})}{1+0.6z^{-1}}\): \(u(0)=5\), \(u(1)=-1.5-3=-4.5\), then \(u(k)=-0.6\,u(k-1)\): it rings as \((-0.6)^k\) and does not settle, so the output ripples between samples. The ripple-free design in the next block fixes this.</p></details>
+</details>
 <details class="start"><summary>Start here: why a plain deadbeat ripples, and how to fix it</summary>
 <p><b>Picture.</b> \(G_{cl}=z^{-1}\) means "output equals the reference one sample later". At the sampling instants that is perfect. But \(C\) must contain \(1/G\), so it <em>cancels every plant zero</em>. A cancelled zero at \(z=-b\) becomes a pole of \(U(z)\): the control keeps alternating as \((-b)^k\). The plant integrates those alternating pushes, so between samples \(y(t)\) wobbles: <b>intersample ripple</b>.</p>
 <p><b>Fix.</b> Do not cancel the zero: put it into \(G_{cl}\). Then \(U=G_{cl}R/G\) has no \((-b)^k\) mode and becomes constant after a few samples.</p>
