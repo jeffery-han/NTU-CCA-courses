@@ -482,6 +482,48 @@ You can solve for \(\mathbf x(0)\) from the measurements exactly when \(\det\mat
 \[\alpha_c(\mathbf A)=[\mathbf B\ \ \mathbf{AB}]\begin{bmatrix}\mathbf K\bar{\mathbf A}+\beta_1\mathbf K\\ \mathbf K\end{bmatrix}\quad\Rightarrow\quad\mathbf W_C^{-1}\alpha_c(\mathbf A)=\begin{bmatrix}\text{(something)}\\ \mathbf K\end{bmatrix}.\]</li>
 <li>\(\mathbf K\) is the <em>last row</em> of \(\mathbf W_C^{-1}\alpha_c(\mathbf A)\), and \([0\ \ 1]\) is the row vector that picks out the last row. That is the whole formula. \(\mathbf W_C^{-1}\) must exist, which is why Lee requires the system to be controllable (p. 24).</li>
 </ol>
+<details class="start"><summary>Start here: Derived 4, step 2, why the \(\mathbf K\)-free terms become \(\alpha_c(\mathbf A)\) and every \(\mathbf K\) ends up beside a \(\mathbf B\)</summary>
+<p><b>Picture.</b> Cayley&ndash;Hamilton hands you one true equation, \(\alpha_c(\bar{\mathbf A})=\mathbf 0\). But \(\bar{\mathbf A}=\mathbf A-\mathbf{BK}\) has the unknown \(\mathbf K\) buried inside it, so the equation is useless as it stands. Step 2 is a sorting job: split it into (i) the part that has <em>no</em> \(\mathbf K\), which is a matrix you can compute, and (ii) the parts that contain \(\mathbf K\), arranged so that they factor as \(\mathbf W_C\) times something. Then \(\mathbf W_C^{-1}\) can strip \(\mathbf W_C\) off.</p>
+<div class="tbl-wrap"><table class="sym"><thead><tr><th>Symbol</th><th>Size (\(n=2\))</th><th>Who sets it</th></tr></thead><tbody>
+<tr><td>\(\mathbf A\), \(\mathbf B\)</td><td>\(2\times2\), \(2\times1\)</td><td>given (the discrete plant)</td></tr>
+<tr><td>\(\mathbf K\)</td><td>\(1\times2\) (a row)</td><td><b>unknown</b>, what we solve for</td></tr>
+<tr><td>\(\bar{\mathbf A}=\mathbf A-\mathbf{BK}\)</td><td>\(2\times2\)</td><td>closed-loop matrix; contains \(\mathbf K\)</td></tr>
+<tr><td>\(\mathbf{BK}\)</td><td>\(2\times2\)</td><td>column times row gives a full matrix</td></tr>
+<tr><td>\(\mathbf K\bar{\mathbf A}\)</td><td>\(1\times2\) (a row)</td><td>row times matrix gives a row</td></tr>
+<tr><td>\(\beta_1,\beta_2\)</td><td>numbers</td><td>you choose (the poles you want)</td></tr>
+<tr><td>\(\alpha_c(\mathbf A)\)</td><td>\(2\times2\)</td><td>known: \(\mathbf A^2+\beta_1\mathbf A+\beta_2\mathbf I\)</td></tr>
+</tbody></table></div>
+<p><b>Where step 2 starts.</b> Step 1 gave \(\bar{\mathbf A}^2=\mathbf A^2-\mathbf{ABK}-\mathbf{BK}\bar{\mathbf A}\). Step 2 puts that into \(\alpha_c(\bar{\mathbf A})=\bar{\mathbf A}^2+\beta_1\bar{\mathbf A}+\beta_2\mathbf I=\mathbf 0\), and also expands the middle term, \(\beta_1\bar{\mathbf A}=\beta_1\mathbf A-\beta_1\mathbf{BK}\):
+\[\mathbf 0=\big(\mathbf A^2-\mathbf{ABK}-\mathbf{BK}\bar{\mathbf A}\big)+\big(\beta_1\mathbf A-\beta_1\mathbf{BK}\big)+\beta_2\mathbf I.\]</p>
+<ol>
+<li><b>Sort by "does it contain \(\mathbf K\)?"</b> No \(\mathbf K\): \(\mathbf A^2,\ \beta_1\mathbf A,\ \beta_2\mathbf I\). Their sum is exactly \(\mathbf A^2+\beta_1\mathbf A+\beta_2\mathbf I=\alpha_c(\mathbf A)\). Contains \(\mathbf K\): \(-\mathbf{ABK},\ -\mathbf{BK}\bar{\mathbf A},\ -\beta_1\mathbf{BK}\). So
+\[\mathbf 0=\alpha_c(\mathbf A)-\mathbf{AB}\,\mathbf K-\mathbf{BK}\bar{\mathbf A}-\beta_1\mathbf B\mathbf K.\]</li>
+<li><b>Pull \(\mathbf B\) out of the last two \(\mathbf K\) terms.</b> \(\mathbf{BK}\bar{\mathbf A}=\mathbf B(\mathbf K\bar{\mathbf A})\) and \(\beta_1\mathbf{BK}=\mathbf B(\beta_1\mathbf K)\), because \(\beta_1\) is a number and \(\mathbf B\) stays on the left. Now every \(\mathbf K\) term has the shape (column on the left) times (row on the right):
+\[\mathbf 0=\alpha_c(\mathbf A)-\mathbf{AB}\,\mathbf K-\mathbf B\,(\mathbf K\bar{\mathbf A}+\beta_1\mathbf K).\]
+This is the displayed equation of step 2 in the list above.</li>
+<li><b>Why that shape matters.</b> A sum "column times row" is one block product. With \(\mathbf r_1=\mathbf K\bar{\mathbf A}+\beta_1\mathbf K\) and \(\mathbf r_2=\mathbf K\):
+\[\mathbf B\,\mathbf r_1+\mathbf{AB}\,\mathbf r_2=[\mathbf B\ \ \mathbf{AB}]\begin{bmatrix}\mathbf r_1\\ \mathbf r_2\end{bmatrix}=\mathbf W_C\begin{bmatrix}\mathbf K\bar{\mathbf A}+\beta_1\mathbf K\\ \mathbf K\end{bmatrix}.\]
+Move the negatives across: \(\alpha_c(\mathbf A)=\mathbf W_C\begin{bmatrix}\mathbf K\bar{\mathbf A}+\beta_1\mathbf K\\ \mathbf K\end{bmatrix}\). That is step 3. The columns of \(\mathbf W_C\) are \(\mathbf B\) and \(\mathbf{AB}\), so the first row of the stack multiplies \(\mathbf B\) and the second multiplies \(\mathbf{AB}\). The row beside \(\mathbf{AB}\) is plain \(\mathbf K\), which is why \(\mathbf K\) is the <b>last</b> row.</li>
+</ol>
+<p><b>Why step 1 keeps one factor as \(\bar{\mathbf A}\).</b> Writing \(\bar{\mathbf A}^2=(\mathbf A-\mathbf{BK})\bar{\mathbf A}\) and expanding only the first factor leaves \(\mathbf{BK}\bar{\mathbf A}=\mathbf B(\mathbf K\bar{\mathbf A})\), a column times a row. We never need the value of that row: it sits in the first slot of the stack, and we only read the last slot.</p>
+<p><b>Pitfalls.</b></p>
+<ul>
+<li><b>Order matters.</b> \(\mathbf A\) and \(\mathbf{BK}\) do not commute, so \((\mathbf A-\mathbf{BK})^2\ne\mathbf A^2-2\mathbf{ABK}+\dots\) in any simple form. For the example below, \(\mathbf A(\mathbf{BK})=\begin{bmatrix}1.5&1.125\\2&1.5\end{bmatrix}\) but \((\mathbf{BK})\mathbf A=\begin{bmatrix}0.5&0.625\\2&2.5\end{bmatrix}\). Keep \(\mathbf B\) on the left and the row on the right.</li>
+<li><b>\(\alpha_c(\mathbf A)\) is not zero.</b> Cayley&ndash;Hamilton kills \(\alpha_c(\bar{\mathbf A})\), not \(\alpha_c(\mathbf A)\). The \(\mathbf K\)-terms are what make up the difference.</li>
+<li><b>\(\mathbf K\) is the last row, not the first.</b> The first row of \(\mathbf W_C^{-1}\alpha_c(\mathbf A)\) is \(\mathbf K\bar{\mathbf A}+\beta_1\mathbf K\), a different row.</li>
+<li><b>\(\beta_2\) needs an \(\mathbf I\).</b> A bare number cannot be added to a matrix.</li>
+</ul>
+<p><b>Verified on the double integrator (\(T=0.5\), deadbeat, \(\beta_1=\beta_2=0\)).</b> From the worked example, \(\mathbf K=[4\ \ 3]\) and \(\bar{\mathbf A}=\begin{bmatrix}0.5&0.125\\-2&-0.5\end{bmatrix}\). Then \(\mathbf K\bar{\mathbf A}=[4(0.5)+3(-2),\ 4(0.125)+3(-0.5)]=[-4\ \ -1]\). The two \(\mathbf K\) terms of step 2:
+\[\mathbf{AB}\,\mathbf K=\begin{bmatrix}0.375\\0.5\end{bmatrix}[4\ \ 3]=\begin{bmatrix}1.5&1.125\\2&1.5\end{bmatrix},\qquad \mathbf B\,(\mathbf K\bar{\mathbf A})=\begin{bmatrix}0.125\\0.5\end{bmatrix}[-4\ \ -1]=\begin{bmatrix}-0.5&-0.125\\-2&-0.5\end{bmatrix}.\]
+Their sum is \(\begin{bmatrix}1&1\\0&1\end{bmatrix}=\mathbf A^2=\alpha_c(\mathbf A)\), as step 2 claims. As one product:
+\[\mathbf W_C\begin{bmatrix}-4&-1\\4&3\end{bmatrix}=\begin{bmatrix}0.125&0.375\\0.5&0.5\end{bmatrix}\begin{bmatrix}-4&-1\\4&3\end{bmatrix}=\begin{bmatrix}1&1\\0&1\end{bmatrix}.\]
+The bottom row of the stack is \(\mathbf K=[4\ \ 3]\), and the top row is \(\mathbf K\bar{\mathbf A}=[-4\ \ -1]\).</p>
+<p><b>Method to remember.</b> Write \(\alpha_c(\bar{\mathbf A})=\mathbf 0\), expand, collect the \(\mathbf K\)-free terms into \(\alpha_c(\mathbf A)\), put every other term in "\(\mathbf B\) or \(\mathbf{AB}\) times a row" form, stack the rows, and read \(\mathbf K\) from the row beside \(\mathbf{AB}\).</p>
+<p><b>Self-check 1.</b> Same plant, now place both poles at \(0.5\), so \(\alpha_c(z)=z^2-z+0.25\) (\(\beta_1=-1,\ \beta_2=0.25\)). Find \(\mathbf K\) by Ackermann, then confirm that the <em>first</em> row of \(\mathbf W_C^{-1}\alpha_c(\mathbf A)\) equals \(\mathbf K\bar{\mathbf A}+\beta_1\mathbf K\).</p>
+<details><summary>Answer</summary><p>\(\alpha_c(\mathbf A)=\mathbf A^2-\mathbf A+0.25\mathbf I=\begin{bmatrix}0.25&0.5\\0&0.25\end{bmatrix}\). With \(\mathbf W_C^{-1}=\begin{bmatrix}-4&3\\4&-1\end{bmatrix}\): \(\mathbf W_C^{-1}\alpha_c(\mathbf A)=\begin{bmatrix}-1&-1.25\\1&1.75\end{bmatrix}\), so \(\mathbf K=[1\ \ 1.75]\). Then \(\bar{\mathbf A}=\begin{bmatrix}0.875&0.28125\\-0.5&0.125\end{bmatrix}\), \(\mathbf K\bar{\mathbf A}=[0\ \ 0.5]\), and \(\mathbf K\bar{\mathbf A}-\mathbf K=[-1\ \ -1.25]\), the first row. Pole check: trace \(1\), determinant \(0.25\), so \(z^2-z+0.25\).</p></details>
+<p><b>Self-check 2.</b> True or false, with a reason: "By Cayley&ndash;Hamilton, \(\alpha_c(\mathbf A)=\mathbf 0\), so the \(\mathbf K\)-terms in step 2 must cancel on their own."</p>
+<details><summary>Answer</summary><p>False. Cayley&ndash;Hamilton says a matrix satisfies <em>its own</em> characteristic polynomial. \(\alpha_c\) is the characteristic polynomial of the closed-loop \(\bar{\mathbf A}\), so only \(\alpha_c(\bar{\mathbf A})=\mathbf 0\) holds. \(\alpha_c(\mathbf A)\) is generally nonzero (above it is \(\begin{bmatrix}1&1\\0&1\end{bmatrix}\)) and equals the \(\mathbf K\)-terms, which is exactly the equation Ackermann solves.</p></details>
+</details>
 <p><b>Derived 5: deadbeat.</b> Choose \(\alpha_c(z)=z^n\) (all \(\beta_i=0\)), so \(\alpha_c(\mathbf A)=\mathbf A^n\). The closed loop's characteristic polynomial is \(z^n\), so Base 2 gives \((\mathbf A-\mathbf{BK})^n=\mathbf 0\). Then \(\mathbf x(n)=(\mathbf A-\mathbf{BK})^n\mathbf x(0)=\mathbf 0\) for every start. Lee reaches the same result through the CCF and a nilpotent matrix (pp. 24&ndash;26); Cayley&ndash;Hamilton is the shorter road. A continuous system cannot do this: \(e^{st}\) is never exactly zero (Lee p. 23).</p>
 <p><b>Worked example (the check below).</b> Double integrator, \(T=0.5\): \(\mathbf A=\begin{bmatrix}1&0.5\\0&1\end{bmatrix}\), \(\mathbf B=\begin{bmatrix}0.125\\0.5\end{bmatrix}\), deadbeat so \(\alpha_c(\mathbf A)=\mathbf A^2\).</p>
 <ol>

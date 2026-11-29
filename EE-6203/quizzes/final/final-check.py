@@ -79,6 +79,21 @@ assert K == [1 / T ** 2, F(3, 2) / T]
 got['k1'], got['k2'] = K
 ABK = [[A[i][j] - B[i][0] * K[j] for j in range(2)] for i in range(2)]
 assert mm(ABK, ABK) == [[0, 0], [0, 0]]
+# S3 Derived 4 step 2 deep dive: alpha_c(A) = Wc [K Abar + b1 K ; K], deadbeat and poles 0.5, 0.5
+def madd(X, Y): return [[X[i][j] + Y[i][j] for j in range(2)] for i in range(2)]
+def mscale(c, X): return [[c * X[i][j] for j in range(2)] for i in range(2)]
+for b1, b2 in [(F(0), F(0)), (F(-1), F(1, 4))]:
+    aA = poly2(A, b1, b2)
+    Kd = mm(mm([[0, 1]], inv2(Wc)), aA)[0]
+    Abar = [[A[i][j] - B[i][0] * Kd[j] for j in range(2)] for i in range(2)]
+    top = [mm([Kd], Abar)[0][j] + b1 * Kd[j] for j in range(2)]
+    assert mm(Wc, [top, Kd]) == aA
+    assert mm(inv2(Wc), aA)[0] == top
+    assert (Abar[0][0] + Abar[1][1], Abar[0][0] * Abar[1][1] - Abar[0][1] * Abar[1][0]) == (-b1, b2)
+    if b1 == 0: assert Kd == [4, 3] and top == [-4, -1] and aA == [[1, 1], [0, 1]]
+    else: assert Kd == [1, F(7, 4)] and top == [-1, F(-5, 4)] and aA == [[F(1, 4), F(1, 2)], [0, F(1, 4)]]
+BK = [[B[i][0] * K[j] for j in range(2)] for i in range(2)]
+assert mm(A, BK) == [[F(3, 2), F(9, 8)], [2, F(3, 2)]] and mm(BK, A) == [[F(1, 2), F(5, 8)], [2, F(5, 2)]]
 # O1: observer poles at 0.2, 0.2: alpha = z^2 - 0.4 z + 0.04
 Cm = [[F(1), F(0)]]
 Wo = [Cm[0], mm(Cm, A)[0]]
