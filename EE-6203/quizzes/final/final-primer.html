@@ -295,7 +295,7 @@ Type = number of poles of \(CG\) at \(z=1\). \(K_p=\lim_{z\to1}CG\), \(K_v=\lim_
 </div>
 
 <div class="card" data-k="pz" data-sel="1">
-<h3>P1. Pole-zero matching, bilinear transform, programming <span class="badge ref">Refresh</span><span class="tag">recalled 2016<span class="tag">recalled 2018, 2021, 2022</span>ndash;2022</span></h3>
+<h3>P1. Pole-zero matching, bilinear transform, programming <span class="badge ref">Refresh</span><span class="tag">recalled 2016, 2018, 2021, 2022</span></h3>
 <div class="formula">\[\text{P-Z: } s=a\mapsto z=e^{aT},\ \text{zeros at } s=\infty\mapsto z=-1,\ \alpha \text{ from } D(z)\big|_{z=1}=D(s)\big|_{s=0}.\qquad \text{Bilinear: } s=\frac2T\,\frac{z-1}{z+1}.\]</div>
 <details class="start"><summary>Start here: what \(D(z)\) is, and why poles go to \(e^{aT}\) and zeros at infinity go to \(-1\)</summary>
 <p><b>Picture.</b> Earlier you design an analog controller \(D(s)\) (a PI or a lead) as if the loop were continuous. The computer cannot run \(D(s)\): it only sees samples \(e(k)\) every \(T\) seconds and must output \(u(k)\). \(D(z)\) is the <em>digital copy</em> of \(D(s)\): \(U(z)=D(z)E(z)\), which becomes a difference equation the computer runs (the "Implementation" paragraph below). The course calls it \(G_D(z)\) or \(C(z)\) (<a class="cite" href="../../resources/lecture-notes-chapters-05-06.pdf#page=4" data-pages="lecture-notes-chapters-05-06:4-5">Wen Ch 5 pp. 4&ndash;5, &sect;5.2</a>). Pole-zero matching is one way to make the copy (<a class="cite" href="../../resources/lecture-notes-chapters-05-06.pdf#page=14" data-pages="lecture-notes-chapters-05-06:14-15">pp. 14&ndash;15</a>).</p>
