@@ -627,6 +627,50 @@ The matrix \(\mathbf L_O\mathbf C=\begin{bmatrix}l_1&0\\l_2&0\end{bmatrix}\) onl
 
 <div class="card" data-k="lr">
 <h3>O2. Reduced-order and current observers <span class="badge focus">Exam focus</span><span class="tag">reduced-order: recalled 2019</span></h3>
+<details class="start"><summary>Start here: why estimate only part of the state, where the "measurement" of \(x_b\) comes from, and how the reduced-order formula follows from O1</summary>
+<p><b>Picture.</b> On the double integrator the sensor already gives you the position \(x_1\). The O1 observer still estimates <em>both</em> states, including the one you are reading off the sensor. The reduced-order observer only estimates what you cannot see, the velocity \(x_2\). The trick is that the next position reading tells you about the current velocity, because the velocity is what moved the position. In the simplest case the observer is just "position difference divided by \(T\)". Lee's motivation is <a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=11" data-pages="lph-lecture-04-observers-integral-control:11">Lect 4 p. 11</a>.</p>
+<p><b>Watch the letters.</b> Lee writes the estimate as \(\bar{\mathbf x}_b\) and the error as \(\mathbf x_{b_e}\). This block writes them as \(\hat x_b\) and \(e_b\). Lee's \(\mathbf L_r\) is a column in general and a single number \(l_r\) when only one state is unmeasured. The card writes it \(L_r\).</p>
+<div class="tbl-wrap"><table class="sym"><thead><tr><th>Symbol</th><th>Size (\(n=2\))</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>\(x_a=y\)</td><td>number</td><td>the measured state; it needs no estimate</td></tr>
+<tr><td>\(x_b\)</td><td>number</td><td>the unmeasured state, the one we estimate</td></tr>
+<tr><td>\(A_{aa},A_{ab},A_{ba},A_{bb}\)</td><td>numbers</td><td>blocks of \(\mathbf A\): \(A_{ab}\) is how \(x_b\) drives \(x_a\), and so on</td></tr>
+<tr><td>\(B_a,B_b\)</td><td>numbers</td><td>the two entries of \(\mathbf B\)</td></tr>
+<tr><td>\(\hat x_b\), \(e_b=x_b-\hat x_b\)</td><td>numbers</td><td>the estimate and its error</td></tr>
+<tr><td>\(L_r\)</td><td>number</td><td><b>unknown</b>: the gain we choose</td></tr>
+<tr><td>\(m(k)\)</td><td>number</td><td>my name for Lee's "known measurement", \(y(k+1)-A_{aa}y(k)-B_au(k)\)</td></tr>
+</tbody></table></div>
+<p><b>Base 1.</b> The plant, split into blocks (Lee (17.1), <a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=12" data-pages="lph-lecture-04-observers-integral-control:12">p. 12</a>):
+\[x_a(k+1)=A_{aa}x_a+A_{ab}x_b+B_au,\qquad x_b(k+1)=A_{ba}x_a+A_{bb}x_b+B_bu,\qquad y=x_a.\]
+<b>Base 2.</b> O1's result: the observer \(\hat{\mathbf x}(k+1)=\mathbf A\hat{\mathbf x}+\mathbf Bu+\mathbf L_O(y-\mathbf C\hat{\mathbf x})\) has error matrix \(\mathbf A-\mathbf L_O\mathbf C\).</p>
+<p><b>Derived 1: read the two rows as a smaller plant (Lee pp. 12&ndash;13).</b></p>
+<ol>
+<li><b>Bottom row: the "state equation" for \(x_b\).</b> \(x_b(k+1)=A_{bb}x_b+\big[A_{ba}y(k)+B_bu(k)\big]\). The bracket contains only known numbers, so it acts as a known input, like \(\mathbf Bu\).</li>
+<li><b>Top row: the "measurement" of \(x_b\).</b> Move every known term to the left: \(m(k)=y(k+1)-A_{aa}y(k)-B_au(k)=A_{ab}\,x_b(k)\). We can compute \(m(k)\), and it equals \(A_{ab}\) times the unknown. So it acts as an output, with \(A_{ab}\) in the role of \(\mathbf C\).</li>
+<li><b>Lee's substitution table</b> (<a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=13" data-pages="lph-lecture-04-observers-integral-control:13">p. 13</a>): \(\mathbf x\to x_b\), \(\mathbf A\to A_{bb}\), \(\mathbf Bu\to A_{ba}y+B_bu\), \(y\to m\), \(\mathbf C\to A_{ab}\), \(\mathbf L_O\to L_r\).</li>
+</ol>
+<p><b>Derived 2: the observer and its error (Lee (17.3), (17.5), <a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=14" data-pages="lph-lecture-04-observers-integral-control:14">p. 14</a>).</b> Put the substitutions into the O1 observer:
+\[\hat x_b(k+1)=A_{bb}\hat x_b+\big[A_{ba}y+B_bu\big]+L_r\big[m(k)-A_{ab}\hat x_b\big].\]
+Subtract this from the bottom row of Base 1. The known input cancels, and \(m=A_{ab}x_b\) gives \(L_r(A_{ab}x_b-A_{ab}\hat x_b)=L_rA_{ab}e_b\). So \(e_b(k+1)=(A_{bb}-L_rA_{ab})\,e_b(k)\). This is the same four steps as O1 Derived 2, on a smaller system.</p>
+<p><b>Derived 3: the implementable form (17.4).</b> Write out \(m(k)\) and collect the coefficient of each signal:</p>
+<ul>
+<li>\(\hat x_b(k)\): \(A_{bb}-L_rA_{ab}\) (the error matrix again);</li>
+<li>\(y(k+1)\): \(L_r\);</li>
+<li>\(y(k)\): \(A_{ba}-L_rA_{aa}\);</li>
+<li>\(u(k)\): \(B_b-L_rB_a\).</li>
+</ul>
+<p>The \(y(k+1)\) term is not cheating. \(\hat x_b(k+1)\) is the estimate <em>at time</em> \(k+1\), and \(y(k+1)\) has been measured by then. The full estimate handed to the controller is \(\hat{\mathbf x}=[\,y\ \ \hat x_b\,]^T\), so the measured state is used exactly as read.</p>
+<p><b>Derived 4: choosing \(L_r\).</b> The observer has one pole per unmeasured state, so for \(n=2\) it has <b>one</b> pole \(p\). Match \(\det(z-A_{bb}+L_rA_{ab})=z-p\), which gives \(L_r=(A_{bb}-p)/A_{ab}\). For the double integrator (\(A_{bb}=1\), \(A_{ab}=T\)) this is \(L_r=(1-p)/T\). For more unmeasured states, Lee's (17.7) is O1's Ackermann with \(\mathbf A\to A_{bb}\) and \(\mathbf C\to A_{ab}\). It needs \(A_{ab}\ne0\): if \(x_b\) never affects \(x_a\), the measurement carries no information about it.</p>
+<p><b>Worked example: Lee Ex 4.4 (<a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=15" data-pages="lph-lecture-04-observers-integral-control:15">p. 15</a>).</b> \(T=0.1\), pole at \(0.5\): \(z-1+0.1L_r=z-0.5\Rightarrow L_r=5\). The coefficients of (17.4) are then \(1-5(0.1)=0.5\) on \(\hat x_b\), \(5\) on \(y(k+1)\), \(0-5(1)=-5\) on \(y(k)\), and \(B_b-5B_a\) on \(u(k)\).<br>
+<b>Slide typo (my check, not official).</b> Lee prints \(B_a=0.05\) and \(-0.15u(k)\). For the double integrator \(B_a=T^2/2=0.005\) at \(T=0.1\), so the coefficient is \(0.1-5(0.005)=+0.075\). A simulation confirms it: with \(+0.075\) the velocity error halves every step (\(1,\ 0.5,\ 0.25,\dots\)), while \(-0.15\) leaves a permanent bias. In the exam, compute \(B_b-L_rB_a\) from the plant you are given.</p>
+<p><b>Why the deadbeat case is a finite difference.</b> Take \(p=0\), so \(L_r=1/T\). Then the \(\hat x_b\) coefficient is \(0\), \(y(k)\) gets \(-1/T\), and \(u\) gets \(T-\tfrac1T\cdot\tfrac{T^2}2=\tfrac T2\):
+\[\hat x_b(k+1)=\frac{y(k+1)-y(k)}{T}+\frac T2\,u(k).\]
+That is "distance moved divided by time", plus a correction for the acceleration during the step. It is exact from the first step on, which matches deadbeat with one pole.</p>
+<p><b>Full-order or reduced-order? (my comparison).</b> Reduced-order has fewer poles to place, less computation, and never "estimates" a state you already measure. But \(y\) goes straight into \(\hat{\mathbf x}\), and \(\hat x_b\) uses a difference of two readings, so sensor noise passes through unfiltered. A full-order observer smooths it.</p>
+<p><b>Self-check 1.</b> Double integrator, \(T=0.5\), position measured. Design the deadbeat reduced-order observer and write (17.4) with numbers.</p>
+<details><summary>Answer</summary><p>\(z-1+0.5L_r=z\Rightarrow L_r=2\). Coefficients: \(\hat x_b\): \(1-2(0.5)=0\); \(y(k+1)\): \(2\); \(y(k)\): \(0-2(1)=-2\); \(u\): \(0.5-2(0.125)=0.25\). So \(\hat x_b(k+1)=2y(k+1)-2y(k)+0.25u(k)\), which is \(\tfrac{y(k+1)-y(k)}{0.5}+\tfrac{0.5}2u(k)\), the finite difference.</p></details>
+<p><b>Self-check 2.</b> Same plant, but now the sensor reads velocity, so \(x_a=\) velocity and \(x_b=\) position. What are \(A_{ab}\) and \(A_{bb}\), and can you place the observer pole?</p>
+<details><summary>Answer</summary><p>Velocity obeys \(v(k+1)=v(k)+Tu(k)\); position never enters it, so \(A_{ab}=0\). Position obeys \(p(k+1)=p(k)+Tv(k)+\tfrac{T^2}2u(k)\), so \(A_{bb}=1\). The error pole is \(A_{bb}-L_rA_{ab}=1\) for every \(L_r\), so it cannot be moved. This is the same unobservable case as O1 self-check 1: velocity readings never reveal where you started.</p></details>
+</details>
 <p><b>Reduced-order.</b> If \(y=x_a\) is measured directly, estimate only the rest, \(x_b\). Partition \(\mathbf A=\begin{bmatrix}A_{aa}&A_{ab}\\A_{ba}&A_{bb}\end{bmatrix}\), \(\mathbf B=\begin{bmatrix}B_a\\B_b\end{bmatrix}\):</p>
 <div class="formula">\[e_b(k+1)=(A_{bb}-L_rA_{ab})\,e_b(k),\qquad \hat x_b(k+1)=(A_{bb}-L_rA_{ab})\hat x_b(k)+L_r\,y(k+1)+(A_{ba}-L_rA_{aa})\,y(k)+(B_b-L_rB_a)\,u(k).\]</div>
 <p>For a scalar \(x_b\), \(L_r\) comes from matching \(z-A_{bb}+L_rA_{ab}\) to the desired \(z-p\).</p>

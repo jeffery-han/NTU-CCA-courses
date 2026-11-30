@@ -117,6 +117,19 @@ assert A5 == [[0, F(1, 2)], [F(-1, 2), 1]] and (A5[0][0] + A5[1][1], A5[0][0] * 
 # O2: reduced-order, Aaa = 1, Aab = T, Abb = 1, pole 0.4: z - 1 + T Lr = z - 0.4
 got['lr'] = (1 - F(4, 10)) / T
 assert (1 - F(5, 10)) / F(1, 10) == 5                         # Ex 4.4 on the card
+# O2 start-here: Ex 4.4 (17.4) coefficients with B_a = T^2/2 (slide prints 0.05 / -0.15), simulated error decay, deadbeat = finite difference
+def red_obs(T, Lr, cu, n=4):
+    p, v, vh, out = F(0), F(2), F(0), []
+    for _ in range(n):
+        p1, v1 = p + T * v + T * T / 2, v + T              # u = 1
+        vh = (1 - Lr * T) * vh + Lr * p1 - Lr * p + cu; p, v = p1, v1; out.append(v - vh)
+    return out
+T4 = F(1, 10); cu4 = T4 - 5 * T4 * T4 / 2
+assert (1 - 5 * T4, -5, cu4) == (F(1, 2), -5, F(3, 40))
+assert red_obs(T4, F(5), cu4) == [1, F(1, 2), F(1, 4), F(1, 8)] and red_obs(T4, F(10), T4 / 2) == [0] * 4
+assert abs(float(red_obs(T4, F(5), F(-15, 100), 60)[-1]) - 0.45) < 1e-9  # slide's -0.15 leaves a bias
+T5 = F(1, 2); assert ((1 - 0) / T5, 1 - 2 * T5, -2, T5 - 2 * T5 * T5 / 2) == (2, 0, -2, F(1, 4))
+assert red_obs(T5, F(2), F(1, 4)) == [0] * 4
 # O3: k_r = 1 / [C (I - A + BK)^-1 B]
 IAB = [[(1 if i == j else 0) - ABK[i][j] for j in range(2)] for i in range(2)]
 got['kr'] = 1 / mm(Cm, mm(inv2(IAB), B))[0][0]

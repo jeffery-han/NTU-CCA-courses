@@ -29,7 +29,7 @@ This course uses its own note filenames instead of `beginner-notes.tex` / `notes
 | `course-exercises.pdf`, `course-exercises-solutions.pdf` | 1–5, 1–26 | both `.tex` notes (representative methods) | Solutions are an unofficial compilation; re-derive before use. |
 | `lph-lecture-01-…pdf`, `-02-…`, `-03-…` (§1–13) | 28, 20, 31 pp. | `notes/quiz2-prep-learning.html` only | No LaTeX.  Ex 1.3, 1.8, 2.8, 2.9, 3.6 summarised, not worked. |
 | `lph-lecture-01-slide-40-theta-note.pdf`, `lph-matrix-basics-summary.pdf` | 1, 3 pp. | `notes/quiz2-prep-learning.html` Modules 3, 0 | |
-| `lph-lecture-04-observers-integral-control.pdf` (§14–21) | 30 pp. | pp. 1–30 in `quizzes/final/final-primer.html` O1–O3 | Primer depth; no LaTeX. |
+| `lph-lecture-04-observers-integral-control.pdf` (§14–21) | 30 pp. | pp. 1–30 in `quizzes/final/final-primer.html` O1–O3 | Primer depth; no LaTeX.  p. 15 (Ex 4.4) typo: B_a printed 0.05 for T²/2 = 0.005, so −0.15u should be +0.075u (my check, simulated). |
 | `lph-lecture-05-optimal-control-lqr.pdf` (§22–23) | 26 pp. | pp. 10–26 in `quizzes/final/final-primer.html` L1–L2 | Primer depth; pp. 1–9 (dynamic-programming intro) not covered.  p. 26 typo (0.2807 for 0.2087). |
 | `lph-transform-table-ay2018-19-s1.pdf` | 2 pp. | rows 3–5, 8, 18–20, 24, shifts quoted beside their use in `quizzes/final/final-primer.html` (cards Z1–Z3, D1, S1; E1–E3) | The table issued in LPH's quiz and exam (exam Appendix A); pages in `final-pages/`. |
 | `lecture-notes-chapters-05-06.pdf` (Wen Ch 5–6) | 1–151 | `quizzes/quiz-03/quiz-03-primer.html` only | Primer depth.  Ex 5.5, Ex 5.13 and §6.6–6.7 summarised.  No LaTeX. |
