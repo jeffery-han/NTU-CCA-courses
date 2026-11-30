@@ -174,6 +174,27 @@ for _ in range(300):
     Kk = 2 * S / (S + 2); S = (2 - Kk) ** 2 * S + 2 * Kk * Kk + 2
 assert abs(S - (4 + 2 * sqrt(5))) < 1e-9
 got['lq2'], got['lq2s'] = Kk, S
+# L2 start-here: scalar ARE quadratic b^2 S^2 + (R - a^2 R - Q b^2) S - QR = 0 matches the iterated recursion;
+# worked a = 3 (S = 9 + sqrt 85, K 2.703, pole 0.297; negative root -> pole 3.370); self-check a = 1 (S = 1 + sqrt 5, J* = 1.618 = series)
+def are(a, b=1, Q=2, R=2):
+    c = R - a * a * R - Q * b * b; return [(-c + s * sqrt(c * c + 4 * b * b * Q * R)) / (2 * b * b) for s in (1, -1)]
+for a, want in ((3, 9 + sqrt(85)), (1, 1 + sqrt(5)), (2, 4 + 2 * sqrt(5))):
+    S = 0.0
+    for _ in range(300):
+        Kk = a * S / (S + 2); S = (a - Kk) ** 2 * S + 2 * Kk * Kk + 2
+    assert abs(S - want) < 1e-9 and abs(are(a)[0] - want) < 1e-9
+Sp, Sn = are(3); gain = lambda a, S: a * S / (2 + S)
+assert abs(gain(3, Sp) - 2.703) < 5e-4 and abs(3 - gain(3, Sp) - 0.297) < 5e-4 and abs(3 - gain(3, Sn) - 3.370) < 5e-4
+S = 1 + sqrt(5); Kk = gain(1, S); p = 1 - Kk
+assert abs(Kk - 0.618) < 5e-4 and abs((1 + Kk * Kk) / (1 - p * p) - S / 2) < 1e-12 and abs(S / 2 - 1.618) < 5e-4
+# Ex 5.4: iterated matrix Riccati -> S = [[3.7913, 1], [1, 1.7913]], K = [1, 0.7913], J* = 1.896
+S = [[0.0, 0.0], [0.0, 0.0]]
+for _ in range(300):
+    s11, s12, s22 = S[0][0], S[0][1], S[1][1]; d = s11 + 1
+    S = [[s11 + 2 * s12 + s22 + 1 - (s11 + s12) ** 2 / d, s11 + s12 - s11 * (s11 + s12) / d],
+         [0, s11 + 1 - s11 ** 2 / d]]; S[1][0] = S[0][1]
+assert abs(S[0][0] - 3.7913) < 1e-4 and abs(S[0][1] - 1) < 1e-9 and abs(S[1][1] - 1.7913) < 1e-4
+assert abs((S[0][0] + S[0][1]) / (S[0][0] + 1) - 1) < 1e-9 and abs(S[0][0] / (S[0][0] + 1) - 0.7913) < 1e-4 and abs(S[0][0] / 2 - 1.896) < 5e-4
 # Ex 5.4 typo note: 0.2087^15 ~ 0.62e-10
 assert abs(0.2087 ** 15 - 0.6206e-10) / 0.6206e-10 < 0.02 and abs(0.2807 ** 15 - 0.6206e-10) / 0.6206e-10 > 50
 
