@@ -682,9 +682,18 @@ That is "distance moved divided by time", plus a correction for the acceleration
 <details><summary>Answer</summary><p>Velocity obeys \(v(k+1)=v(k)+Tu(k)\); position never enters it, so \(A_{ab}=0\). Position obeys \(p(k+1)=p(k)+Tv(k)+\tfrac{T^2}2u(k)\), so \(A_{bb}=1\). The error pole is \(A_{bb}-L_rA_{ab}=1\) for every \(L_r\), so it cannot be moved. This is the same unobservable case as O1 self-check 1: velocity readings never reveal where you started.</p></details>
 </details>
 <p><b>Reduced-order.</b> If \(y=x_a\) is measured directly, estimate only the rest, \(x_b\). Partition \(\mathbf A=\begin{bmatrix}A_{aa}&A_{ab}\\A_{ba}&A_{bb}\end{bmatrix}\), \(\mathbf B=\begin{bmatrix}B_a\\B_b\end{bmatrix}\):</p>
-<div class="formula">\[e_b(k+1)=(A_{bb}-L_rA_{ab})\,e_b(k),\qquad \hat x_b(k+1)=(A_{bb}-L_rA_{ab})\hat x_b(k)+L_r\,y(k+1)+(A_{ba}-L_rA_{aa})\,y(k)+(B_b-L_rB_a)\,u(k).\]</div>
+<div class="formula">\[\begin{aligned}
+e_b(k+1)&=(A_{bb}-L_rA_{ab})\,e_b(k),\\[4pt]
+\hat x_b(k+1)&=(A_{bb}-L_rA_{ab})\,\hat x_b(k)+L_r\,y(k+1)\\
+&\quad+(A_{ba}-L_rA_{aa})\,y(k)+(B_b-L_rB_a)\,u(k).
+\end{aligned}\]</div>
 <p>For a scalar \(x_b\), \(L_r\) comes from matching \(z-A_{bb}+L_rA_{ab}\) to the desired \(z-p\).</p>
-<p><b>Current observer.</b> Predict, then correct with the measurement taken at the <em>same</em> instant: \(\bar{\mathbf x}(k+1)=\mathbf A\hat{\mathbf x}(k)+\mathbf Bu(k)\), \(\hat{\mathbf x}(k+1)=\bar{\mathbf x}(k+1)+\mathbf L_C[y(k+1)-\mathbf C\bar{\mathbf x}(k+1)]\). Its error matrix is \(\mathbf A-\mathbf L_C\mathbf{CA}\) and</p>
+<p><b>Current observer.</b> Predict, then correct with the measurement taken at the <em>same</em> instant:</p>
+<div class="formula">\[\begin{aligned}
+\text{predict:}\quad \bar{\mathbf x}(k+1)&=\mathbf A\hat{\mathbf x}(k)+\mathbf Bu(k),\\
+\text{correct:}\quad \hat{\mathbf x}(k+1)&=\bar{\mathbf x}(k+1)+\mathbf L_C\big[y(k+1)-\mathbf C\bar{\mathbf x}(k+1)\big].
+\end{aligned}\]</div>
+<p>Its error matrix is \(\mathbf A-\mathbf L_C\mathbf{CA}\) and</p>
 <div class="formula">\[\mathbf L_C=\alpha_O(\mathbf A)\begin{bmatrix}\mathbf{CA}\\ \vdots\\ \mathbf{CA}^n\end{bmatrix}^{-1}\begin{bmatrix}0\\ \vdots\\ 1\end{bmatrix}.\]</div>
 <div class="ex"><p><b>Example (Lee Ex 4.4).</b> \(T=0.1\) double integrator, pole at 0.5: \(z-1+0.1L_r=z-0.5\Rightarrow L_r=5\).</p></div>
 <div class="refs"><b>References:</b> <a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=11" data-pages="lph-lecture-04-observers-integral-control:11-15">Lee Lect 4 pp. 11&ndash;15 (reduced-order observer, Example 4.4)</a> &middot; <a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=16" data-pages="lph-lecture-04-observers-integral-control:16-18">pp. 16&ndash;18 (current observer, Example 4.5)</a></div>
