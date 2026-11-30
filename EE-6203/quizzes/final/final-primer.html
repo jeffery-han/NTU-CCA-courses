@@ -848,6 +848,38 @@ Find the optimal gain schedule \(K(k)\) and the minimum cost \(J^*\).</p></div>
 <p><b>Self-check.</b> \(x(k+1)=x+u\), \(J=\sum_{k=0}^{1}(x^2+u^2)\), \(x(0)=1\). Find \(K(1),K(0)\) and \(J^*\), then check \(J^*\) by simulating.</p>
 <details><summary>Answer</summary><p>\(Q=R=2\), \(N=2\), \(S(2)=0\). \(K(1)=0\), \(S(1)=2\). \(K(0)=\dfrac{2}{2+2}=0.5\), \(S(0)=0.25\cdot2+2\cdot0.25+2=3\). \(J^*=\tfrac12\cdot3\cdot1=1.5\). Simulate: \(u(0)=-0.5\), \(x(1)=0.5\), \(u(1)=0\); \(J=1+0.25+0.25+0=1.5\). Without the \(\tfrac12\) fix you would get \(J^*=0.75\), half the true sum.</p></details>
 </details>
+<details class="start"><summary>Start here, from scratch: the full derivation step by step (where does the sum go?)</summary>
+<p>The block above starts at \(J_k(u)=\tfrac12Qx^2+\tfrac12Ru^2+\tfrac12S(k+1)(ax+bu)^2\). A common question at that point is "the cost was a sum, so where did the sum go?" This block starts from the problem itself and shows that the sum is still there, folded into the last term. Scalar plant throughout, my walk-through of Lee's steps (<a class="cite" href="../../resources/lph-lecture-05-optimal-control-lqr.pdf#page=13" data-pages="lph-lecture-05-optimal-control-lqr:13-15">Lee Lect 5 pp. 13&ndash;15, eqs. 22.9&ndash;22.15</a>).</p>
+<ol class="steps">
+<li><b>The problem</b> (base). Dynamics \(x(k+1)=ax(k)+bu(k)\); cost
+\[\begin{aligned}J&=\tfrac12S_Nx(N)^2\\&\quad+\sum_{k=0}^{N-1}\tfrac12\big(Qx(k)^2+Ru(k)^2\big).\end{aligned}\]
+Given \(x(0)\), choose \(u(0),\dots,u(N-1)\). Choosing all \(N\) at once is hard, so the plan is to choose <em>one input at a time, starting from the last</em>.</li>
+<li><b>Define the cost-to-go.</b> If you stand at state \(x\) at step \(k\), the cheapest bill for what is still left is
+\[\begin{aligned}V_k(x)=\min_{u(k),\dots,u(N-1)}\Big[&\sum_{i=k}^{N-1}\tfrac12\big(Qx(i)^2+Ru(i)^2\big)\\&+\tfrac12S_Nx(N)^2\Big],\end{aligned}\]starting from \(x(k)=x\).
+These are fees you have <em>not paid yet</em>. Time still runs forward; only the order you <em>compute</em> things in runs backwards. The whole problem is \(V_0(x(0))\).</li>
+<li><b>The last step is known.</b> At \(k=N\) the sum is empty, so \(V_N(x)=\tfrac12S_Nx^2\). Call the coefficient \(S(N)=S_N\). This is the only step you can write down without solving anything, and that is why the computation starts at the end.</li>
+<li><b>Split off the first term: this is where the sum goes.</b> Take the \(i=k\) term out of the sum:
+\[\begin{aligned}V_k(x)=\min\Big[&\underbrace{\tfrac12\big(Qx^2+Ru(k)^2\big)}_{\text{this step}}\\&+\underbrace{\sum_{i=k+1}^{N-1}\tfrac12\big(Qx(i)^2+Ru(i)^2\big)+\tfrac12S_Nx(N)^2}_{\text{everything after step }k}\Big].\end{aligned}\]
+The first part depends only on \(u(k)\). The second part depends on \(u(k)\) only through where you land, \(x(k+1)=ax+bu(k)\), and its minimum over the later inputs is, by step 2's definition, \(V_{k+1}(x(k+1))\). So
+\[\begin{aligned}V_k(x)=\min_u\Big[&\tfrac12Qx^2+\tfrac12Ru^2\\&+V_{k+1}(ax+bu)\Big].\end{aligned}\]
+This is Bellman's equation. The rest of the sum has been folded into \(V_{k+1}\), like a subtotal on a bill. Note what is <em>not</em> in it: the fees of steps \(0,\dots,k-1\). Those are already paid, and \(u(k)\) cannot change them, so they play no part in choosing \(u(k)\). Each \(V\) holds only the future: \(V_k\) = this step's fee + \(V_{k+1}\), and \(V_{k+1}\) = step \(k{+}1\)'s fee + \(V_{k+2}\), and so on down to \(V_N\). Only \(V_0\) holds the whole sum, because at step 0 nothing has been paid yet.</li>
+<li><b>Guess the shape.</b> Suppose \(V_{k+1}(x)=\tfrac12S(k+1)x^2\). This is true at \(k+1=N\) (step 3), and step 8 shows the shape carries back to \(k\). Write \(S\) for \(S(k+1)\):
+\[J_k(u)=\tfrac12Qx^2+\tfrac12Ru^2+\tfrac12S(ax+bu)^2.\]</li>
+<li><b>It is an upward parabola in \(u\).</b> The \(u^2\) coefficient is \(\tfrac12(R+b^2S)\), which is positive when \(R\gt0\) and \(S\ge0\), so the minimum is where the slope is zero.</li>
+<li><b>Slope = 0</b> (Lee's 22.12). By the chain rule the last term gives a factor \(b\):
+\[\begin{aligned}\frac{\partial J_k}{\partial u}=Ru+bS(ax+bu)&=0\\ \Rightarrow\ (R+b^2S)\,u&=-abS\,x\\ \Rightarrow\ u^*&=-K(k)\,x,\\ K(k)&=\frac{abS(k+1)}{R+b^2S(k+1)}.\end{aligned}\]
+This is the card's \(\mathbf K(k)=[\mathbf B^T\mathbf S\mathbf B+\mathbf R]^{-1}\mathbf B^T\mathbf S\mathbf A\) with every matrix a number.</li>
+<li><b>Put \(u^*\) back in to get \(S(k)\).</b> The next state is \(ax-bKx=(a-bK)x\), so
+\[\begin{aligned}V_k(x)&=\tfrac12Qx^2+\tfrac12R(Kx)^2+\tfrac12S(a-bK)^2x^2\\&=\tfrac12\big[Q+RK^2+(a-bK)^2S\big]x^2.\end{aligned}\]
+It is again \(\tfrac12\cdot(\text{number})\cdot x^2\), which confirms the guess in step 5, and the number is the new price:
+\[\begin{aligned}S(k)&=Q+RK(k)^2\\&\quad+\big(a-bK(k)\big)^2S(k+1).\end{aligned}\]
+<em>Shorter form (optional):</em> expanding and using \(K(R+b^2S)=abS\) gives \(S(k)=Q+a^2S-\dfrac{(abS)^2}{R+b^2S}\).</li>
+<li><b>The algorithm.</b> Backward pass (offline; it needs only \(a,b,Q,R,S_N\), never the actual \(x\)): \(S(N)=S_N\), then for \(k=N-1\) down to 0 compute \(K(k)\) from the old \(S\), then the new \(S(k)\). Forward pass (online): \(u(k)=-K(k)x(k)\). Minimum total cost \(J^*=V_0(x(0))=\tfrac12S(0)x(0)^2\), because at \(k=0\) nothing has been paid yet.</li>
+</ol>
+<div class="ex"><p><b>Check with numbers (my example).</b> \(a=b=1\), \(Q=R=1\), \(S_N=0\), \(N=2\), \(x(0)=1\). Recursion: \(S(2)=0\); \(K(1)=0\), \(S(1)=1\); \(K(0)=\tfrac{1}{1+1}=0.5\), \(S(0)=1+0.25+0.25=1.5\); \(J^*=\tfrac12\cdot1.5=0.75\).</p>
+<p>Brute force: \(u(1)\) only adds cost and nothing is charged at the end, so \(u(1)=0\). Then \(J=\tfrac12(1+u_0^2)+\tfrac12(1+u_0)^2\), whose slope \(u_0+(1+u_0)=0\) gives \(u_0=-0.5=-K(0)x(0)\) and \(J=\tfrac12(1.25)+\tfrac12(0.25)=0.75\). Both routes agree. This is the self-check above with \(Q=R=1\) instead of 2: every \(S\) and \(J^*\) halves while the gains stay the same, which is the \(\tfrac12\) trap seen from the other side.</p></div>
+<p><b>Vocabulary.</b> <em>cost-to-go</em> / <em>value function</em>: the cost still remaining from here to the end. <em>Backward recursion</em> (backward induction): solving from the last step back to the first. <em>Principle of optimality</em>: whatever you do now, the rest of the path should itself be optimal.</p>
+</details>
 <div class="ex"><p><b>Example (Lee Ex 5.2).</b> \(x(k+1)=2x+u\), \(J=\sum_{k=0}^{2}(x^2+u^2)\), \(S(3)=0\): \(K(2)=0,\ S(2)=2;\ K(1)=1,\ S(1)=6;\ K(0)=1.5,\ S(0)=8\).</p></div>
 <div class="refs"><b>References:</b> <a class="cite" href="../../resources/lph-lecture-05-optimal-control-lqr.pdf#page=10" data-pages="lph-lecture-05-optimal-control-lqr:10-17">Lee Lect 5 pp. 10&ndash;17 (principle of optimality, LQR by dynamic programming, Example 5.2)</a> &middot; <a class="cite" href="../../resources/lph-lecture-05-optimal-control-lqr.pdf#page=17" data-pages="lph-lecture-05-optimal-control-lqr:17-22">pp. 17&ndash;22 (Riccati difference equation, Example 5.3)</a></div>
 <div class="chk">\(x(k+1)=0.5x+u\), \(J=\sum_{k=0}^{1}(x^2+u^2)\): \(K(0)=\) <input aria-label="K(0)"> <button class="btn">check</button><span class="fb"></span></div>

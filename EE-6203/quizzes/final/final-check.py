@@ -161,6 +161,13 @@ for _ in range(2):
 assert seq == [0, F(1, 2)] and S == 3
 x0 = F(1); u0 = -F(1, 2) * x0; x1 = x0 + u0
 assert x0**2 + u0**2 + x1**2 == F(1, 2) * S * x0**2 == F(3, 2)
+# L1 from-scratch block: a = b = Q = R = 1, S(2) = 0 -> K(1) = 0, S(1) = 1, K(0) = 1/2, S(0) = 3/2, J* = 3/4; shorter form agrees
+S, seq = F(0), []
+for _ in range(2):
+    Kk = S / (S + 1); Sn = (1 - Kk) ** 2 * S + Kk * Kk + 1
+    assert Sn == 1 + S - S * S / (1 + S); S = Sn; seq.append((Kk, S))
+assert seq == [(0, 1), (F(1, 2), F(3, 2))]
+u0 = -F(1, 2); assert F(1, 2) * (1 + u0**2) + F(1, 2) * (1 + u0)**2 == F(1, 2) * S == F(3, 4)
 # L2: x(k+1) = 2x + u, Q = R = 2, infinite horizon: S^2 - 8S - 4 = 0
 S = 0.0
 for _ in range(300):
