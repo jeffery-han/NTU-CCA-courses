@@ -165,7 +165,10 @@ valid only when every pole of \((1-z^{-1})X(z)\) is strictly inside the unit cir
 
 <div class="card" data-k="zas">
 <h3>Z3. Pulse transfer function with a zero-order hold <span class="badge ref">Refresh</span><span class="tag">most recalled papers</span></h3>
-<div class="formula">\[G_{ZAS}(z)=(1-z^{-1})\,\mathcal Z\!\left[\frac{G(s)}{s}\right],\qquad \frac{Y(z)}{R(z)}=\frac{C(z)G_{ZAS}(z)}{1+C(z)G_{ZAS}(z)}\ \text{(unity feedback)}\]</div>
+<div class="formula">\[\begin{aligned}
+G_{ZAS}(z)&=(1-z^{-1})\,\mathcal Z\!\left[\frac{G(s)}{s}\right],\\[4pt]
+\frac{Y(z)}{R(z)}&=\frac{C(z)G_{ZAS}(z)}{1+C(z)G_{ZAS}(z)}\ \text{(unity feedback)}
+\end{aligned}\]</div>
 <p>Do the partial fractions of \(G(s)/s\) in \(s\), look up each term (rows below), then multiply by \((z-1)/z\). A sampling period such as \(T=\ln 2\) makes \(e^{-T}=\tfrac12\): the examiner wants clean numbers.</p>
 <div class="ex"><p><b>Example.</b> \(G(s)=\dfrac{1}{s+1}\): \(\dfrac{G}{s}=\dfrac1s-\dfrac1{s+1}\to\dfrac{z}{z-1}-\dfrac{z}{z-e^{-T}}\). Times \((z-1)/z\): \(G_{ZAS}=\dfrac{1-e^{-T}}{z-e^{-T}}\).</p></div>
 <div class="pit"><b>Pitfall.</b> Block diagrams with samplers in different places give different results: \(\mathcal Z[G_1G_2]\ne G_1(z)G_2(z)\). Re-read the sampler positions.</div>
@@ -296,7 +299,11 @@ Type = number of poles of \(CG\) at \(z=1\). \(K_p=\lim_{z\to1}CG\), \(K_v=\lim_
 
 <div class="card" data-k="pz" data-sel="1">
 <h3>P1. Pole-zero matching, bilinear transform, programming <span class="badge ref">Refresh</span><span class="tag">recalled 2016, 2018, 2021, 2022</span></h3>
-<div class="formula">\[\text{P-Z: } s=a\mapsto z=e^{aT},\ \text{zeros at } s=\infty\mapsto z=-1,\ \alpha \text{ from } D(z)\big|_{z=1}=D(s)\big|_{s=0}.\qquad \text{Bilinear: } s=\frac2T\,\frac{z-1}{z+1}.\]</div>
+<div class="formula">\[\begin{aligned}
+\text{P-Z:}\quad&s=a\mapsto z=e^{aT},\quad \text{zeros at } s=\infty\mapsto z=-1,\\
+&\alpha \text{ from } D(z)\big|_{z=1}=D(s)\big|_{s=0}.\\[4pt]
+\text{Bilinear:}\quad&s=\frac2T\,\frac{z-1}{z+1}.
+\end{aligned}\]</div>
 <details class="start"><summary>Start here: what \(D(z)\) is, and why poles go to \(e^{aT}\) and zeros at infinity go to \(-1\)</summary>
 <p><b>Picture.</b> Earlier you design an analog controller \(D(s)\) (a PI or a lead) as if the loop were continuous. The computer cannot run \(D(s)\): it only sees samples \(e(k)\) every \(T\) seconds and must output \(u(k)\). \(D(z)\) is the <em>digital copy</em> of \(D(s)\): \(U(z)=D(z)E(z)\), which becomes a difference equation the computer runs (the "Implementation" paragraph below). The course calls it \(G_D(z)\) or \(C(z)\) (<a class="cite" href="../../resources/lecture-notes-chapters-05-06.pdf#page=4" data-pages="lecture-notes-chapters-05-06:4-5">Wen Ch 5 pp. 4&ndash;5, &sect;5.2</a>). Pole-zero matching is one way to make the copy (<a class="cite" href="../../resources/lecture-notes-chapters-05-06.pdf#page=14" data-pages="lecture-notes-chapters-05-06:14-15">pp. 14&ndash;15</a>).</p>
 <div class="tbl-wrap"><table class="sym"><thead><tr><th>Symbol</th><th>Meaning</th><th>Who sets it</th></tr></thead><tbody>
@@ -370,7 +377,11 @@ Both lines use the <em>same</em> past values \(h(k-1),\dots\), so one chain of s
 <div class="card" data-k="th">
 <h3>S1. From a continuous model to \(\Phi\) and \(\Theta\) <span class="badge ref">Refresh</span><span class="tag">7 of 7 recalled papers</span></h3>
 <p>With a zero-order hold, the input is constant over each period, so the exact discrete model is</p>
-<div class="formula">\[\mathbf x(k+1)=\mathbf\Phi\mathbf x(k)+\mathbf\Theta u(k),\qquad \mathbf\Phi=e^{\mathbf AT}=\mathcal L^{-1}\!\left[(s\mathbf I-\mathbf A)^{-1}\right]_{t=T},\qquad \mathbf\Theta=\int_0^T e^{\mathbf A\tau}\,d\tau\,\mathbf B,\]
+<div class="formula">\[\begin{aligned}
+\mathbf x(k+1)&=\mathbf\Phi\mathbf x(k)+\mathbf\Theta u(k),\\[4pt]
+\mathbf\Phi&=e^{\mathbf AT}=\mathcal L^{-1}\!\left[(s\mathbf I-\mathbf A)^{-1}\right]_{t=T},\\[4pt]
+\mathbf\Theta&=\int_0^T e^{\mathbf A\tau}\,d\tau\,\mathbf B,
+\end{aligned}\]
 and \(\mathbf C,\mathbf D\) are unchanged.</div>
 <details class="start"><summary>Start here: where \(\mathbf\Phi\) and \(\mathbf\Theta\) come from, and why \(\mathbf\Theta\ne T\mathbf B\)</summary>
 <p><b>Picture.</b> The plant runs continuously, \(\dot{\mathbf x}=\mathbf A\mathbf x+\mathbf B u\), but the computer only touches it at \(t=0,T,2T,\dots\). The zero-order hold keeps \(u\) constant between touches. So one period is a self-contained problem: start at \(\mathbf x(k)\), hold \(u(k)\) for \(T\) seconds, land at \(\mathbf x(k+1)\). \(\mathbf\Phi\) and \(\mathbf\Theta\) are the two numbers-in-a-matrix that describe that one hop (<a class="cite" href="../../resources/lph-lecture-01-discrete-state-space-models.pdf#page=16" data-pages="lph-lecture-01-discrete-state-space-models:16-20">Lee Lect 1 pp. 16&ndash;20</a>).</p>
@@ -409,7 +420,11 @@ Physical check: a constant acceleration \(u\) held for \(T\) gives speed \(uT\) 
 
 <div class="card" data-k="rec">
 <h3>S2. Transfer function, poles, state recursion <span class="badge ref">Refresh</span></h3>
-<div class="formula">\[G(z)=\mathbf C(z\mathbf I-\mathbf\Phi)^{-1}\mathbf\Theta+D,\qquad \text{poles}=\text{roots of }\det(z\mathbf I-\mathbf\Phi),\qquad \mathbf x(k)=\mathbf\Phi^k\mathbf x(0)+\sum_{j=0}^{k-1}\mathbf\Phi^{k-1-j}\mathbf\Theta u(j).\]</div>
+<div class="formula">\[\begin{aligned}
+G(z)&=\mathbf C(z\mathbf I-\mathbf\Phi)^{-1}\mathbf\Theta+D,\\[4pt]
+\text{poles}&=\text{roots of }\det(z\mathbf I-\mathbf\Phi),\\[4pt]
+\mathbf x(k)&=\mathbf\Phi^k\mathbf x(0)+\sum_{j=0}^{k-1}\mathbf\Phi^{k-1-j}\mathbf\Theta u(j).
+\end{aligned}\]</div>
 <p>Discrete poles are \(e^{s_iT}\). Two quick checks for any \(G(z)\) you derive: its poles are those numbers, and \(G(1)\) equals the continuous DC gain.</p>
 <details class="start"><summary>Start here: where \(G(z)\), the poles, the \(G(1)\) check and the recursion come from</summary>
 <p><b>Picture.</b> Everything on this card is one equation used in three ways: transform it (gives \(G(z)\) and the poles), set it to steady state (gives \(G(1)\)), or unroll it step by step (gives the recursion). Lee's version is on <a class="cite" href="../../resources/lph-lecture-01-discrete-state-space-models.pdf#page=21" data-pages="lph-lecture-01-discrete-state-space-models:21-28">Lect 1 pp. 21&ndash;28</a>; the derivations below are my own working.</p>
@@ -451,7 +466,11 @@ Physical check: acceleration \(1\) for \(1\) s gives distance \(\tfrac12\cdot1\c
 
 <div class="card" data-k="k1" data-k2="k2">
 <h3>S3. Controllability, observability, Ackermann, deadbeat control <span class="badge ref">Refresh</span><span class="tag">Ackermann K in 7 of 7</span></h3>
-<div class="formula">\[\mathbf W_C=[\mathbf B\ \ \mathbf{AB}\ \cdots\ \mathbf A^{n-1}\mathbf B],\quad \mathbf W_O=\begin{bmatrix}\mathbf C\\ \mathbf{CA}\\ \vdots\\ \mathbf{CA}^{n-1}\end{bmatrix},\quad \mathbf K=[0\ \cdots\ 0\ 1]\,\mathbf W_C^{-1}\,\alpha_c(\mathbf A),\quad u=-\mathbf K\mathbf x.\]</div>
+<div class="formula">\[\begin{aligned}
+\mathbf W_C&=[\mathbf B\ \ \mathbf{AB}\ \cdots\ \mathbf A^{n-1}\mathbf B],\\[4pt]
+\mathbf W_O&=\begin{bmatrix}\mathbf C\\ \mathbf{CA}\\ \vdots\\ \mathbf{CA}^{n-1}\end{bmatrix},\\[4pt]
+\mathbf K&=[0\ \cdots\ 0\ 1]\,\mathbf W_C^{-1}\,\alpha_c(\mathbf A),\qquad u=-\mathbf K\mathbf x.
+\end{aligned}\]</div>
 <p>\(\alpha_c(z)\) is the desired closed-loop polynomial; \(\alpha_c(\mathbf A)\) replaces \(z^i\) by \(\mathbf A^i\) and the constant by a multiple of \(\mathbf I\). <b>Deadbeat control</b>: all poles at 0, \(\alpha_c=z^n\), the state reaches zero in at most \(n\) steps. Always verify: \(\det(z\mathbf I-\mathbf A+\mathbf{BK})=\alpha_c(z)\).</p>
 <details class="start"><summary>Start here: what \(\mathbf W_C\) and \(\mathbf W_O\) test, why Ackermann picks the last row, and why deadbeat ends in \(n\) steps</summary>
 <p><b>Picture.</b> You have a discrete plant and you measure (or know) its state. <b>Controllability</b> asks: can the input push the state anywhere? <b>Observability</b> asks: can the output tell you where the state is? <b>State feedback</b> \(u=-\mathbf K\mathbf x\) then moves the closed-loop poles wherever you want; <b>deadbeat</b> puts them all at \(0\), so the state is driven to exactly zero in \(n\) steps. Lee's version: controllability <a class="cite" href="../../resources/lph-lecture-02-canonical-forms-controllability.pdf#page=14" data-pages="lph-lecture-02-canonical-forms-controllability:14">Lect 2 p. 14</a>, observability <a class="cite" href="../../resources/lph-lecture-03-observability-state-feedback-deadbeat.pdf#page=2" data-pages="lph-lecture-03-observability-state-feedback-deadbeat:2">Lect 3 p. 2</a>, Ackermann and deadbeat <a class="cite" href="../../resources/lph-lecture-03-observability-state-feedback-deadbeat.pdf#page=21" data-pages="lph-lecture-03-observability-state-feedback-deadbeat:21-27">Lect 3 pp. 21&ndash;27</a>. Lee states Ackermann's formula with "the proof is omitted" (p. 21); the short proof below is my own working.</p>
@@ -615,7 +634,10 @@ The matrix \(\mathbf L_O\mathbf C=\begin{bmatrix}l_1&0\\l_2&0\end{bmatrix}\) onl
 <p><b>Self-check 2.</b> Same plant with \(\mathbf C=[1\ \ 0]\) and \(T=0.5\). Put both observer poles at \(0.5\) (\(\alpha_O=z^2-z+0.25\)). Find \(\mathbf L_O\) by coefficient matching, then confirm it with Ackermann.</p>
 <details><summary>Answer</summary><p>Matching: \(l_1-2=-1\Rightarrow l_1=1\), then \(0.5\,l_2+1-1=0.25\Rightarrow l_2=0.5\). Ackermann: \(\alpha_O(\mathbf A)=\mathbf A^2-\mathbf A+0.25\mathbf I=\begin{bmatrix}0.25&0.5\\0&0.25\end{bmatrix}\). The last column of \(\mathbf W_O^{-1}=\begin{bmatrix}1&0\\-2&2\end{bmatrix}\) is \([0\ \ 2]^T\), so \(\mathbf L_O=[0.5\cdot2\ \ \ 0.25\cdot2]^T=[1\ \ 0.5]^T\). Pole check: \(\mathbf A-\mathbf L_O\mathbf C=\begin{bmatrix}0&0.5\\-0.5&1\end{bmatrix}\) has trace \(1\) and determinant \(0.25\), so its polynomial is \(z^2-z+0.25\).</p></details>
 </details>
-<div class="formula">\[\hat{\mathbf x}(k+1)=\mathbf A\hat{\mathbf x}(k)+\mathbf Bu(k)+\mathbf L_O\,[y(k)-\mathbf C\hat{\mathbf x}(k)],\qquad \mathbf e(k+1)=(\mathbf A-\mathbf L_O\mathbf C)\,\mathbf e(k),\ \ \mathbf e=\mathbf x-\hat{\mathbf x}.\]
+<div class="formula">\[\begin{aligned}
+\hat{\mathbf x}(k+1)&=\mathbf A\hat{\mathbf x}(k)+\mathbf Bu(k)+\mathbf L_O\,[y(k)-\mathbf C\hat{\mathbf x}(k)],\\[4pt]
+\mathbf e(k+1)&=(\mathbf A-\mathbf L_O\mathbf C)\,\mathbf e(k),\qquad \mathbf e=\mathbf x-\hat{\mathbf x}.
+\end{aligned}\]
 \[\mathbf L_O=\alpha_O(\mathbf A)\,\mathbf W_O^{-1}\begin{bmatrix}0\\ \vdots\\ 1\end{bmatrix}\quad\text{(Ackermann, dual of the controller formula)}.\]</div>
 <p>Choose the observer poles (roots of \(\alpha_O\)) <b>2&ndash;4 times faster</b> than the controller poles, or all at 0 for a <b>deadbeat error</b>: then \((\mathbf A-\mathbf L_O\mathbf C)^n=\mathbf 0\) and the estimate is exact after \(n\) samples. "Prediction" because \(\hat{\mathbf x}(k+1)\) uses measurements only up to \(k\). The observer needs \((\mathbf A,\mathbf C)\) observable.</p>
 <div class="ex"><p><b>Example (Lee Ex 4.3).</b> Double integrator, \(\mathbf C=[1\ 0]\), deadbeat error: \(\mathbf L_O=\left[2\ \ \tfrac1T\right]^T\). With \(T=0.5\): \(\mathbf A-\mathbf L_O\mathbf C=\begin{bmatrix}-1&0.5\\-2&1\end{bmatrix}\), whose square is \(\mathbf 0\).</p></div>
@@ -780,7 +802,11 @@ u(k)&=-[\mathbf K\ \ K_I]\begin{bmatrix}\mathbf x\\x_I\end{bmatrix}(k)+\mathbf K
 <h3>L1. Linear quadratic regulator: finite horizon <span class="badge focus">Exam focus</span><span class="tag">recalled 2020, 2022</span></h3>
 <p><b>Idea.</b> Instead of choosing pole positions, choose how much you care about state error (\(\mathbf Q\)) versus control effort (\(\mathbf R\)). Bellman's principle: solve backwards from the last step.</p>
 <div class="formula">\[J=\tfrac12\mathbf x^T(N)\mathbf S_N\mathbf x(N)+\tfrac12\sum_{k=0}^{N-1}\left[\mathbf x^T\mathbf Q\mathbf x+\mathbf u^T\mathbf R\mathbf u\right]\]
-\[\mathbf K(k)=\left[\mathbf B^T\mathbf S(k+1)\mathbf B+\mathbf R\right]^{-1}\mathbf B^T\mathbf S(k+1)\mathbf A,\qquad \mathbf S(k)=(\mathbf A-\mathbf B\mathbf K(k))^T\mathbf S(k+1)(\mathbf A-\mathbf B\mathbf K(k))+\mathbf K^T(k)\mathbf R\mathbf K(k)+\mathbf Q,\]
+\[\begin{aligned}
+\mathbf K(k)&=\left[\mathbf B^T\mathbf S(k+1)\mathbf B+\mathbf R\right]^{-1}\mathbf B^T\mathbf S(k+1)\mathbf A,\\[4pt]
+\mathbf S(k)&=(\mathbf A-\mathbf B\mathbf K(k))^T\mathbf S(k+1)(\mathbf A-\mathbf B\mathbf K(k))\\
+&\quad+\mathbf K^T(k)\mathbf R\mathbf K(k)+\mathbf Q,
+\end{aligned}\]
 \[u^*(k)=-\mathbf K(k)\mathbf x(k),\qquad J^*=\tfrac12\mathbf x^T(0)\mathbf S(0)\mathbf x(0).\]</div>
 <div class="pit"><b>The ½ trap.</b> Lee's cost carries a ½. So a question written \(J=\sum(x^2+u^2)\) means \(Q=R=2\) (his Example 5.2 does exactly this). The gains do not change, but \(\mathbf S\) and \(J^*\) do.</div>
 <div class="ex"><p><b>Example (Lee Ex 5.2).</b> \(x(k+1)=2x+u\), \(J=\sum_{k=0}^{2}(x^2+u^2)\), \(S(3)=0\): \(K(2)=0,\ S(2)=2;\ K(1)=1,\ S(1)=6;\ K(0)=1.5,\ S(0)=8\).</p></div>
@@ -791,7 +817,10 @@ u(k)&=-[\mathbf K\ \ K_I]\begin{bmatrix}\mathbf x\\x_I\end{bmatrix}(k)+\mathbf K
 <div class="card" data-k="lq2" data-k2="lq2s">
 <h3>L2. Infinite horizon: the algebraic Riccati equation <span class="badge focus">Exam focus</span><span class="tag">recalled 2017&ndash;2023, 5 times</span></h3>
 <p>As \(N\to\infty\), \(\mathbf S(k)\) settles to a constant \(\hat{\mathbf S}\), and the gain becomes constant:</p>
-<div class="formula">\[\hat{\mathbf S}=\mathbf A^T\hat{\mathbf S}\mathbf A-\mathbf A^T\hat{\mathbf S}\mathbf B\left(\mathbf B^T\hat{\mathbf S}\mathbf B+\mathbf R\right)^{-1}\mathbf B^T\hat{\mathbf S}\mathbf A+\mathbf Q,\qquad \mathbf K=\left(\mathbf B^T\hat{\mathbf S}\mathbf B+\mathbf R\right)^{-1}\mathbf B^T\hat{\mathbf S}\mathbf A.\]</div>
+<div class="formula">\[\begin{aligned}
+\hat{\mathbf S}&=\mathbf A^T\hat{\mathbf S}\mathbf A-\mathbf A^T\hat{\mathbf S}\mathbf B\left(\mathbf B^T\hat{\mathbf S}\mathbf B+\mathbf R\right)^{-1}\mathbf B^T\hat{\mathbf S}\mathbf A+\mathbf Q,\\[4pt]
+\mathbf K&=\left(\mathbf B^T\hat{\mathbf S}\mathbf B+\mathbf R\right)^{-1}\mathbf B^T\hat{\mathbf S}\mathbf A.
+\end{aligned}\]</div>
 <p>For a scalar plant this is a quadratic in \(S\): take the <b>positive</b> root (the other gives an unstable loop). Stability needs \((\mathbf A,\mathbf B)\) controllable and \((\mathbf A,\mathbf C)\) observable with \(\mathbf Q=\mathbf C^T\mathbf C\). Past papers then ask for \(u^*(k)\), the closed-loop pole and \(\mathbf x(k)\) for a few steps.</p>
 <div class="ex"><p><b>Example (Lee Ex 5.4).</b> \(\mathbf A=\begin{bmatrix}1&1\\1&0\end{bmatrix}\), \(\mathbf B=[1\ 0]^T\): \(\mathbf K=[1\ \ 0.7913]\), closed loop \(\begin{bmatrix}0&0.2087\\1&0\end{bmatrix}\), poles \(\pm0.4568\), so \(\mathbf x(2)=[0.2087\ \ 0]^T\). The slide prints 0.2807: a typo (its own \(\mathbf x(30)=0.62\times10^{-10}=0.2087^{15}\) confirms 0.2087).</p></div>
 <div class="refs"><b>References:</b> <a class="cite" href="../../resources/lph-lecture-05-optimal-control-lqr.pdf#page=23" data-pages="lph-lecture-05-optimal-control-lqr:23-26">Lee Lect 5 pp. 23&ndash;26 (infinite-time problem, Example 5.4)</a></div>
