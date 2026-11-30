@@ -834,13 +834,16 @@ which is the card's \(\mathbf K(k)=[\mathbf B^T\mathbf S\mathbf B+\mathbf R]^{-1
 \[S(k)=(a-bK)^2S(k+1)+RK^2+Q,\]
 the card's \(\mathbf S(k)\) line. Read it term by term: <b>where you land next</b> (\((a-bK)x\), priced at \(S(k+1)\)) + <b>what you pushed</b> + <b>where you are</b>. That is why you do not memorise it: it is just "this step's fees plus the next bowl".</p>
 <p><b>Why each rule.</b> Backwards, because only the last step is known without guessing the future. Quadratic in, quadratic out: a bowl plus a parabola minimised over \(u\) is a bowl, so one number \(S\) carries all the future. If \(S_N=0\), the last push is free of any future reward, so \(K(N-1)=0\): never push on the last step. The \(\tfrac12\) trap: multiplying \(Q\), \(R\) and \(S_N\) by 2 multiplies every \(S(k)\) by 2, and the 2 cancels in \(K=\dfrac{bSa}{b^2S+R}\). So the gains stay, \(S\) and \(J^*\) double.</p>
-<p><b>Worked on Ex 5.2</b> (\(a=2,\ b=1\), \(J=\sum_{0}^{2}(x^2+u^2)\Rightarrow Q=R=2\), top limit 2 so \(N=3\), \(S(3)=0\)):</p>
+<div class="ex"><p><b>Ex 5.2, the question</b> (<a class="cite" href="../../resources/lph-lecture-05-optimal-control-lqr.pdf#page=16" data-pages="lph-lecture-05-optimal-control-lqr:16-17">Lee Lect 5 p. 16, slide 32; answer p. 17, slide 33</a>). Consider
+\[x(k+1)=2x(k)+u(k),\qquad J=\sum_{k=0}^{2}\big(x^2(k)+u^2(k)\big).\]
+Find the optimal gain schedule \(K(k)\) and the minimum cost \(J^*\).</p></div>
+<p><b>Worked on Ex 5.2.</b> Read off the plant: \(a=2,\ b=1\). Match Lee's \(\tfrac12\) form: \(x^2+u^2=\tfrac12(2x^2+2u^2)\), so \(Q=R=2\). The top limit is 2, so \(N=3\); there is no \(x(3)\) term, so \(S(3)=0\). Now loop \(k=2,1,0\):</p>
 <div class="tbl-wrap"><table class="sym"><thead><tr><th>\(k\)</th><th>\(K(k)=\dfrac{2S(k+1)}{S(k+1)+2}\)</th><th>\(S(k)=(2-K)^2S(k+1)+2K^2+2\)</th></tr></thead><tbody>
 <tr><td>2</td><td>\(0/2=0\)</td><td>\(0+0+2=2\)</td></tr>
 <tr><td>1</td><td>\(4/4=1\)</td><td>\(1\cdot2+2+2=6\)</td></tr>
 <tr><td>0</td><td>\(12/8=1.5\)</td><td>\(0.25\cdot6+4.5+2=8\)</td></tr>
 </tbody></table></div>
-<p>So \(J^*=\tfrac12\cdot8\,x(0)^2=4x(0)^2\). Note the gain changes from step to step (1.5, then 1, then 0): a finite horizon gives a time-varying controller.</p>
+<p>So \(J^*=\tfrac12\cdot8\,x(0)^2=4x(0)^2\). Note the gain changes from step to step (1.5, then 1, then 0): a finite horizon gives a time-varying controller. Lee writes the schedule as \(\{K(0),K(1)\}=\{1.5,\ 1\}\) and leaves out \(K(2)=0\), because a zero gain means "do not push" (p. 17).</p>
 <p><b>Method to remember:</b> convert \(J\) to Lee's \(\tfrac12\) form to get \(Q,R\) → set \(S(N)\) → loop \(k=N-1\) down to 0: \(K\) from the <em>old</em> \(S\), then the new \(S\) → \(u^*(k)=-K(k)x(k)\), \(J^*=\tfrac12S(0)x(0)^2\).</p>
 <p><b>Self-check.</b> \(x(k+1)=x+u\), \(J=\sum_{k=0}^{1}(x^2+u^2)\), \(x(0)=1\). Find \(K(1),K(0)\) and \(J^*\), then check \(J^*\) by simulating.</p>
 <details><summary>Answer</summary><p>\(Q=R=2\), \(N=2\), \(S(2)=0\). \(K(1)=0\), \(S(1)=2\). \(K(0)=\dfrac{2}{2+2}=0.5\), \(S(0)=0.25\cdot2+2\cdot0.25+2=3\). \(J^*=\tfrac12\cdot3\cdot1=1.5\). Simulate: \(u(0)=-0.5\), \(x(1)=0.5\), \(u(1)=0\); \(J=1+0.25+0.25+0=1.5\). Without the \(\tfrac12\) fix you would get \(J^*=0.75\), half the true sum.</p></details>
