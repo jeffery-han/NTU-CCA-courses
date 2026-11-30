@@ -35,6 +35,15 @@ E2 sat 2026-11-29: 20.0/25 (`final-primer-e2-attempt-2026-11-29-marked.md`).  C1
 | E2-2 | ½ | E2(a)(iii) ramp error (slip) | numerator 0.18/0.3 → Kv = 6 → 0.167 | K = 2 dropped in 0.2(z+0.8) at z = 1: 0.36 not 0.18 | Plug the actual K into 1 + CG before taking the limit; sanity: higher K, smaller error | R6 open |
 | E2-3 | ½ | E2(b)(i) u(0) (slip) | u(0) = 10 − 7/(−0.8) = 18.75 | Row 19 (a^{k−1}) holds for k ≥ 1 only; at k = 0 that term is zero, so u(0) = 10 | Initial value: u(0) = lim z→∞ U(z) = 10; apply a^{k−1} rows from k = 1 | R6 open |
 
+E3 sat 2026-11-30: 13.5/25 (`final-primer-e3-attempt-2026-11-30-marked.md`).  Below the line: retry R7 before E4.
+
+| # | Marks lost | Item | What was written | Why wrong | Rule | Retry |
+|---|---|---|---|---|---|---|
+| E3-1 | ~5 (with follow-through) | 2×2 inverse, (sI − A)⁻¹ and (zI − Φ)⁻¹ (concept, twice) | [s −1; 0 s+2]⁻¹ = [1/(s+2), 1/(s(s+2)); 0, 1/s] | adj swaps the diagonal, but dividing by det = s(s+2) cancels: (1,1) = (s+2)/(s(s+2)) = 1/s.  For a triangular matrix each diagonal entry of the inverse is 1/(its own entry) | [a b; 0 d]⁻¹ = [1/a, −b/(ad); 0, 1/d].  Check: d/dt e^{At} at t = 0 must give A; the integrator state x₁ keeps the 1 (eigenvalue 1) in Φ | R7 open |
+| E3-2 | 2 | Θ₁ = ∫₀ᵀ (1 − e^{−2σ})/2 dσ (slip) | [½ + e^{−2σ}/4] at T only → 0.4176 | ∫½ dσ = σ/2, not ½; lower limit dropped.  Θ₁ = T/2 − (1 − e^{−2T})/4 = 0.01758 | Evaluate both limits.  Sanity: Θ ≈ [T²/2; T] for small T (position cannot exceed T²/2 = 0.02 from a unit input) | R7 open |
+| E3-3 | 2½ | (d)(ii), (iii) used the continuous A for one sample step (concept) | x(1) = A x(0) = [x₂(0); −2x₂(0)] → x(0) = [0; 0.1] | The discrete recursion is x(k+1) = Φx(k) + Θu(k); A is a rate, not a one-step map | After discretising, A and B disappear: every discrete question (W_C, W_O, recursion) uses Φ, Θ | R7 open |
+| E3-4 | ½ | DC check (c) | lim G(s) = ½ vs 2.588, mismatch noticed, not traced | Left side is lim sG(s) (G(s) has an integrator, G(s) → ∞).  The mismatch was a real alarm: it came from Θ₁ and the inverse | lim sG(s) = lim (z − 1)G(z)/(Tz) (= (1 − z⁻¹)G/T).  A failed check means stop and trace (third time: E1-5) | R7 open |
+
 ## Mock B
 
 Not yet sat.
