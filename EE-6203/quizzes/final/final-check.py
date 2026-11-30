@@ -104,6 +104,16 @@ assert (ALC[0][0] + ALC[1][1], ALC[0][0] * ALC[1][1] - ALC[0][1] * ALC[1][0]) ==
 # Ex 4.3 statement on the card: deadbeat L = [2, 1/T], (A - LC)^2 = 0
 L43 = mm(poly2(A, 0, 0), mm(inv2(Wo), [[0], [1]]))
 assert L43 == [[2], [1 / T]]
+# O1 start-here: deadbeat error trace, Ex 4.1 (T = 0.1, alpha = z^2 - 0.8z + 0.32), self-checks (C = [0 1]; poles 0.5, 0.5)
+E43 = [[A[i][j] - L43[i][0] * Cm[0][j] for j in range(2)] for i in range(2)]
+assert E43 == [[-1, F(1, 2)], [-2, 1]] and mm(E43, E43) == [[0, 0], [0, 0]] and inv2(Wo) == [[1, 0], [-2, 2]]
+l1 = 2 - F(8, 10); l2 = (F(32, 100) - 1 + l1) / F(1, 10); assert (l1, l2) == (F(6, 5), F(26, 5))
+A1 = [[F(1), F(1, 10)], [F(0), F(1)]]; W1 = [[F(1), F(0)], mm([[F(1), F(0)]], A1)[0]]
+assert mm(poly2(A1, F(-8, 10), F(32, 100)), mm(inv2(W1), [[0], [1]])) == [[l1], [l2]]
+assert [[0, 1], mm([[0, 1]], A)[0]] == [[0, 1], [0, 1]]
+L5 = mm(poly2(A, F(-1), F(1, 4)), mm(inv2(Wo), [[0], [1]])); assert L5 == [[1], [F(1, 2)]]
+A5 = [[A[i][j] - L5[i][0] * Cm[0][j] for j in range(2)] for i in range(2)]
+assert A5 == [[0, F(1, 2)], [F(-1, 2), 1]] and (A5[0][0] + A5[1][1], A5[0][0] * A5[1][1] - A5[0][1] * A5[1][0]) == (1, F(1, 4))
 # O2: reduced-order, Aaa = 1, Aab = T, Abb = 1, pole 0.4: z - 1 + T Lr = z - 0.4
 got['lr'] = (1 - F(4, 10)) / T
 assert (1 - F(5, 10)) / F(1, 10) == 5                         # Ex 4.4 on the card
