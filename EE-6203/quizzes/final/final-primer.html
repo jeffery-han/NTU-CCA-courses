@@ -651,7 +651,17 @@ The matrix \(\mathbf L_O\mathbf C=\begin{bmatrix}l_1&0\\l_2&0\end{bmatrix}\) onl
 <p><b>Derived 2: the observer and its error (Lee (17.3), (17.5), <a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=14" data-pages="lph-lecture-04-observers-integral-control:14">p. 14</a>).</b> Put the substitutions into the O1 observer:
 \[\hat x_b(k+1)=A_{bb}\hat x_b+\big[A_{ba}y+B_bu\big]+L_r\big[m(k)-A_{ab}\hat x_b\big].\]
 Subtract this from the bottom row of Base 1. The known input cancels, and \(m=A_{ab}x_b\) gives \(L_r(A_{ab}x_b-A_{ab}\hat x_b)=L_rA_{ab}e_b\). So \(e_b(k+1)=(A_{bb}-L_rA_{ab})\,e_b(k)\). This is the same four steps as O1 Derived 2, on a smaller system.</p>
-<p><b>Derived 3: the implementable form (17.4).</b> Write out \(m(k)\) and collect the coefficient of each signal:</p>
+<p><b>Derived 3: the implementable form (17.4).</b> Start from the Derived 2 observer:
+\[\hat x_b(k+1)=A_{bb}\hat x_b(k)+A_{ba}y(k)+B_bu(k)+L_r\big[m(k)-A_{ab}\hat x_b(k)\big].\]
+<b>Step 1: substitute \(m(k)\).</b> \(m(k)\) is a name, not a sensor, so the computer needs it in terms of signals it actually has. Put in \(m(k)=y(k+1)-A_{aa}y(k)-B_au(k)\):
+\[\hat x_b(k+1)=A_{bb}\hat x_b(k)+A_{ba}y(k)+B_bu(k)+L_r\big[\,y(k+1)-A_{aa}y(k)-B_au(k)-A_{ab}\hat x_b(k)\,\big].\]
+<b>Step 2: multiply \(L_r\) into the bracket.</b>
+\[\hat x_b(k+1)=A_{bb}\hat x_b(k)+A_{ba}y(k)+B_bu(k)+L_ry(k+1)-L_rA_{aa}y(k)-L_rB_au(k)-L_rA_{ab}\hat x_b(k).\]
+<b>Step 3: group the terms by signal.</b> Each signal now appears once or twice; pair them up:
+\[\hat x_b(k+1)=\underbrace{\big(A_{bb}\hat x_b-L_rA_{ab}\hat x_b\big)}_{\hat x_b\text{ terms}}+\underbrace{L_ry(k+1)}_{y(k+1)\text{ term}}+\underbrace{\big(A_{ba}y-L_rA_{aa}y\big)}_{y(k)\text{ terms}}+\underbrace{\big(B_bu-L_rB_au\big)}_{u(k)\text{ terms}}.\]
+<b>Step 4: factor out each signal.</b> This is (17.4):
+\[\boxed{\hat x_b(k+1)=(A_{bb}-L_rA_{ab})\,\hat x_b(k)+L_r\,y(k+1)+(A_{ba}-L_rA_{aa})\,y(k)+(B_b-L_rB_a)\,u(k)}\]
+So the four coefficients are:</p>
 <ul>
 <li>\(\hat x_b(k)\): \(A_{bb}-L_rA_{ab}\) (the error matrix again);</li>
 <li>\(y(k+1)\): \(L_r\);</li>
