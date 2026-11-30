@@ -133,6 +133,16 @@ assert red_obs(T5, F(2), F(1, 4)) == [0] * 4
 # O3: k_r = 1 / [C (I - A + BK)^-1 B]
 IAB = [[(1 if i == j else 0) - ABK[i][j] for j in range(2)] for i in range(2)]
 got['kr'] = 1 / mm(Cm, mm(inv2(IAB), B))[0][0]
+# O3 start-here: Ex 4.8 DC gain 0.221 -> k_r = 4.52 = k1; disturbance w gives y = (k_r + w)/k1; augmented deadbeat [10 3.5 4] tracks with w
+A8, B8, K8 = [[1, .0952], [0, .905]], [[.00484], [.0952]], [[4.52, 1.12]]
+I8 = [[(1 if i == j else 0) - A8[i][j] + B8[i][0] * K8[0][j] for j in range(2)] for i in range(2)]
+g8 = mm([[1, 0]], mm(inv2(I8), B8))[0][0]; assert abs(g8 - .221) < 5e-4 and abs(1 / g8 - 4.52) < 1e-9
+assert (4 + F(1, 2)) / 4 == F(9, 8) and (4 - F(1, 5)) / 4 == F(19, 20)
+x, xi, ys = [F(0), F(0)], F(0), []
+for _ in range(5):
+    u = -(10 * x[0] + F(7, 2) * x[1] + 4 * xi) + F(1, 2)
+    x, xi = [x[0] + x[1] / 2 + u / 8, x[1] + u / 2], xi + x[0] - 1; ys.append(x[0])
+assert ys == [F(1, 16), F(9, 16), 1, 1, 1] and xi == F(-19, 8)
 # L1: x(k+1) = 0.5x + u, Q = R = 2, S(2) = 0
 a, b, Q, R = F(1, 2), F(1), F(2), F(2)
 S = F(0)

@@ -702,10 +702,74 @@ e_b(k+1)&=(A_{bb}-L_rA_{ab})\,e_b(k),\\[4pt]
 
 <div class="card" data-k="kr">
 <h3>O3. Separation principle, reference gain, integral control <span class="badge focus">Exam focus</span><span class="tag">\(k_r\): recalled 2021, 2022</span></h3>
+<details class="start"><summary>Start here: why the observer and controller can be designed apart, where \(k_r\) comes from (and the \(k_r=k_1\) shortcut), and why integral control kills steady-state error</summary>
+<p><b>Picture.</b> Three add-ons to the S3 controller \(u=-\mathbf K\mathbf x\), each answering one practical problem. (1) The sensor gives only \(y\), so the controller uses the observer's estimate \(\hat{\mathbf x}\) instead of \(\mathbf x\) (Lee's Figure 7, <a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=19" data-pages="lph-lecture-04-observers-integral-control:19">p. 19</a>). Does that spoil the poles you placed? No. (2) \(u=-\mathbf K\mathbf x\) only drives the state to zero; to make \(y\) follow a set-point \(r\) you add \(k_r r\), scaled so a step of 1 settles at 1. (3) That scaling is exact only if the model is exact and nothing pushes on the plant. A sum of past errors keeps pushing until the error is zero, whatever the disturbance.</p>
+<p><b>Watch the letters.</b> Lee writes the estimate \(\bar{\mathbf x}\) and the error \(\mathbf x_e=\mathbf x-\bar{\mathbf x}\). This block writes \(\hat{\mathbf x}\) and \(\mathbf e=\mathbf x-\hat{\mathbf x}\).</p>
+<div class="tbl-wrap"><table class="sym"><thead><tr><th>Symbol</th><th>Meaning</th><th>Who sets it</th></tr></thead><tbody>
+<tr><td>\(\mathbf K\)</td><td>state-feedback gain (row)</td><td>you design (S3), from \(\alpha_c(z)\)</td></tr>
+<tr><td>\(\mathbf L_O\)</td><td>observer gain (column)</td><td>you design (O1), from \(\alpha_O(z)\)</td></tr>
+<tr><td>\(\mathbf e=\mathbf x-\hat{\mathbf x}\)</td><td>estimation error</td><td>follows from the two above</td></tr>
+<tr><td>\(r(k)\)</td><td>reference (set-point), a number</td><td>given</td></tr>
+<tr><td>\(k_r\)</td><td>reference gain, a number</td><td>you choose: DC gain 1</td></tr>
+<tr><td>\(x_I(k)\)</td><td>running sum of the error \(y-r\) (Lee's sign)</td><td>a new state the computer keeps</td></tr>
+<tr><td>\(K_I\)</td><td>gain on \(x_I\)</td><td>you design, with \(\mathbf K\), on the bigger system</td></tr>
+</tbody></table></div>
+<p><b>Base 1.</b> The plant \(\mathbf x(k+1)=\mathbf A\mathbf x(k)+\mathbf Bu(k)\), \(y=\mathbf C\mathbf x\).<br>
+<b>Base 2.</b> The O1 observer \(\hat{\mathbf x}(k+1)=\mathbf A\hat{\mathbf x}+\mathbf Bu+\mathbf L_O(y-\mathbf C\hat{\mathbf x})\), whose error obeys \(\mathbf e(k+1)=(\mathbf A-\mathbf L_O\mathbf C)\,\mathbf e(k)\). The \(u\) cancels in that subtraction because the observer is fed the same \(u\) as the plant, so \(\mathbf e\) does not care what \(u\) is.<br>
+<b>Base 3.</b> The final value theorem: if the loop is stable, \(\lim_{k\to\infty}y(k)=\lim_{z\to1}(z-1)Y(z)\).</p>
+<p><b>Derived 1: separation (Lee <a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=20" data-pages="lph-lecture-04-observers-integral-control:20">p. 20</a>).</b></p>
+<ol>
+<li><b>Write \(\hat{\mathbf x}\) in terms of things we track.</b> \(\hat{\mathbf x}=\mathbf x-\mathbf e\), so \(u=-\mathbf K\hat{\mathbf x}=-\mathbf K\mathbf x+\mathbf K\mathbf e\).</li>
+<li><b>Put it into the plant.</b> \(\mathbf x(k+1)=\mathbf A\mathbf x-\mathbf{BK}\mathbf x+\mathbf{BK}\mathbf e=(\mathbf A-\mathbf{BK})\mathbf x+\mathbf{BK}\,\mathbf e\).</li>
+<li><b>Stack it with the error equation</b> \(\mathbf e(k+1)=(\mathbf A-\mathbf L_O\mathbf C)\mathbf e\):
+\[\begin{bmatrix}\mathbf x\\ \mathbf e\end{bmatrix}(k+1)=\begin{bmatrix}\mathbf A-\mathbf{BK}&\mathbf{BK}\\ \mathbf 0&\mathbf A-\mathbf L_O\mathbf C\end{bmatrix}\begin{bmatrix}\mathbf x\\ \mathbf e\end{bmatrix}(k).\]
+The bottom-left block is \(\mathbf 0\) because the error never sees \(\mathbf x\) (Base 2).</li>
+<li><b>Block-triangular determinant = product of the diagonal blocks.</b> \(\det(z\mathbf I-\mathbf A_{cl})=\det(z\mathbf I-\mathbf A+\mathbf{BK})\cdot\det(z\mathbf I-\mathbf A+\mathbf L_O\mathbf C)=\alpha_c(z)\,\alpha_O(z)\).</li>
+</ol>
+<p>In plain words: the error dies out on its own schedule, and the state sees it only as a disturbance \(\mathbf{BK}\mathbf e\) that fades away. So you design \(\mathbf K\) as if you had all states, design \(\mathbf L_O\) as if there were no controller, and the combined system has both sets of poles. Lee's guideline (<a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=21" data-pages="lph-lecture-04-observers-integral-control:21">p. 21</a>): observer poles 2&ndash;4 times faster, so the controller poles dominate. Lee Ex 4.6 checks it on the servo: the 4&times;4 closed loop has poles \(0.888\pm j0.173\) (controller) and \(0.819,\ 0.819\) (observer) (<a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=23" data-pages="lph-lecture-04-observers-integral-control:23">p. 23</a>).</p>
+<p><b>Derived 2: the reference gain \(k_r\) (Lee <a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=27" data-pages="lph-lecture-04-observers-integral-control:27">p. 27</a>).</b></p>
+<ol>
+<li><b>Closed loop with the reference.</b> \(u=-\mathbf K\mathbf x+k_rr\) in Base 1: \(\mathbf x(k+1)=(\mathbf A-\mathbf{BK})\mathbf x+\mathbf Bk_r\,r\). Only the input term changed, so the poles (the eigenvalues of \(\mathbf A-\mathbf{BK}\)) are the ones \(\mathbf K\) placed: \(k_r\) cannot move them.</li>
+<li><b>z-transform, zero initial state.</b> \(z\mathbf X=(\mathbf A-\mathbf{BK})\mathbf X+\mathbf Bk_rR\Rightarrow\mathbf X=(z\mathbf I-\mathbf A+\mathbf{BK})^{-1}\mathbf Bk_rR\), and \(Y=\mathbf C\mathbf X\):
+\[\frac{Y(z)}{R(z)}=k_r\,\mathbf C(z\mathbf I-\mathbf A+\mathbf{BK})^{-1}\mathbf B.\]</li>
+<li><b>Unit step, Base 3.</b> \(R=\dfrac{z}{z-1}\), so \((z-1)Y=k_r\,\mathbf C(z\mathbf I-\mathbf A+\mathbf{BK})^{-1}\mathbf B\,z\to k_r\,\mathbf C(\mathbf I-\mathbf A+\mathbf{BK})^{-1}\mathbf B\) as \(z\to1\). Set this to 1:
+\[\boxed{k_r=\frac{1}{\mathbf C(\mathbf I-\mathbf A+\mathbf{BK})^{-1}\mathbf B}}\]
+Same result without transforms: at rest \(\mathbf x_{ss}=(\mathbf A-\mathbf{BK})\mathbf x_{ss}+\mathbf Bk_r\), so \(\mathbf x_{ss}=(\mathbf I-\mathbf A+\mathbf{BK})^{-1}\mathbf Bk_r\), and you want \(\mathbf C\mathbf x_{ss}=1\).</li>
+<li><b>With an observer, \(k_r\) is unchanged.</b> \(r\) enters only through \(u\), and \(u\) cancels out of the error equation (Base 2). So \(\mathbf e\to\mathbf 0\) regardless of \(r\), and the steady state is the same as with true states.</li>
+</ol>
+<p><b>Derived 3: the shortcut \(k_r=k_1\) (my explanation).</b> When \(y=x_1\) and the plant contains an integrator (position from velocity), the plant can only sit still if its input is zero: any nonzero \(u\) keeps the position moving. At rest also the velocity \(x_2=0\), and \(y=x_1=1\). Put that into \(u=-\mathbf K\mathbf x+k_rr\):
+\[0=-k_1\cdot1-k_2\cdot0+k_r\cdot1\ \Rightarrow\ k_r=k_1.\]
+Use it to check the matrix inverse, not to replace it: it fails without an integrator (for example \(\mathbf A\) with a \(0.9\) in the top-left corner).</p>
+<p><b>Worked example: Lee Ex 4.8 (<a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=28" data-pages="lph-lecture-04-observers-integral-control:28">p. 28</a>).</b> \(\mathbf A=\begin{bmatrix}1&0.0952\\0&0.905\end{bmatrix}\), \(\mathbf B=\begin{bmatrix}0.00484\\0.0952\end{bmatrix}\), \(\mathbf C=[1\ \ 0]\), \(\mathbf K=[4.52\ \ 1.12]\). Lee gets \(\dfrac{Y}{R}=k_r\dfrac{0.00484z+0.00468}{z^2-1.776z+0.819}\). At \(z=1\): \(\dfrac{0.00952}{0.043}=0.221\), so \(0.221\,k_r=1\Rightarrow k_r=4.52\).<br>
+<b>Check with the shortcut.</b> The first row of \(\mathbf A\) is \(x_1(k+1)=x_1+0.0952x_2+\dots\): the position integrates the velocity. So \(k_r=k_1=4.52\). Same number.</p>
+<p><b>Derived 4: integral control (Lee <a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=29" data-pages="lph-lecture-04-observers-integral-control:29-30">pp. 29&ndash;30</a>).</b></p>
+<ol>
+<li><b>Why \(k_r\) is not enough (my example).</b> Double integrator, \(T=0.5\), \(\mathbf K=[4\ \ 3]\), \(k_r=4\). Add a constant push \(w=0.5\) at the input, so the plant gets \(u+w\). At rest the plant needs \(u+w=0\) and \(x_2=0\): \(-4y+4+0.5=0\Rightarrow y=1.125\). A 12.5&nbsp;% error, and no choice of \(k_r\) fixes it for every \(w\).</li>
+<li><b>Add a state that sums the error.</b> \(x_I(k+1)=x_I(k)+e(k)\) with Lee's \(e=y-r=\mathbf C\mathbf x-r\). This is the discrete integrator \(\dfrac{1}{z-1}\) in Lee's Figure 11.</li>
+<li><b>The key line.</b> If the loop settles, \(x_I(k+1)=x_I(k)\), so \(e=0\): \(y=r\) exactly. The model error or the disturbance only changes the value \(x_I\) settles at, not the fact that \(e=0\). This is the whole point.</li>
+<li><b>Stack it with the plant</b> (row by row):
+<ul>
+<li>top: \(\mathbf x(k+1)=\mathbf A\mathbf x+0\cdot x_I+\mathbf Bu\), since the plant does not see \(x_I\): hence \(\mathbf A\), \(\mathbf 0\), \(\mathbf B\);</li>
+<li>bottom: \(x_I(k+1)=\mathbf C\mathbf x+1\cdot x_I+0\cdot u-r\): hence \(\mathbf C\), \(1\), \(0\), and \(-1\) on \(r\).</li>
+</ul>
+\[\begin{bmatrix}\mathbf x\\x_I\end{bmatrix}(k+1)=\underbrace{\begin{bmatrix}\mathbf A&\mathbf 0\\ \mathbf C&1\end{bmatrix}}_{\mathbf A_a}\begin{bmatrix}\mathbf x\\x_I\end{bmatrix}(k)+\underbrace{\begin{bmatrix}\mathbf B\\0\end{bmatrix}}_{\mathbf B_a}u(k)-\begin{bmatrix}\mathbf 0\\1\end{bmatrix}r(k).\]</li>
+<li><b>Design as usual.</b> \(u=-[\mathbf K\ \ K_I]\begin{bmatrix}\mathbf x\\x_I\end{bmatrix}\) (Lee adds an optional feed-forward \(\mathbf K\mathbf N_xr\)). This is S3 pole placement on \((\mathbf A_a,\mathbf B_a)\), now of order \(n+1\), so you place \(n+1\) poles and get \(n+1\) gains.</li>
+</ol>
+<p><b>Same example with integral control (my check, simulated).</b> \(\mathbf A_a=\begin{bmatrix}1&0.5&0\\0&1&0\\1&0&1\end{bmatrix}\), \(\mathbf B_a=\begin{bmatrix}0.125\\0.5\\0\end{bmatrix}\). Deadbeat (all three poles at 0) by Ackermann gives \([\mathbf K\ \ K_I]=[10\ \ 3.5\ \ 4]\). With \(r=1\) and the same \(w=0.5\): \(y=0.0625,\ 0.5625,\ 1,\ 1,\dots\) and \(x_I\) settles at \(-2.375\). The error is exactly zero from \(k=3\).</p>
+<p><b>Method to remember.</b> Separation: stack \([\mathbf x;\mathbf e]\), see the \(\mathbf 0\) block, multiply the two polynomials. \(k_r\): one over the closed-loop DC gain \(\mathbf C(\mathbf I-\mathbf A+\mathbf{BK})^{-1}\mathbf B\), and check it with \(k_r=k_1\) when the plant has an integrator. Integral control: one more state, \(\mathbf A_a=\begin{bmatrix}\mathbf A&\mathbf 0\\ \mathbf C&1\end{bmatrix}\), \(\mathbf B_a=\begin{bmatrix}\mathbf B\\0\end{bmatrix}\), then place \(n+1\) poles.</p>
+<p><b>Self-check 1.</b> Double integrator, \(T=0.5\), \(\mathbf C=[1\ \ 0]\). Controller \(\mathbf K=[4\ \ 3]\) (deadbeat, both poles at 0). Observer \(\mathbf L_O=[1\ \ 0.5]^T\). What is the characteristic polynomial of the complete 4-state system?</p>
+<details><summary>Answer</summary><p>Observer poles: \(\mathbf A-\mathbf L_O\mathbf C=\begin{bmatrix}0&0.5\\-0.5&1\end{bmatrix}\), so \(\det(z\mathbf I-\mathbf A+\mathbf L_O\mathbf C)=z(z-1)+0.25=z^2-z+0.25=(z-0.5)^2\). Controller: \(\alpha_c(z)=z^2\). By separation, \(\alpha_c\alpha_O=z^2(z-0.5)^2=z^4-z^3+0.25z^2\). (The eigenvalues of the 4&times;4 matrix confirm it.)</p></details>
+<p><b>Self-check 2.</b> Same plant and \(\mathbf K\), \(k_r=4\), but a constant input disturbance \(w=-0.2\) (the plant gets \(u+w\)). Where does \(y\) settle for \(r=1\)? Where with integral control?</p>
+<details><summary>Answer</summary><p>Without: at rest \(u+w=0\) and \(x_2=0\), so \(-4y+4-0.2=0\Rightarrow y=0.95\). With integral control: \(y=1\), because a settled \(x_I\) forces \(e=y-r=0\).</p></details>
+</details>
 <p><b>Separation.</b> Feeding back \(\hat{\mathbf x}\) instead of \(\mathbf x\) gives closed-loop poles = controller poles \(\cup\) observer poles: the characteristic polynomial is \(\alpha_c(z)\,\alpha_O(z)\). Design the two separately.</p>
 <p><b>Reference input.</b> \(u(k)=-\mathbf K\mathbf x(k)+k_r\,r(k)\) gives \(\dfrac{Y(z)}{R(z)}=k_r\,\mathbf C(z\mathbf I-\mathbf A+\mathbf{BK})^{-1}\mathbf B\). \(k_r\) does not move the poles; choose it so the DC gain (\(z=1\)) is 1.</p>
 <p><b>Integral control.</b> Add a state that sums the error. Lee defines the error as \(e=y-r\) (opposite sign to Wen's \(e=r-y\)):</p>
-<div class="formula">\[x_I(k+1)=x_I(k)+\mathbf C\mathbf x(k)-r(k),\quad \begin{bmatrix}\mathbf x\\x_I\end{bmatrix}(k+1)=\begin{bmatrix}\mathbf A&\mathbf 0\\ \mathbf C&1\end{bmatrix}\begin{bmatrix}\mathbf x\\x_I\end{bmatrix}(k)+\begin{bmatrix}\mathbf B\\0\end{bmatrix}u(k)-\begin{bmatrix}\mathbf 0\\1\end{bmatrix}r(k),\quad u=-[\mathbf K\ \ K_I]\begin{bmatrix}\mathbf x\\x_I\end{bmatrix}+\dots\]</div>
+<div class="formula">\[\begin{aligned}
+x_I(k+1)&=x_I(k)+\mathbf C\mathbf x(k)-r(k),\\[4pt]
+\begin{bmatrix}\mathbf x\\x_I\end{bmatrix}(k+1)&=\begin{bmatrix}\mathbf A&\mathbf 0\\ \mathbf C&1\end{bmatrix}\begin{bmatrix}\mathbf x\\x_I\end{bmatrix}(k)+\begin{bmatrix}\mathbf B\\0\end{bmatrix}u(k)-\begin{bmatrix}\mathbf 0\\1\end{bmatrix}r(k),\\[4pt]
+u(k)&=-[\mathbf K\ \ K_I]\begin{bmatrix}\mathbf x\\x_I\end{bmatrix}(k)+\mathbf K\mathbf N_x\,r(k).
+\end{aligned}\]</div>
 <p>Then place the poles of the augmented system as usual.</p>
 <div class="ex"><p><b>Example (Lee Ex 4.8).</b> Servo motor, \(\mathbf K=[4.52\ \ 1.12]\): the final value theorem gives \(k_r=4.52=k_1\). Same pattern whenever \(y=x_1\) and the plant has an integrator.</p></div>
 <div class="refs"><b>References:</b> <a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=19" data-pages="lph-lecture-04-observers-integral-control:19-26">Lee Lect 4 pp. 19&ndash;26 (combined controller and observer, Examples 4.6&ndash;4.7)</a> &middot; <a class="cite" href="../../resources/lph-lecture-04-observers-integral-control.pdf#page=27" data-pages="lph-lecture-04-observers-integral-control:27-30">pp. 27&ndash;30 (systems with inputs, integral control)</a></div>
