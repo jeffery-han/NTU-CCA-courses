@@ -41,7 +41,7 @@ Each rule records a failure a learner reported on a shipped page.
 - Turn slide lists into explanation around one organising idea. For example, sort sensor families into "rate sensors integrate and drift" versus "absolute references correct them" instead of listing one slide per family.
 - Collapse each slide conflict (wording that differs between pages, a label the lecturer overrode) into one short pitfall or exam-tip callout that states the answer to give. Do not narrate page-by-page.
 - Keep process labels out of learner text: `generated`, `historical`, "agent-derived", "checked with sympy", "machine transcript". Keep provenance in the bank's `source_locator` and in the course manifest. Tell the learner only what affects trust, such as "supplementary example" or "the slide only poses this question".
-- Put each worked example inline where it is needed, as its own visually distinct block.
+- Put each worked example inline where it is needed, as its own visually distinct block.  Always state the complete **Question** (what is being asked) before the **Solution**, never jump straight into an unmotivated substitution (e.g. "Change $b_1 \to 10+\Delta$"), and illustrate every symbol introduced in that section's symbol table.
 
 ## Depth follows the assessment scope
 
@@ -82,4 +82,5 @@ Each rule records a failure a learner reported on a shipped page.
 - If a build step splits HTML with a tag regex, keep raw `<` and `>` out of attribute values and math. Write `\lt`, `\gt` or entities instead.
 - Show matrices as display math. Inline matrices break their lines badly.
 - Break multi-part display equations across lines with `\begin{aligned} ... \end{aligned}` instead of packing multiple formulas onto one long horizontal line that scrolls.
+- Never place display math `\[...\]` mid-sentence where trailing punctuation or conjunctions (such as `, so` or `.`) orphan onto their own line; write the full lead-in sentence with a colon, then place the display block cleanly.
 - Before handing off, open the page and confirm three things: no KaTeX errors, no horizontal overflow at phone width, and every interactive check accepts its key and rejects a wrong value.
