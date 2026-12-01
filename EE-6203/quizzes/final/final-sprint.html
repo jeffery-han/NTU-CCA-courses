@@ -246,6 +246,16 @@ $$k_r=\frac{1}{C(I-A+BK)^{-1}B}.$$
 <li>Multiply by \(\frac{z-1}{z}\) and put everything over the poles.</li>
 <li>Check: the leading numerator coefficient equals the plant's step response at \(t=T\). If \(G\) has an integrator, \(\lim_{z\to1}\frac{(z-1)G_{ZAS}}{Tz}=\lim_{s\to0}sG(s)\).</li>
 </ol>
+<details class="hint"><summary>Start here: the Mock B Q1(d) derivation from scratch</summary>
+<p><b>1. Model the hold.</b> One sample becomes a pulse of height 1 and width \(T\): a step minus a step delayed by \(T\). So \(\text{ZOH}(s)=\frac{1-e^{-sT}}{s}\). A delay of \(T\) is \(z^{-1}\), so \(G_{ZAS}(z)=(1-z^{-1})\,\mathcal Z\{G(s)/s\}\). The \(1/s\) stays with the plant.</p>
+<p><b>2. Partial fractions.</b> \(\frac{G}{s}=\frac{1}{s^2(s+1)}=\frac{A}{s^2}+\frac{B}{s}+\frac{C}{s+1}\). Cover-up at \(s=0\) gives \(A=1\); at \(s=-1\) it gives \(C=1\); \(B=\frac{d}{ds}\frac1{s+1}\big|_{0}=-1\). Check: \((s+1)-s(s+1)+s^2=1\) ✓.</p>
+<p><b>3. Table</b>, with \(a=e^{-T}\): \(\frac{Tz}{(z-1)^2}-\frac{z}{z-1}+\frac{z}{z-a}\).</p>
+<p><b>4. Multiply by \(\frac{z-1}{z}\):</b> \(\frac{T}{z-1}-1+\frac{z-1}{z-a}\).</p>
+<p><b>5. Common denominator \((z-1)(z-a)\):</b> the numerator is \(T(z-a)-(z-1)(z-a)+(z-1)^2\). The last two terms give \((a-1)z+(1-a)\), so</p>
+$$G_{ZAS}=\frac{(T-1+a)z+(1-a-aT)}{(z-1)(z-a)}.$$
+<p><b>6. Numbers</b> (\(T=\ln2\), \(a=0.5\)): \(\frac{0.19315z+0.15343}{(z-1)(z-0.5)}\).</p>
+<p><b>7. Checks.</b> The step response is \(t-1+e^{-t}\), and at \(t=T\) it equals 0.19315, the leading coefficient. That has to hold, because the first output sample after one held pulse is the step response at \(T\). Integrator: \(\frac{b_1+b_0}{T(1-a)}=1=\lim sG(s)\) ✓.</p>
+</details>
 <div class="stem"><b>Retry R9.</b> \(G(s)=\dfrac{2}{s(s+2)}\), \(T=\ln2\) (\(e^{-2T}=\tfrac14\)). Write \(G_{ZAS}(z)=\dfrac{b_1z+b_0}{(z-1)(z-0.25)}\).</div>
 <div class="step" data-k="s3_zoh">
   <p>\(b_1=\) <input size="7">, \(b_0=\) <input size="7"> (4 d.p.)</p>
