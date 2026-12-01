@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE6203 Final Relearn: E1–E3 mistakes before Mock B</title>
+<meta name="description" content="Relearn page built from the marked E1–E3 exercises: one section per lost mark, with rule and retry (R2–R7).">
+<link rel="stylesheet" href="quiz-assets/katex/katex.min.css">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9; --surface: #fff; --surface-2: #eef1f5; --text: #14181f; --muted: #5b6472; --border: #d8dee7;
+  --accent: #1f6feb; --accent-soft: #e5efff; --success: #17794b; --success-soft: #e2f5ec;
+  --warning: #9a6200; --warning-soft: #fdf1dc; --danger: #b32130; --danger-soft: #fdeaec;
+  --radius: 14px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1117; --surface: #161b23; --surface-2: #1d232d; --text: #e7ecf3; --muted: #99a3b3; --border: #2a323e;
+  --accent: #6ea8ff; --accent-soft: #17233a; --success: #56d39b; --success-soft: #10281f;
+  --warning: #e5b567; --warning-soft: #2b2113; --danger: #ff8189; --danger-soft: #2e1519; } }
+:root[data-theme="dark"] {
+  --bg: #0e1117; --surface: #161b23; --surface-2: #1d232d; --text: #e7ecf3; --muted: #99a3b3; --border: #2a323e;
+  --accent: #6ea8ff; --accent-soft: #17233a; --success: #56d39b; --success-soft: #10281f;
+  --warning: #e5b567; --warning-soft: #2b2113; --danger: #ff8189; --danger-soft: #2e1519; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.app { display: grid; grid-template-columns: 270px minmax(0, 1fr); }
+nav.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 18px 14px; border-right: 1px solid var(--border); background: var(--surface); font-size: .9rem; }
+nav.toc b { display: block; margin-bottom: 8px; }
+nav.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 3px 6px; border-radius: 7px; text-decoration: none; color: var(--text); }
+nav.toc a:hover { background: var(--surface-2); }
+nav.toc .sc { color: var(--muted); font-family: var(--mono); font-size: .8rem; }
+nav.toc .sc.ok { color: var(--success); font-weight: 700; }
+nav.toc .tools { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+main { min-width: 0; max-width: 900px; padding: 24px 22px 120px; }
+h1 { font-size: 1.65rem; margin: 0 0 .4rem; }
+h2 { font-size: 1.25rem; margin: 2.2rem 0 .4rem; padding-top: .6rem; border-top: 2px solid var(--border); }
+h3 { font-size: 1.04rem; margin: 1.2rem 0 .3rem; }
+.sub { color: var(--muted); }
+.notice { background: var(--warning-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px; margin: 14px 0; }
+.notice.info { background: var(--accent-soft); }
+.btn { font: inherit; font-size: .92rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.fb { font-weight: 600; margin-left: 6px; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+a.cite { font-size: .85rem; }
+dialog { max-width: min(900px, 94vw); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 14px; }
+dialog img { width: 100%; display: block; margin: 8px 0; border: 1px solid var(--border); background: #fff; }
+dialog::backdrop { background: rgba(0, 0, 0, .5); }
+.row { display: flex; gap: 10px; align-items: center; }
+figure { margin: 10px 0; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+figure img, figure svg { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; }
+figcaption { color: #5b6472; font-size: .85rem; text-align: center; }
+.stem { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 8px 0 12px; }
+.step { border-left: 3px solid var(--border); padding: 4px 0 4px 12px; margin: 10px 0; }
+.step.done { border-left-color: var(--success); }
+.step p { margin: 4px 0; }
+.step input:not([type=checkbox]), .step select { font: inherit; font-size: .9rem; font-family: var(--mono); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 3px 7px; margin: 2px 4px 2px 0; }
+.step input.good, .step select.good { border-color: var(--success); }
+.step input.bad, .step select.bad { border-color: var(--danger); }
+details { margin: 4px 0; font-size: .94rem; }
+details summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+details.work[open] { background: var(--success-soft); border-radius: 8px; padding: 6px 10px; }
+details.hint[open] { background: var(--accent-soft); border-radius: 8px; padding: 6px 10px; }
+label.self { display: block; font-size: .92rem; margin-top: 6px; }
+.badge { display: inline-block; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0 9px; font-size: .75rem; font-weight: 700; vertical-align: middle; }
+h2 .badge { float: right; }
+table.sym { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 8px 0; display: block; overflow-x: auto; }
+table.sym th, table.sym td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; vertical-align: top; }
+table.sym th { background: var(--surface-2); }
+.pit { background: var(--danger-soft); border: 1px solid var(--border); border-left: 4px solid var(--danger); border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+.ex { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--success); border-radius: 10px; padding: 8px 14px; margin: 10px 0; }
+.rule { background: var(--warning-soft); border: 1px solid var(--border); border-left: 4px solid var(--warning); border-radius: 10px; padding: 8px 12px; margin: 10px 0; font-weight: 600; }
+.why { color: var(--danger); font-size: .9rem; margin: 3px 0; }
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  nav.toc #toc-links { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+  main { padding: 16px 16px 80px; }
+}
+</style>
+<script defer src="quiz-assets/katex/katex.min.js"></script>
+<script defer src="quiz-assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="quiz-assets/render-math.js"></script>
+</head>
+<body>
+<div class="app">
+<nav class="toc" aria-label="Contents">
+  <b>EE6203 &mdash; Relearn E1&ndash;E3</b>
+  <div id="toc-links"></div>
+  <div class="tools">
+    <div>Checks right <b id="score" style="display:inline">0</b>/<span id="total">0</span></div>
+    <p><button class="btn" id="reset">Reset my answers</button> <button class="btn" id="theme">Theme</button></p>
+    <a href="final-primer.html">Final primer</a><br>
+    <a href="final-mock-b.html">Mock B (cold) &rarr;</a>
+  </div>
+</nav>
+<main>
+<h1>Relearn E1&ndash;E3 before Mock B</h1>
+<p class="sub">Built from your three marked exercises: E1 16.5/25, E2 20.0/25, E3 13.5/25. Each section is one lost mark, with the biggest losses first. It shows what you wrote, why it fails, the one rule, and then a retry on new numbers. The retries are R2&ndash;R7 from the exercise key, which you haven't sat yet, so none of them repeats a Mock B number. Unofficial practice.</p>
+<div class="notice info"><b>How to use it.</b> Work every retry on paper first, then type the numbers in. The worked line unlocks after one check. Badges show the marks the mistake cost you. <b>If time is short, do sections 0&ndash;5.</b> They cover 11 of the 20 marks you lost.</div>
+
+<!-- ======================= 0 ======================= -->
+<h2 id="s0" data-t="0 · A failed check means stop">0 &middot; A failed check means stop <span class="badge">3 times so far</span></h2>
+<p>This is the mistake behind several others. On three occasions you ran a check, saw it fail, and moved on:</p>
+<ul>
+<li><b>E1(c)(iii):</b> your formula gave \(y(1)=0\), but the recursion gave \(y(1)=2\). The formula was one step late.</li>
+<li><b>R1&prime;:</b> your formula gave \(y(2)=-7/4\), but the recursion gave \(+7/4\). The step input had been written as \(z/(1-z)\).</li>
+<li><b>E3(c):</b> your DC check gave 2.588, but it should have been 0.5. That mismatch was hiding the inverse and \(\Theta\) errors.</li>
+</ul>
+<p>Each check worked: it caught a real error. The marks were lost after it fired. A failed check costs about 2 minutes to trace. Leaving it costs every later mark that builds on the wrong number.</p>
+<table class="sym">
+<tr><th>Question type</th><th>Check (about 1 minute)</th></tr>
+<tr><td>Difference equation solved by z-transform</td><td>Formula at \(k=0,1,2\) equals the recursion</td></tr>
+<tr><td>\(X(z)\) of a sampled signal</td><td>The FVT gives the final level; long division gives the first samples</td></tr>
+<tr><td>ZOH \(G_{ZAS}(z)\)</td><td>\(G_{ZAS}(1)=G(0)\); the leading numerator coefficient equals the step response at \(t=T\)</td></tr>
+<tr><td>\(\Phi,\Theta\)</td><td>\(\Phi\) has \(e^{\lambda T}\) on its diagonal; \(\Theta\approx TB\) for small \(T\) (for a double integrator, \(\approx[T^2/2;\,T]\))</td></tr>
+<tr><td>\(G(z)\) from state space</td><td>Poles are \(e^{s_iT}\); DC: \(G(1)=G(0)\), or \(\lim\frac{(z-1)G(z)}{Tz}=\lim sG(s)\) if there is an integrator</td></tr>
+<tr><td>\(C(z)\) from direct design</td><td>\(G_{cl}(1)=1\); \(u(k)\) settles (ripple-free) or rings (minimal-time)</td></tr>
+</table>
+<div class="rule">Rule 0: a check that disagrees means stop and trace backwards. If the size is right but the sign is wrong, look at the input transform. If the answer is late by one step, look for a missing \(z\).</div>
+<div class="step" data-k="s0_tf">
+  <p><b>Check 0.1 (True/False).</b> "The FVT gives 0.5 and the formula's limit is also 0.5, but the formula gives \(y(1)=0\) while the recursion gives \(y(1)=0.4\). The final value agrees, so the formula is fine."
+  <select data-fb='{"true":"Agreement at k → ∞ cannot catch a one-step delay or a wrong transient. Every sample must match, not just the limit."}'><option value="">pick</option><option value="true">True</option><option value="false">False</option></select></p>
+  <details class="work"><summary>Worked line</summary>False. A delayed copy of the right answer has the same final value. Only the early samples expose it, which is exactly what happened in E1.</details>
+</div>
+
+<!-- ======================= 1 ======================= -->
+<h2 id="s1" data-t="1 · The 2×2 inverse">1 &middot; The 2&times;2 inverse <span class="badge">~5 marks (E3-1)</span></h2>
+<div class="pit"><b>What you wrote (E3(b) and again in (c)):</b> \(\begin{bmatrix}s&-1\\0&s+2\end{bmatrix}^{-1}=\begin{bmatrix}\frac1{s+2}&\frac1{s(s+2)}\\0&\frac1s\end{bmatrix}\). The diagonal is swapped. Everything after it (\(e^{At}\), \(\Phi\), \(\Theta\), \(G(z)\), \(W_C\)) inherited the swap.</div>
+<p><b>Base equation (memorise):</b> swap the diagonal, negate the off-diagonal, divide by the determinant.</p>
+$$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.$$
+<p><b>Derived, for the triangular case \(c=0\) (the case every \(sI-A\) and \(zI-\Phi\) in Lee's examples has).</b> The determinant is \(ad\), so divide each entry by \(ad\):</p>
+$$\frac{1}{ad}\begin{bmatrix}d&-b\\0&a\end{bmatrix}=\begin{bmatrix}\frac{d}{ad}&\frac{-b}{ad}\\0&\frac{a}{ad}\end{bmatrix}=\begin{bmatrix}\frac1a&-\frac{b}{ad}\\0&\frac1d\end{bmatrix}.$$
+<p>The swap is in the adjugate, but dividing by \(ad\) cancels it: each diagonal entry ends up as <b>1 over its own entry</b>. Your version kept the swap and skipped the cancellation. For \(sI-A=\begin{bmatrix}s&-1\\0&s+2\end{bmatrix}\): \(a=s\), \(b=-1\), \(d=s+2\), giving \(\begin{bmatrix}\frac1s&\frac{1}{s(s+2)}\\0&\frac1{s+2}\end{bmatrix}\).</p>
+<p><b>Self-check that catches it.</b> \(e^{At}\) at \(t=0\) must equal \(I\), and its slope at \(t=0\) must equal \(A\). With your swap, \(e^{At}\) had \(e^{-2t}\) in the (1,1) entry, so its slope there was \(-2\). But \(A_{11}=0\): position does not decay by itself. The integrator state keeps the "1".</p>
+<div class="rule">Rule 1: for a triangular matrix, the inverse's diagonal is 1/(own entry). For a general one, swap the diagonal, negate the rest, divide by det. Then multiply back, or check that e^{At} at t = 0 has slope A.</div>
+<div class="step" data-k="s1_num">
+  <p><b>Check 1.1 (numbers).</b> \(M=\begin{bmatrix}2&3\\0&5\end{bmatrix}\): \((M^{-1})_{11}=\) <input size="6">, \((M^{-1})_{12}=\) <input size="6">, \((M^{-1})_{22}=\) <input size="6">. Then the full case \(N=\begin{bmatrix}4&2\\1&3\end{bmatrix}\): \((N^{-1})_{11}=\) <input size="6">, \((N^{-1})_{21}=\) <input size="6"></p>
+  <details class="hint"><summary>Hint</summary>For M: 1/a, −b/(ad), 1/d. For N: det = 12 − 2 = 10, then [3 −2; −1 4]/10.</details>
+  <details class="work"><summary>Worked line</summary>\(M^{-1}=\begin{bmatrix}0.5&-0.3\\0&0.2\end{bmatrix}\); check: \(MM^{-1}\) row 1 is \([2(0.5),\ 2(-0.3)+3(0.2)]=[1,0]\). \(N^{-1}=\frac1{10}\begin{bmatrix}3&-2\\-1&4\end{bmatrix}\), so the (1,1) entry is 0.3 and the (2,1) entry is −0.1.</details>
+</div>
+<div class="step" data-k="s1_R7">
+  <p><b>Check 1.2 (retry R7, start).</b> Plant \(\ddot y+4\dot y=u\), \(x_1=y\), \(x_2=\dot y\), so \(A=\begin{bmatrix}0&1\\0&-4\end{bmatrix}\). In \((sI-A)^{-1}\), the (1,1) entry is
+  <select data-fb='{"b":"That is the swapped diagonal from E3. Dividing the adjugate entry s+4 by det s(s+4) leaves 1/s.","c":"The determinant is s(s+4); the (1,1) entry is (s+4)/(s(s+4)), which cancels."}'><option value="">pick</option><option value="a">1/s</option><option value="b">1/(s+4)</option><option value="c">(s+4)/s</option></select>
+  and the (1,2) entry of \(e^{At}\) is
+  <select data-fb='{"a":"Partial fractions: 1/(s(s+4)) = (1/4)/s − (1/4)/(s+4), so the inverse Laplace transform is (1 − e^{−4t})/4. Your option is missing the 1/4.","c":"That would come from 1/(s+4). The (1,2) entry of (sI − A)⁻¹ is 1/(s(s+4))."}'><option value="">pick</option><option value="a">1 − e⁻⁴ᵗ</option><option value="b">(1 − e⁻⁴ᵗ)/4</option><option value="c">e⁻⁴ᵗ</option></select></p>
+  <details class="work"><summary>Worked line</summary>\((sI-A)^{-1}=\begin{bmatrix}\frac1s&\frac{1}{s(s+4)}\\0&\frac1{s+4}\end{bmatrix}\), so \(e^{At}=\begin{bmatrix}1&\frac{1-e^{-4t}}4\\0&e^{-4t}\end{bmatrix}\). Slope at \(t=0\): \(\begin{bmatrix}0&1\\0&-4\end{bmatrix}=A\) ✓.</details>
+</div>
+
+<!-- ======================= 2 ======================= -->
+<h2 id="s2" data-t="2 · Θ: both limits, then the size check">2 &middot; \(\Theta\): both limits, then the size check <span class="badge">2 marks (E3-2)</span></h2>
+<div class="pit"><b>What you wrote:</b> \(\int_0^T\frac{1-e^{-2\sigma}}2d\sigma=\left[\tfrac12+\tfrac{e^{-2\sigma}}4\right]_0^T\to0.4176\). Two slips: \(\int\tfrac12\,d\sigma\) is \(\sigma/2\), not \(\tfrac12\), and the lower limit was never subtracted. The answer, 0.4176, was 24 times too big for \(T=0.2\).</div>
+<p><b>Base</b> (<a class="cite" href="../../resources/lph-lecture-01-discrete-state-space-models.pdf#page=16" data-pages="lph-lecture-01-discrete-state-space-models:16-20">Lee Lect 1 pp. 16&ndash;20 (sample and hold, \(\Phi\), \(\Theta\))</a>): \(\Phi=e^{AT}\) and \(\Theta=\int_0^Te^{A\sigma}d\sigma\,B\).</p>
+<p><b>Derived for R7.</b> \(B=[0;1]\) picks column 2 of \(e^{A\sigma}\). Integrate each entry and subtract the value at 0:</p>
+$$\begin{aligned}\Theta_1&=\int_0^T\frac{1-e^{-4\sigma}}4\,d\sigma=\Big[\frac\sigma4+\frac{e^{-4\sigma}}{16}\Big]_0^T=\frac T4-\frac{1-e^{-4T}}{16},\\ \Theta_2&=\int_0^Te^{-4\sigma}d\sigma=\frac{1-e^{-4T}}4.\end{aligned}$$
+<p><b>Size check</b> (my own reasoning). For small \(T\) the input barely has time to act. Velocity grows by about \(T\) and position by about \(T^2/2\). So \(\Theta\approx[T^2/2;\ T]=[0.005;\ 0.1]\) at \(T=0.1\), and the true values must sit a little below these because of the damping. In E3, \(T^2/2=0.02\), so 0.4176 was impossible on sight.</p>
+<div class="rule">Rule 2: evaluate both limits, and check every \(\Theta\) against \(TB\) (for a double integrator, \([T^2/2;\,T]\)) before using it.</div>
+<div class="step" data-k="s2_R7">
+  <p><b>Check 2.1 (R7, \(T=0.1\), \(e^{-0.4}=0.67032\)).</b> \(\Phi_{12}=\) <input size="7">, \(\Phi_{22}=\) <input size="7">, \(\Theta_1=\) <input size="7">, \(\Theta_2=\) <input size="7"></p>
+  <details class="hint"><summary>Hint</summary>\(\Phi=e^{AT}\) from the matrix in Check 1.2; \(\Phi_{12}=\Theta_2=(1-0.67032)/4\).</details>
+  <details class="work"><summary>Worked line</summary>\(\Phi=\begin{bmatrix}1&0.08242\\0&0.6703\end{bmatrix}\), \(\Theta=\begin{bmatrix}0.025-0.32968/16\\0.32968/4\end{bmatrix}=\begin{bmatrix}0.004395\\0.08242\end{bmatrix}\). Size check: \(0.004395\lt0.005\) and \(0.08242\lt0.1\) ✓.</details>
+</div>
+<div class="step" data-k="s2_tf">
+  <p><b>Check 2.2 (True/False).</b> "For a double-integrator-like plant at \(T=0.1\), \(\Theta_1=0.0412\) is plausible."
+  <select data-fb='{"true":"A unit input for 0.1 s moves the position by at most T²/2 = 0.005. 0.0412 is eight times that: something is wrong in the integral."}'><option value="">pick</option><option value="true">True</option><option value="false">False</option></select></p>
+  <details class="work"><summary>Worked line</summary>False: \(\Theta_1\le T^2/2=0.005\).</details>
+</div>
+
+<!-- ======================= 3 ======================= -->
+<h2 id="s3" data-t="3 · After sampling, A is gone: use Φ">3 &middot; After sampling, \(A\) is gone: use \(\Phi\) <span class="badge">2&frac12; marks (E3-3)</span></h2>
+<div class="pit"><b>What you wrote in E3(d)(ii):</b> \(\mathbf x(1)=A\mathbf x(0)=[x_2(0);\ -2x_2(0)]\), giving \(\mathbf x(0)=[0;\ 0.1]\). You also built \(W_O\) with \(A\).</div>
+<p><b>Why it fails.</b> \(A\) is a rate: \(\dot{\mathbf x}=A\mathbf x\) tells you how fast the state changes, not where it is one sample later. The one-step map is \(\Phi=e^{AT}\). The base discrete model (<a class="cite" href="../../resources/lph-lecture-01-discrete-state-space-models.pdf#page=21" data-pages="lph-lecture-01-discrete-state-space-models:21-28">Lee Lect 1 pp. 21&ndash;28 (transfer function, state transition)</a>) is</p>
+$$\mathbf x(k+1)=\Phi\mathbf x(k)+\Theta u(k),\qquad y(k)=C\mathbf x(k).$$
+<p>From the moment you have written \(\Phi\) and \(\Theta\), every discrete question uses them: the recursion, \(W_C=[\Theta\ \ \Phi\Theta]\) (<a class="cite" href="../../resources/lph-lecture-02-canonical-forms-controllability.pdf#page=13" data-pages="lph-lecture-02-canonical-forms-controllability:13-18">Lee Lect 2 pp. 13&ndash;18 (controllability)</a>), \(W_O=[C;\ C\Phi]\) (<a class="cite" href="../../resources/lph-lecture-03-observability-state-feedback-deadbeat.pdf#page=1" data-pages="lph-lecture-03-observability-state-feedback-deadbeat:1-5">Lect 3 pp. 1&ndash;5 (observability)</a>), and \(G(z)\).</p>
+<div class="rule">Rule 3: once \(\Phi,\Theta\) are written, cross out \(A,B\). The only exception is the continuous DC check in section 4.</div>
+<div class="step" data-k="s3_pick">
+  <p><b>Check 3.1.</b> For the sampled R7 plant with \(u(0)=0\), \(\mathbf x(1)=\)
+  <select data-fb='{"a":"A is the continuous rate matrix. One sample later the state is Φx(0) + Θu(0).","c":"e^{A} is Φ only when T = 1; here T = 0.1."}'><option value="">pick</option><option value="a">A x(0)</option><option value="b">Φ x(0) + Θ u(0)</option><option value="c">eᴬ x(0)</option></select></p>
+  <details class="work"><summary>Worked line</summary>\(\mathbf x(1)=\Phi\mathbf x(0)+\Theta u(0)\), with \(\Phi=e^{AT}\) at \(T=0.1\).</details>
+</div>
+<div class="step" data-k="s3_R7">
+  <p><b>Check 3.2 (R7 (d)).</b> (i) \(\det W_C=\det[\Theta\ \ \Phi\Theta]=\) <input size="9"> (ii) \(u=0\), \(y(0)=0\), \(y(1)=0.02\): \(x_2(0)=\) <input size="7"></p>
+  <details class="hint"><summary>Hint</summary>(i) \(\Phi\Theta=[0.004395+0.08242(0.08242);\ 0.6703(0.08242)]\). (ii) \(y(0)=x_1(0)=0\), then \(y(1)=C\Phi\mathbf x(0)=x_1(0)+0.08242\,x_2(0)\).</details>
+  <details class="work"><summary>Worked line</summary>(i) \(\Phi\Theta=[0.01119;\ 0.05525]\), \(\det=0.004395(0.05525)-0.01119(0.08242)=-0.000679\ne0\): controllable. (ii) \(0.08242\,x_2(0)=0.02\Rightarrow x_2(0)=0.2427\), so \(\mathbf x(0)=[0;\ 0.2427]\).</details>
+</div>
+
+<!-- ======================= 4 ======================= -->
+<h2 id="s4" data-t="4 · The DC check with an integrator">4 &middot; The DC check when the plant has an integrator <span class="badge">&frac12; mark + the alarm (E3-4)</span></h2>
+<div class="pit"><b>What you wrote:</b> "\(\lim G(s)=\tfrac12\)" against your 2.588, followed by "something got wrong?", and you moved on. With \(G(s)=\frac1{s(s+2)}\), \(G(s)\to\infty\) as \(s\to0\). The \(\tfrac12\) you meant is \(\lim sG(s)\).</div>
+<p><b>Why \(\lim sG(s)\) and the discrete version must agree</b> (my derivation, from the FVT). A unit step into a plant with one integrator makes the output end up rising in a straight line. Both models describe the same physical output, so they must predict the same final slope.</p>
+<ul>
+<li>Continuous: slope \(=\lim_{t\to\infty}\dot y=\lim_{s\to0}s\cdot sG(s)\tfrac1s=\lim_{s\to0}sG(s)\).</li>
+<li>Discrete: slope \(=\lim_{k\to\infty}\frac{y(k)-y(k-1)}{T}=\lim_{z\to1}(1-z^{-1})\cdot\frac{(1-z^{-1})G(z)}{T}\cdot\frac{z}{z-1}=\lim_{z\to1}\frac{(z-1)G(z)}{Tz}\).</li>
+</ul>
+<p>This is the same quantity as \(K_v\) in the ramp-error formula of section 6.</p>
+<div class="rule">Rule 4: with an integrator, check \(\lim_{z\to1}\frac{(z-1)G(z)}{Tz}=\lim_{s\to0}sG(s)\). Without one, check \(G(z{=}1)=G(s{=}0)\).</div>
+<div class="step" data-k="s4_R7">
+  <p><b>Check 4.1 (R7 (c)).</b> \(G(z)=\dfrac{\Theta_1(z-\Phi_{22})+\Phi_{12}\Theta_2}{(z-1)(z-\Phi_{22})}=\dfrac{b_0z+b_1}{(z-1)(z-0.6703)}\). \(b_1=\) <input size="8">; discrete \(\lim\frac{(z-1)G}{Tz}=\) <input size="6">; \(\lim sG(s)\) for \(G(s)=\frac{1}{s(s+4)}\): <input size="6"></p>
+  <details class="hint"><summary>Hint</summary>\(b_1=-\Theta_1\Phi_{22}+\Phi_{12}\Theta_2\). At \(z=1\) the numerator is \(b_0+b_1\) and the remaining factor of the denominator is \(1-0.6703\).</details>
+  <details class="work"><summary>Worked line</summary>\(b_1=-0.004395(0.6703)+0.08242^2=-0.002946+0.006793=0.003847\). \(\frac{0.004395+0.003847}{0.3297\times0.1}=\frac{0.008242}{0.03297}=0.25\), and \(\lim sG(s)=\frac14\) ✓. Poles: \(1=e^{0\cdot T}\) and \(0.6703=e^{-4T}\) ✓.</details>
+</div>
+
+<!-- ======================= 5 ======================= -->
+<h2 id="s5" data-t="5 · Ripple-free C(z): factor out (z − 1)">5 &middot; Ripple-free \(C(z)\): factor out \((z-1)\) <span class="badge">3 marks (E2-4, Quiz 3 C1)</span></h2>
+<div class="pit"><b>What you wrote in E2(b)(ii):</b> the conditions were right and \(K=1/1.8\) was right. Then you expanded \(G_{cl}/[G(1-G_{cl})]\) in mixed \(z\) and \(z^{-1}\), wrote "1 − 0.566z⁻¹", and stopped: "This is just too much…".</div>
+<p><b>Base</b> (<a class="cite" href="../../resources/lecture-notes-chapters-05-06.pdf#page=73" data-pages="lecture-notes-chapters-05-06:73-82">Wen Ch 5 pp. 73&ndash;82 (ripple-free, Examples 5.10&ndash;5.12)</a>): \(C=\dfrac{G_{cl}}{G(1-G_{cl})}\). For a step input to a type-1 plant with zero \(-b\): \(G_{cl}=\dfrac{K(z+b)}{z^2}\), and \(K\) comes from \(G_{cl}(1)=1\).</p>
+<p><b>The trick you were missing.</b> \(G_{cl}(1)=1\) means \(1-G_{cl}\) is zero at \(z=1\). So \((z-1)\) is <em>guaranteed</em> to be a factor of its numerator:</p>
+$$1-G_{cl}=\frac{z^2-Kz-Kb}{z^2}=\frac{(z-1)(z+c)}{z^2},\qquad c=Kb\ \ (\text{match the constant terms: }-c=-Kb).$$
+<p>Now everything cancels. The plant's \((z+b)\) cancels against \(G_{cl}\)'s, and the plant's \((z-1)\) cancels against \(1-G_{cl}\)'s:</p>
+$$C=\frac{K(z+b)}{z^2}\cdot\frac{(z-1)(z-p)}{g(z+b)}\cdot\frac{z^2}{(z-1)(z+c)}=\frac{K}{g}\cdot\frac{z-p}{z+c}.$$
+<p>(Here \(g\) is the plant gain and \(p\) is its non-integrator pole.) Stay in powers of \(z\) the whole way. For \(u\), skip \(C\) entirely: \(U=Y/G=G_{cl}R/G\).</p>
+<div class="rule">Rule 5: \(1-G_{cl}=(z-1)(z+Kb)/z^2\). Write it straight down, cancel, and get \(C=\frac Kg\frac{z-p}{z+Kb}\). Then \(U=G_{cl}R/G\) and \(Y=G_{cl}R\).</div>
+<div class="step" data-k="s5_R6b">
+  <p><b>Check 5.1 (retry R6(b)).</b> \(G(z)=\dfrac{0.2(z+0.5)}{(z-1)(z-0.6)}\), unit step, ripple-free design. \(K=\) <input size="6">; the other root of \(1-G_{cl}\) is \(z=\) <input size="6">; the gain in \(C=k_c\frac{z-0.6}{z-r}\) is \(k_c=\) <input size="6">; \(u(0)=\) <input size="6">, \(u(1)=\) <input size="6">, \(u(2)=\) <input size="6">; \(y(1)=\) <input size="6"></p>
+  <details class="hint"><summary>Hint</summary>\(G_{cl}(1)=K(1.5)=1\). \(c=Kb=0.5K\), so the root is \(-c\). \(k_c=K/0.2\). \(U=\frac{G_{cl}}G\cdot\frac{z}{z-1}\): the \((z+0.5)\) and \((z-1)\) cancel, leaving \(\frac{K}{0.2}\cdot\frac{z-0.6}{z}\).</details>
+  <details class="work"><summary>Worked line</summary>\(K=2/3\). \(1-G_{cl}=\frac{z^2-\frac23z-\frac13}{z^2}=\frac{(z-1)(z+\frac13)}{z^2}\), so the root is \(-1/3\). \(C=\frac{10}3\cdot\frac{z-0.6}{z+1/3}\). \(U=\frac{10}{3}(1-0.6z^{-1})\), giving \(u=3.333,\ -2,\ 0,\ 0,\dots\) (settles, so no ripple). \(Y=G_{cl}\frac{z}{z-1}\), giving \(y=0,\ 0.667,\ 1,\ 1,\dots\) (settles in 2 samples).</details>
+</div>
+
+<!-- ======================= 6 ======================= -->
+<h2 id="s6" data-t="6 · Three small E2 losses">6 &middot; Three small E2 losses: \(\omega\) at the limit, \(K\) in \(K_v\), \(u(0)\) <span class="badge">2 marks (E2-1, -2, -3)</span></h2>
+<h3>6a. Frequency at the Jury limit (E2-1, left blank)</h3>
+<p>For \(P(z)=z^2+a_1z+a_0\), the product of the roots is \(a_0\) (base: \(P=(z-z_1)(z-z_2)\)). The binding limit \(a_0=1\) means \(|z_1||z_2|=1\). Complex roots are conjugates with equal size, so both have size 1: \(z=e^{\pm j\theta}\). Then</p>
+$$(z-e^{j\theta})(z-e^{-j\theta})=z^2-2\cos\theta\,z+1\ \Rightarrow\ 2\cos\theta=-a_1,\qquad\omega=\theta/T\ \text{rad/s}.$$
+<p>\(\theta\) is the angle per sample, so dividing by \(T\) gives radians per second (<a class="cite" href="../../resources/lecture-notes-weeks-01-04.pdf#page=164" data-pages="lecture-notes-weeks-01-04:164-175">Wen notes pp. 164&ndash;175 (Jury test, Examples 4.4&ndash;4.8)</a>).</p>
+<h3>6b. Ramp error: put the actual \(K\) in (E2-2)</h3>
+<p>\(K_v=\lim_{z\to1}\frac{(z-1)\,C(z)G(z)}{Tz}\) and \(e_{ss}=1/K_v\) (<a class="cite" href="../../resources/lecture-notes-weeks-01-04.pdf#page=183" data-pages="lecture-notes-weeks-01-04:183-191">pp. 183&ndash;191 (steady-state error, error constants)</a>). In E2 you dropped \(K=2\): you computed 0.18 where it should have been \(2(0.18)=0.36\). Sanity check: doubling \(K\) must halve the ramp error.</p>
+<h3>6c. \(u(0)\) comes from the initial value, not the \(a^{k-1}\) row (E2-3)</h3>
+<p>\(\dfrac{1}{z-a}\leftrightarrow a^{k-1}\) holds only for \(k\ge1\): that sequence starts with a 0 at \(k=0\) (table row 19). So when you split \(U=c_0+\dfrac{c_1}{z-a}\), the constant \(c_0\) is \(u(0)\) and nothing else contributes at \(k=0\). Check it with the initial value theorem: \(u(0)=\lim_{z\to\infty}U(z)\).</p>
+<div class="rule">Rule 6: at the limit \(a_0=1\), \(2\cos\theta=-a_1\) and \(\omega=\theta/T\). Put the actual \(K\) into \(K_v\). Get \(u(0)\) as \(\lim_{z\to\infty}U\).</div>
+<div class="step" data-k="s6_R6a">
+  <p><b>Check 6.1 (retry R6(a)).</b> Same \(G(z)\) as 5.1, \(C=K\), \(T=0.05\) s. The characteristic polynomial is \(z^2+(0.2K-1.6)z+(0.6+0.1K)\). Largest stable \(K\) (strict bound): <input size="6">; \(\omega\) there: <input size="7"> rad/s; with \(K=2\): \(K_v=\) <input size="6">, ramp error \(=\) <input size="7"></p>
+  <details class="hint"><summary>Hint</summary>\(a_0=0.6+0.1K\lt1\Rightarrow K\lt4\). Also check \(P(1)=0.3K\gt0\) and \(P(-1)=3.2-0.1K\gt0\). At \(K=4\): \(z^2-0.8z+1\).</details>
+  <details class="work"><summary>Worked line</summary>\(0\lt K\lt4\). At \(K=4\): \(\cos\theta=0.4\), \(\theta=1.1593\) rad, \(\omega=1.1593/0.05=23.19\) rad/s. \(K_v=\frac{2(0.2)(1.5)}{0.4\times0.05}=\frac{0.6}{0.02}=30\), so \(e_{ss}=1/30=0.0333\).</details>
+</div>
+<div class="step" data-k="s6_u0">
+  <p><b>Check 6.2 (R6, minimal-time version).</b> \(U(z)=\dfrac{5(z-0.6)}{z+0.5}=5-\dfrac{5.5}{z+0.5}\). \(u(0)=\) <input size="6">, \(u(1)=\) <input size="6">, \(u(2)=\) <input size="6"></p>
+  <details class="hint"><summary>Hint</summary>\(u(0)=\lim_{z\to\infty}U\). For \(k\ge1\), \(u(k)=-5.5(-0.5)^{k-1}\).</details>
+  <details class="work"><summary>Worked line</summary>\(u=5,\ -5.5,\ 2.75,\ -1.375,\dots\) The input keeps ringing, which is why the minimal-time design ripples between samples. The E2-style trap would be putting \(k=0\) into \(-5.5(-0.5)^{k-1}\) and getting \(u(0)=5+11=16\).</details>
+</div>
+
+<!-- ======================= 7 ======================= -->
+<h2 id="s7" data-t="7 · z⁻¹ forms: tails and the step">7 &middot; \(z^{-1}\) forms: tails and the step <span class="badge">2 marks + R1&prime; (E1-3, E1-5)</span></h2>
+<div class="pit"><b>What you wrote, twice.</b> In E1(a) you wrote \(\sum_{k\ge4}z^{-k}=\frac{z^{-4}}{1-z}\). In R1&prime; you wrote the unit step as \(\frac{z}{1-z}\). Both are the same slip: \(1-z^{-1}\) became \(1-z\).</div>
+<p><b>Base</b> (geometric series, <a class="cite" href="../../resources/lecture-notes-weeks-01-04.pdf#page=24" data-pages="lecture-notes-weeks-01-04:24-33">pp. 24&ndash;33 (z-transform, elementary functions)</a>): \(\sum_{k=0}^\infty r^k=\frac1{1-r}\) with ratio \(r=z^{-1}\).</p>
+$$\sum_{k\ge0}z^{-k}=\frac1{1-z^{-1}}\cdot\frac zz=\frac{z}{z-1};\qquad\sum_{k\ge n}z^{-k}=z^{-n}\cdot\frac{z}{z-1}=\frac{z^{-(n-1)}}{z-1}.$$
+<p>To clear \(z^{-1}\), always multiply top and bottom by \(z\). Then \(1-z^{-1}\) becomes \(z-1\), never \(1-z\). Sign check: a unit step is positive, and \(\frac z{z-1}\) at a large real \(z\) is positive, while \(\frac z{1-z}\) is negative.</p>
+<div class="rule">Rule 7: tail from \(k=n\): \(\frac{z^{-(n-1)}}{z-1}\). Step: \(\frac{z}{z-1}\). Then use the FVT on the combined \(X\) to confirm the final level.</div>
+<div class="step" data-k="s7_R2">
+  <p><b>Check 7.1 (retry R2).</b> \(x(t)=t\) for \(0\le t\lt1.5\) and \(1.5\) after, \(T=0.5\). The samples are \(0,0.5,1,1.5,1.5,\dots\) The tail (value 1.5 from \(k=3\)) is
+  <select data-fb='{"a":"That is the 1 − z slip again: the ratio is z⁻¹, so the sum is z⁻³/(1 − z⁻¹).","c":"The tail starts at k = 3, so the leading power is z⁻³; z⁻³/(1 − z⁻¹) = z⁻²/(z − 1)."}'><option value="">pick</option><option value="a">1.5 z⁻³/(1 − z)</option><option value="b">1.5 z⁻²/(z − 1)</option><option value="c">1.5 z⁻³/(z − 1)</option></select>
+  and the FVT on \(X=\frac{0.5(z^2+z+1)}{z^2(z-1)}\) gives <input size="5"></p>
+  <details class="work"><summary>Worked line</summary>\(X=0.5z^{-1}+z^{-2}+\frac{1.5z^{-2}}{z-1}\). Over \(z^2(z-1)\): \(0.5z(z-1)+(z-1)+1.5=0.5z^2+0.5z+0.5\), so \(X=\frac{0.5(z^2+z+1)}{z^2(z-1)}\). FVT: \((z-1)X\to\frac{0.5(3)}{1}=1.5\) ✓.</details>
+</div>
+<div class="step" data-k="s7_R5">
+  <p><b>Check 7.2 (retry R5).</b> \(y(k+1)-0.6y(k)=2x(k)\), unit step, at rest. In \(y(k)=A+B(0.6)^k\): \(A=\) <input size="5">, \(B=\) <input size="5">; \(y(2)=\) <input size="5"></p>
+  <details class="hint"><summary>Hint</summary>At rest, there are no initial-condition terms: \((z-0.6)Y=2\cdot\frac{z}{z-1}\). Use cover-up on \(\frac Yz=\frac{2}{(z-1)(z-0.6)}\).</details>
+  <details class="work"><summary>Worked line</summary>\(A=\frac{2}{0.4}=5\), \(B=\frac{2}{-0.4}=-5\), so \(y=5-5(0.6)^k\). This gives \(0,\ 2,\ 3.2,\ 3.92\). Recursion: \(y(1)=0+2=2\), \(y(2)=1.2+2=3.2\) ✓. Final value \(5=2/(1-0.6)\) ✓.</details>
+</div>
+
+<!-- ======================= 8 ======================= -->
+<h2 id="s8" data-t="8 · ZOH: combine, then check">8 &middot; ZOH: combine, then check two numbers <span class="badge">1&frac12; marks (E1-2)</span></h2>
+<div class="pit"><b>What you wrote:</b> your three numerator expansions were right, but you summed them as \(\tfrac12z\) and dropped the constant \(\tfrac14\). The poles you then found had the wrong size: 0.354 instead of 0.5.</div>
+<p><b>Base</b> (<a class="cite" href="../../resources/lecture-notes-weeks-01-04.pdf#page=111" data-pages="lecture-notes-weeks-01-04:111-115">Wen notes pp. 111&ndash;115 (DAC + analog plant, Example 3-4)</a>): \(G_{ZAS}(z)=(1-z^{-1})\,\mathcal Z\{G(s)/s\}\).</p>
+<p><b>Two checks that would have caught it</b> (both derived from what the ZOH does, my reasoning). A unit step into the ZOH is just a unit step into \(G(s)\). So the sampled step response is the true step response, sampled.</p>
+<ul>
+<li>Final value: \(G_{ZAS}(1)=G(0)\).</li>
+<li>First sample: \(y(1)=\) step response at \(t=T\), and this equals the leading numerator coefficient of \(G_{ZAS}\) when its denominator has degree one higher.</li>
+</ul>
+<div class="rule">Rule 8: after combining, test \(G_{ZAS}(1)=G(0)\) and leading coefficient = step response at \(T\). Both take one line.</div>
+<div class="step" data-k="s8_R4">
+  <p><b>Check 8.1 (retry R4).</b> \(G(s)=\frac{2}{(s+1)(s+3)}\), \(T=\ln2\) (so \(e^{-T}=0.5\), \(e^{-3T}=0.125\)). \(G_{ZAS}=k\frac{z-z_0}{(z-0.5)(z-0.125)}\): \(k=\) <input size="7">, zero \(z_0=\) <input size="6">, \(G_{ZAS}(1)=\) <input size="6"></p>
+  <details class="hint"><summary>Hint</summary>\(\frac{G}{s}=\frac{2/3}{s}-\frac{1}{s+1}+\frac{1/3}{s+3}\). Then \(G_{ZAS}=\frac23-\frac{z-1}{z-0.5}+\frac13\cdot\frac{z-1}{z-0.125}\). Put it over \((z-0.5)(z-0.125)\) and keep every constant.</details>
+  <details class="work"><summary>Worked line</summary>Numerator: \(\frac23(z^2-0.625z+0.0625)-(z^2-1.125z+0.125)+\frac13(z^2-1.5z+0.5)=0z^2+\frac{5}{24}z+\frac1{12}\), so \(G_{ZAS}=\frac5{24}\cdot\frac{z+0.4}{(z-0.5)(z-0.125)}\). Checks: \(G_{ZAS}(1)=\frac{(5/24)(1.4)}{0.5\times0.875}=\frac23=G(0)\) ✓. Leading coefficient \(\frac5{24}=\frac23-0.5+\frac{0.125}{3}\), which is the step response at \(T\) ✓.</details>
+</div>
+
+<!-- ======================= 9 ======================= -->
+<h2 id="s9" data-t="9 · No limit: double pole at 1, or pole at −1">9 &middot; No limit to find: poles at \(z=1\) (double) or \(z=-1\) <span class="badge">1 mark (E1-4)</span></h2>
+<div class="pit"><b>What you wrote:</b> \(y_2(k)=k\cdot1^{k-1}\), then "\(\lim y_2=1\)". \(1^{k-1}\) is 1, but it is multiplied by \(k\), and \(k\) grows: \(y_2=k\to\infty\).</div>
+<p><b>Base</b> (<a class="cite" href="../../resources/lecture-notes-weeks-01-04.pdf#page=34" data-pages="lecture-notes-weeks-01-04:34-48">pp. 34&ndash;48 (properties, initial and final value theorems)</a>): the FVT \(\lim y(k)=\lim_{z\to1}(z-1)Y(z)\) is valid only if every pole of \((z-1)Y\) is strictly inside the unit circle.</p>
+<ul>
+<li>Double pole at 1: \(\frac{z}{(z-1)^2}\leftrightarrow k\) (a ramp). After multiplying by \((z-1)\), one pole is still at 1, so the FVT is not allowed.</li>
+<li>Pole at \(-1\): \((-1)^k\) flips between \(+1\) and \(-1\) forever. It is on the circle, so the FVT is not allowed.</li>
+</ul>
+<div class="rule">Rule 9: before using the FVT, list the poles of \((z-1)Y\). If any is on or outside the circle, find \(y(k)\) by partial fractions and describe it (it grows, or it oscillates with no limit).</div>
+<div class="step" data-k="s9_R3">
+  <p><b>Check 9.1 (retry R3).</b> \(Y_a=\frac{3z}{(z-1)^2}\): \(y_a(4)=\) <input size="5">. \(Y_b=\frac{z^2}{(z-1)(z+1)}=\frac{0.5z}{z-1}+\frac{0.5z}{z+1}\): \(y_b(3)=\) <input size="5">, \(y_b(4)=\) <input size="5">. The FVT on \(Y_b\) gives 0.5. Is \(\lim y_b=0.5\)?
+  <select data-fb='{"yes":"The pole at −1 is on the circle, so the FVT does not apply. y_b = 1, 0, 1, 0, … never settles; 0.5 is only its average."}'><option value="">pick</option><option value="yes">Yes</option><option value="no">No: there is no limit</option></select></p>
+  <details class="work"><summary>Worked line</summary>\(y_a=3k\), so \(y_a(4)=12\to\infty\). \(y_b=0.5+0.5(-1)^k=1,0,1,0,\dots\), so \(y_b(3)=0\) and \(y_b(4)=1\). There is no limit. The FVT's 0.5 is meaningless here.</details>
+</div>
+
+<!-- ======================= 10 ======================= -->
+<h2 id="s10" data-t="10 · Before Mock B">10 &middot; Before Mock B <span class="badge">1 minute</span></h2>
+<div class="step written" data-id="s10_rules">
+  <p><b>Check 10.1 (self-marked).</b> Cover the page. On scratch paper, write rules 0&ndash;9 in one line each. Then open the list and mark yourself.</p>
+  <details class="work"><summary>The ten rules</summary><ol start="0">
+  <li>A failed check means stop and trace.</li>
+  <li>Triangular inverse: each diagonal entry becomes 1/(own entry). General: swap the diagonal, negate the rest, divide by det.</li>
+  <li>\(\Theta\): evaluate both limits, then compare with \(TB\) (double integrator: \([T^2/2;\,T]\)).</li>
+  <li>After sampling, use only \(\Phi\) and \(\Theta\).</li>
+  <li>Integrator plant: \(\lim\frac{(z-1)G}{Tz}=\lim sG(s)\).</li>
+  <li>\(1-G_{cl}=(z-1)(z+Kb)/z^2\), so \(C=\frac Kg\frac{z-p}{z+Kb}\), \(U=G_{cl}R/G\).</li>
+  <li>At \(a_0=1\): \(2\cos\theta=-a_1\), \(\omega=\theta/T\). Put the real \(K\) into \(K_v\). \(u(0)=\lim_{z\to\infty}U\).</li>
+  <li>Tail from \(k=n\): \(\frac{z^{-(n-1)}}{z-1}\). Step: \(\frac z{z-1}\), never \(\frac{z}{1-z}\).</li>
+  <li>ZOH: \(G_{ZAS}(1)=G(0)\), and the leading coefficient is the step response at \(T\).</li>
+  <li>FVT only if every pole of \((z-1)Y\) is strictly inside the circle.</li></ol></details>
+  <label class="self"><input type="checkbox"> I wrote at least 8 of the 10 correctly.</label>
+</div>
+<p>Then open <a href="final-mock-b.html">Mock B</a> cold: 3 hours, on paper, with no page open.</p>
+</main>
+
+</div>
+<dialog id="srcDlg"><div class="row" style="justify-content:space-between"><b id="srcTitle"></b><span><a id="srcOpen" target="_blank">Open PDF</a> <button class="btn" id="srcClose">Close</button></span></div><div id="srcImgs"></div></dialog>
+
+<script type="application/json" id="keys">{"s0_tf": "false", "s1_num": [0.5, -0.3, 0.2, 0.3, -0.1], "s1_R7": ["a", "b"], "s2_R7": [0.08242, 0.6703, 0.004395, 0.08242], "s2_tf": "false", "s3_pick": "b", "s3_R7": [-0.000679, 0.2427], "s4_R7": [0.003847, 0.25, 0.25], "s5_R6b": [0.666667, -0.333333, 3.333333, 3.333333, -2, 0, 0.666667], "s6_R6a": [4, 23.19, 30, 0.033333], "s6_u0": [5, -5.5, 2.75], "s7_R2": ["b", 1.5], "s7_R5": [5, -5, 3.2], "s8_R4": [0.208333, -0.4, 0.666667], "s9_R3": [12, 0, 1, "no"]}</script>
+<script>
+(function () {
+  var KEY = 'ee6203-final-relearn-e1-e3-v1', KEYS = JSON.parse(document.getElementById('keys').textContent);
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function num(s) { s = String(s).trim(); var m = s.match(/^(-?[\d.]+)\s*\/\s*(-?[\d.]+)$/); return m ? m[1] / m[2] : parseFloat(s); }
+  function same(ans, val) {
+    if (typeof ans === 'number') { var v = num(val), a = Math.abs(ans); return isFinite(v) && Math.abs(v - ans) <= (a >= 0.01 ? Math.max(0.0015, a * 0.002) : Math.max(a * 0.01, 1e-9)); }
+    return val !== '' && String(val) === String(ans);
+  }
+  var steps = [];
+  document.querySelectorAll('.step').forEach(function (s) {
+    var id = s.dataset.k || s.dataset.id, fields = s.querySelectorAll('input:not([type=checkbox]), select'), work = s.querySelector('details.work');
+    var rec = { id: id, el: s, sec: null };
+    steps.push(rec);
+    if (s.classList.contains('written')) {
+      var cb = s.querySelector('.self input'); cb.checked = !!(st[id] && st[id].ok); s.classList.toggle('done', cb.checked);
+      cb.addEventListener('change', function () { st[id] = { ok: cb.checked }; save(); s.classList.toggle('done', cb.checked); refresh(); });
+      return;
+    }
+    var p = s.querySelector('p'), btn = document.createElement('button'), fb = document.createElement('span');
+    btn.className = 'btn'; btn.textContent = 'check'; fb.className = 'fb'; p.appendChild(document.createTextNode(' ')); p.appendChild(btn); p.appendChild(fb); var why = document.createElement('div'); why.className = 'why'; p.parentNode.insertBefore(why, p.nextSibling);
+    function show(r) {
+      if (!r) return; fields.forEach(function (f, i) { f.classList.toggle('bad', !r.f[i]); f.classList.toggle('good', !!r.f[i]); });
+      fb.textContent = r.ok ? '✓ correct' : '✗ ' + r.f.filter(Boolean).length + '/' + fields.length + ' right — try the hint';
+      fb.style.color = r.ok ? 'var(--success)' : 'var(--danger)'; s.classList.toggle('done', r.ok); if (work) work.dataset.open = '1';
+      why.textContent = ''; if (!r.ok) fields.forEach(function (f, i) { if (r.f[i] || why.textContent || f.tagName !== 'SELECT' || !f.dataset.fb) return; try { var m = JSON.parse(f.dataset.fb); if (m[f.value]) why.textContent = m[f.value]; } catch (e) {} });
+    }
+    if (st[id]) { fields.forEach(function (f, i) { f.value = st[id].v[i] || ''; }); show(st[id]); }
+    btn.addEventListener('click', function () {
+      var v = [], f = [], key = KEYS[id];
+      fields.forEach(function (fl, i) { v.push(fl.value); f.push(same(Array.isArray(key) ? key[fl.dataset.p !== undefined ? +fl.dataset.p : i] : key, fl.value)); });
+      st[id] = { v: v, f: f, ok: f.every(Boolean) }; save(); show(st[id]); refresh();
+    });
+    if (work) work.addEventListener('toggle', function () {
+      if (work.open && !work.dataset.open) { work.open = false; fb.textContent = 'Check once first — then the worked line unlocks.'; fb.style.color = 'var(--warning)'; }
+    });
+  });
+  var toc = document.getElementById('toc-links');
+  var secs = Array.prototype.map.call(document.querySelectorAll('main h2[id]'), function (h) {
+    var a = document.createElement('a'); a.href = '#' + h.id; a.innerHTML = '<span>' + (h.dataset.t || h.firstChild.textContent) + '</span><span class="sc"></span>'; toc.appendChild(a);
+    return { h: h, a: a };
+  });
+  steps.forEach(function (r) { secs.forEach(function (s) { if (s.h.compareDocumentPosition(r.el) & Node.DOCUMENT_POSITION_FOLLOWING) r.sec = s; }); });
+  function refresh() {
+    var tot = 0, ok = 0;
+    secs.forEach(function (s) {
+      var mine = steps.filter(function (r) { return r.sec === s; }), o = mine.filter(function (r) { return st[r.id] && st[r.id].ok; }).length;
+      var sc = s.a.querySelector('.sc'); sc.textContent = o + '/' + mine.length; sc.classList.toggle('ok', o === mine.length); tot += mine.length; ok += o;
+    });
+    document.getElementById('score').textContent = ok; document.getElementById('total').textContent = tot;
+  }
+  refresh();
+  document.getElementById('reset').onclick = function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+  var root = document.documentElement; try { var th = localStorage.getItem('ee6203-theme'); if (th) root.dataset.theme = th; } catch (e) {}
+  document.getElementById('theme').onclick = function () { var n = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = n; try { localStorage.setItem('ee6203-theme', n); } catch (e) {} };
+  var dlg = document.getElementById('srcDlg');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-pages]'); if (!a) return; e.preventDefault();
+    var parts = a.dataset.pages.split(':'), box = document.getElementById('srcImgs'); box.innerHTML = '';
+    var pl = []; parts[1].split(',').forEach(function (r) { var ab = r.split('-'), a = +ab[0], b = +(ab[1] || ab[0]); for (var q = a; q <= b; q++) pl.push(q); }); pl.forEach(function (p) { var img = document.createElement('img'); img.loading = 'lazy'; img.alt = parts[0] + ' page ' + p; img.src = 'final-pages/' + parts[0] + '-p' + ('00' + p).slice(-3) + '.jpg'; box.appendChild(img); });
+    var t = a.cloneNode(true); t.querySelectorAll('.katex-mathml').forEach(function (m) { m.remove(); }); document.getElementById('srcTitle').textContent = t.textContent; document.getElementById('srcOpen').href = a.getAttribute('href'); dlg.showModal();
+  });
+  document.getElementById('srcClose').onclick = function () { dlg.close(); };
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>
