@@ -81,4 +81,5 @@ Each rule records a failure a learner reported on a shipped page.
 - KaTeX does not render inside attributes such as `data-feedback`. Use Unicode math there.
 - If a build step splits HTML with a tag regex, keep raw `<` and `>` out of attribute values and math. Write `\lt`, `\gt` or entities instead.
 - Show matrices as display math. Inline matrices break their lines badly.
+- Break multi-part display equations across lines with `\begin{aligned} ... \end{aligned}` instead of packing multiple formulas onto one long horizontal line that scrolls.
 - Before handing off, open the page and confirm three things: no KaTeX errors, no horizontal overflow at phone width, and every interactive check accepts its key and rejects a wrong value.
