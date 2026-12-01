@@ -390,7 +390,12 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
 </div>
 <div class="formula is-derived">
 <div class="fhead"><span>Revised Final Max-Tableau (Slide pp. 49&ndash;50)</span><span class="prov derived">Derive from S = B&minus;&sup1;</span></div>
-\[\text{RHS} = S B_c, \qquad y^T = C_B^T S, \qquad \text{Reduced cost of } x_j = y^T A^*_{c,j} - c_{c,j}, \qquad z_{\text{new}}^* = y^T B_c.\]
+\[\begin{aligned}
+\text{RHS} = X_B^{\text{new}} &= S B_c \qquad\qquad\qquad (\text{from } B X_B = B_c \text{ and } S = B^{-1}), \\
+y^T &= C_B^T S, \\
+\text{Reduced cost of } x_j &= y^T A^*_{c,j} - c_{c,j}, \\
+z_{\text{new}}^* &= y^T B_c.
+\end{aligned}\]
 </div>
 <ol class="steps">
   <li><b>Change in RHS (\(B \to B_c = B + \Delta B\)):</b> The bottom row does <em>not</em> change, so optimality holds automatically as long as <b>feasibility</b> holds: require every component of \(X_B^{\text{new}} = S B_c \ge 0\). Inside that range, \(\Delta z^* = y^T \Delta B\) (shadow price &times; change).</li>
