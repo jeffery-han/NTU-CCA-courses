@@ -1,0 +1,1440 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE6204 Final Primer &mdash; Self-Taught Study Guide</title>
+<meta name="description" content="Step 1 of the EE6204 final-prep protocol: full self-taught explanations from scratch, formula provision badges (Appendix A vs Provided in Question vs Memorize vs Derive), SVG diagrams, symbol tables, derivations, worked examples, slide pop-up citations, and exam-style bridge questions between every part.">
+<link rel="stylesheet" href="quiz-assets/katex/katex.min.css">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9; --surface: #fff; --surface-2: #eef1f5; --text: #14181f; --muted: #5b6472; --border: #d8dee7;
+  --accent: #1f6feb; --accent-soft: #e5efff; --success: #17794b; --success-soft: #e2f5ec;
+  --warning: #9a6200; --warning-soft: #fdf1dc; --danger: #b32130; --danger-soft: #fdeaec;
+  --teal: #0b7285; --teal-soft: #e3fafc; --purple: #6741d9; --purple-soft: #f3f0ff;
+  --radius: 14px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1117; --surface: #161b23; --surface-2: #1d232d; --text: #e7ecf3; --muted: #99a3b3; --border: #2a323e;
+  --accent: #6ea8ff; --accent-soft: #17233a; --success: #56d39b; --success-soft: #10281f;
+  --warning: #e5b567; --warning-soft: #2b2113; --danger: #ff8189; --danger-soft: #2e1519;
+  --teal: #66d9e8; --teal-soft: #0f2930; --purple: #b197fc; --purple-soft: #23193d; } }
+:root[data-theme="dark"] {
+  --bg: #0e1117; --surface: #161b23; --surface-2: #1d232d; --text: #e7ecf3; --muted: #99a3b3; --border: #2a323e;
+  --accent: #6ea8ff; --accent-soft: #17233a; --success: #56d39b; --success-soft: #10281f;
+  --warning: #e5b567; --warning-soft: #2b2113; --danger: #ff8189; --danger-soft: #2e1519;
+  --teal: #66d9e8; --teal-soft: #0f2930; --purple: #b197fc; --purple-soft: #23193d; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.app { display: grid; grid-template-columns: 270px minmax(0, 1fr); }
+nav.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 18px 14px; border-right: 1px solid var(--border); background: var(--surface); font-size: .88rem; }
+nav.toc b { display: block; margin-bottom: 8px; }
+nav.toc a { display: flex; justify-content: space-between; gap: 6px; padding: 4px 6px; border-radius: 7px; text-decoration: none; color: var(--text); }
+nav.toc a:hover { background: var(--surface-2); }
+nav.toc .sc { color: var(--muted); font-family: var(--mono); font-size: .78rem; white-space: nowrap; }
+nav.toc .sc.ok { color: var(--success); font-weight: 700; }
+nav.toc .tools { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+main { min-width: 0; max-width: 940px; padding: 24px 22px 120px; }
+h1 { font-size: 1.65rem; margin: 0 0 .4rem; }
+h2 { font-size: 1.28rem; margin: 2.5rem 0 .5rem; padding-top: .75rem; border-top: 2px solid var(--border); }
+h3 { font-size: 1.08rem; margin: 0 0 .6rem; }
+h4 { font-size: .92rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 1.1rem 0 .35rem; }
+p { margin: .5rem 0; }
+.sub { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin: 16px 0; }
+.card.done { border-color: var(--success); }
+.card.exam-q { border: 2px solid var(--purple); background: var(--surface); box-shadow: 0 2px 14px rgba(103,65,217,.08); }
+.card.exam-q.done { border-color: var(--success); }
+.exam-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--purple-soft); margin: -18px -20px 14px; padding: 11px 18px; border-radius: 12px 12px 0 0; border-bottom: 1px solid var(--border); }
+.exam-banner b { color: var(--purple); font-size: .95rem; }
+.notice { background: var(--warning-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px; margin: 14px 0; }
+.notice.info { background: var(--accent-soft); }
+.tag { float: right; color: var(--muted); font-size: .8rem; font-weight: 600; margin-left: 8px; }
+.badge { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: .76rem; font-weight: 700; vertical-align: middle; }
+.badge.focus { background: var(--danger-soft); color: var(--danger); }
+.badge.ref { background: var(--surface-2); color: var(--muted); }
+.badge.exam { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple); }
+/* Formula provision badges */
+.prov { display: inline-block; font-size: .71rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-radius: 999px; padding: 1px 9px; vertical-align: middle; text-decoration: none !important; line-height: 1.5; }
+.prov.appx { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); cursor: zoom-in; }
+.prov.qgiven { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal); }
+.prov.base { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+.prov.derived { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning); }
+.formula { background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+.formula.is-appx { background: var(--success-soft); border-left-color: var(--success); }
+.formula.is-base { background: var(--surface-2); border-left-color: var(--danger); }
+.formula.is-derived { background: var(--surface-2); border-left-color: var(--warning); }
+.fhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; font-size: .86rem; font-weight: 700; }
+.fig { margin: 12px 0; padding: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+.fig svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.fig .cap { font-size: .86rem; color: var(--muted); margin-top: 6px; text-align: left; }
+.tbl-wrap { overflow-x: auto; margin: 10px 0; }
+table.sym { width: 100%; border-collapse: collapse; font-size: .91rem; }
+table.sym th, table.sym td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.sym th { background: var(--surface-2); font-weight: 600; color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .03em; }
+.steps { margin: 8px 0 10px; padding-left: 1.35rem; }
+.steps li { margin: .45rem 0; }
+.why { background: var(--success-soft); border-left: 3px solid var(--success); border-radius: 8px; padding: 9px 13px; margin: 10px 0; font-size: .95rem; }
+.ex { background: var(--surface-2); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: .95rem; }
+.ex p:first-child { margin-top: 0; } .ex p:last-child { margin-bottom: 0; }
+.pit { background: var(--warning-soft); border-left: 3px solid var(--warning); border-radius: 8px; padding: 9px 13px; margin: 10px 0; font-size: .95rem; }
+.refs { margin: 10px 0 4px; padding-top: 8px; border-top: 1px solid var(--border); font-size: .87rem; color: var(--muted); }
+.chk { border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 12px; }
+.chk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 7px 0; }
+.chk input, .chk select, .btn { font: inherit; font-size: .91rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; }
+.chk input { font-family: var(--mono); width: 9.5em; }
+.btn { cursor: pointer; } .btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; text-decoration: none; padding: 8px 16px; }
+.fb { font-weight: 600; font-size: .9rem; }
+details.sol { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+details.sol > summary { cursor: pointer; padding: 8px 13px; font-weight: 600; font-size: .92rem; }
+details.sol .sol-body { padding: 4px 14px 12px; border-top: 1px solid var(--border); font-size: .93rem; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+a.cite { font-size: .86rem; text-decoration: underline dotted; text-underline-offset: 2px; cursor: zoom-in; }
+dialog { max-width: min(900px, 94vw); max-height: 92vh; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 14px; }
+dialog img { width: 100%; display: block; margin: 8px 0; border: 1px solid var(--border); background: #fff; }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.row { display: flex; gap: 10px; align-items: center; }
+code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  nav.toc #toc-links { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+  main { padding: 16px 14px 80px; }
+  .card { padding: 14px 14px; }
+  .exam-banner { margin: -14px -14px 12px; padding: 10px 14px; }
+  .tag { float: none; display: inline-block; margin-left: 0; margin-top: 2px; }
+}
+</style>
+<script defer src="quiz-assets/katex/katex.min.js"></script>
+<script defer src="quiz-assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="quiz-assets/render-math.js"></script>
+</head>
+<body>
+<div class="app">
+<nav class="toc" aria-label="Contents">
+  <b>EE6204 Final &mdash; Primer</b>
+  <div id="toc-links"></div>
+  <div class="tools">
+    <div>Score <b id="score" style="display:inline">0</b>/<span id="total">0</span></div>
+    <p><button class="btn" id="reset">Reset my answers</button> <button class="btn" id="theme">Theme</button></p>
+    <a href="#provision-map">Formula provision map</a><br>
+    <a href="../../resources/part-2/exam-appendix.pdf" data-pages="exam-appendix:1,2">Open Appendix A (2 pp.)</a><br>
+    <a href="../../index.html">Course launcher (Safari)</a>
+  </div>
+</nav>
+<main>
+<h1>EE6204 Final &mdash; Step 1: Self-Taught Primer</h1>
+<p class="sub">Complete self-taught study guide for every EE6204 exam slot (Q1 to Q5). Every part starts from the big picture and a symbol table, builds every formula step by step with explicit <b>Provided vs Memorize vs Derive</b> tags, works fresh verified examples, flags your carried-forward Quiz 1 / Quiz 2 traps, and ends with a check. Between every two parts sits a multi-step <b>exam-style bridge question</b> with a hidden full worked solution.</p>
+<p class="sub">Depth badges: <span class="badge focus">Exam focus</span> marks topics newly examined for the final or weak in earlier mocks (LP sensitivity, Branch &amp; Bound, NLP/KKT, DTMC/CTMC/Queues, all of Part 3). <span class="badge ref">Refresh</span> marks core mechanics already drilled in Quizzes 1 &amp; 2. <span class="badge exam">Exam Bridge</span> marks the 20-mark-style checkpoint between parts.</p>
+
+<div class="notice info" id="protocol">
+<h3>Paper shape &amp; Formula Provision Legend</h3>
+<p style="margin:.25rem 0"><b>Historical paper shape (unofficial, AY2015&ndash;2023; verify against the 26S1 announcement when posted):</b> <b>3 hours, closed book, 5 compulsory questions &times; 20 marks = 100 marks</b> (weight: 60% of course grade). Calculator was allowed in Quiz 2 and standard for the final; confirm date, venue and calculator rules on NTULearn. Full evidence &amp; 8-step plan: <code>final-intel.md</code>.</p>
+<p style="margin:.45rem 0"><b>Every formula on this page is tagged with one of four badges:</b><br>
+<a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1,2">Provided &middot; Appendix A</a> &mdash; Printed on the 2-page exam formula sheet (click any green badge to pop up Appendix A).<br>
+<span class="prov qgiven">Provided in Question</span> &mdash; Supplied inside the exam question text when needed (e.g., AHP Random Index \(RI\), comparison matrices, payoff tables).<br>
+<span class="prov base">Memorize &middot; Base</span> &mdash; <b>Not provided.</b> Core base equation/definition you must know cold.<br>
+<span class="prov derived">Derive from Base</span> &mdash; <b>Not provided,</b> but rebuilt in 1&ndash;3 lines from a base equation shown right beside it.</p>
+</div>
+
+<div class="card" id="provision-map">
+<h3>Master Formula Provision Map &mdash; What You Get vs What You Bring</h3>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>Exam Slot</th><th>Provided in Exam / Question</th><th>NOT Provided (Memorize / Derive)</th><th>Out of Scope (26S1 Transcript)</th></tr></thead>
+<tbody>
+<tr>
+  <td><b>Q1 &middot; LP / ILP</b></td>
+  <td><span class="prov qgiven">None</span> (Prof. Su Rong, Wk 3: <em>&ldquo;not in the appendix&rdquo;</em>)</td>
+  <td><span class="prov base">Memorize</span> Simplex min/max tableau signs, sensitivity \([SA^*, S, SB, y^T]\), VAM &amp; \(c_{ij}-u_i-v_j\), Branch &amp; Bound rules.</td>
+  <td>Hungarian / Assignment method (Wk 3: neither Quiz 1 nor final).</td>
+</tr>
+<tr>
+  <td><b>Q2 &middot; NLP / KKT</b></td>
+  <td><span class="prov qgiven">None</span></td>
+  <td><span class="prov base">Memorize</span> Gradient, Hessian, Sylvester principal minors, Lagrangian \(L=f+\sum\lambda_i h_i+\sum\mu_j g_j\) (\(g_j \le 0\)), KKT 4 conditions + tangent-space \(M\) check, \(\Delta f^* \approx -\sum\lambda_i^*\Delta\alpha_i - \sum\mu_j^*\Delta\beta_j\).</td>
+  <td>Newton&rsquo;s method 1D &amp; multivariable (Wk 4: <em>&ldquo;we can ignore that&rdquo;</em>).</td>
+</tr>
+<tr>
+  <td><b>Q3 &middot; DTMC</b></td>
+  <td><span class="prov qgiven">None</span></td>
+  <td><span class="prov base">Memorize</span> Geometric, Exponential, Poisson PMF/CDF/mean, memoryless property, \(P^n\), \(\pi(n)=\pi(0)P^n\), \(E(T_i)=1/(1-p_{ii})\), \(Y=YP\), \(\sum y_j=1\).</td>
+  <td>&mdash;</td>
+</tr>
+<tr>
+  <td><b>Q4 &middot; CTMC &amp; Queues</b></td>
+  <td><a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1,2">Provided &middot; Appendix A</a> \(\rho,\pi_0,\pi_k,L,Q,W,D\) for <b>M/M/1, M/M/1/N, M/M/m, \(M^b\)/M/1</b>.</td>
+  <td><span class="prov base">Memorize</span> CTMC generator \(Q\) (row sum 0), \(\pi Q=0\), rate balance, \(T_i\sim\mathrm{EXP}(-q_{ii})\), \(R=p\pi_1\), Birth&ndash;Death product, Little&rsquo;s Law, idle fraction \(\pi_0+\frac12\pi_1\), <b>M/M/1 waiting-time CDFs \(F_d(t), F_w(t)\)</b>.</td>
+  <td>Generating-function proof (Wk 9).</td>
+</tr>
+<tr>
+  <td><b>Q5 &middot; Decision Analysis</b></td>
+  <td><span class="prov qgiven">Provided in Question</span> AHP Random Index \(RI\) (e.g. \(n=3 \Rightarrow 0.58\), \(n=4 \Rightarrow 0.90\)), pairwise matrices, payoff tables, utility graphs.</td>
+  <td><span class="prov base">Memorize</span> AHP norm+row-avg, \(CI=\frac{\lambda_{\max}-n}{n-1}\), \(CR=CI/RI\le 0.1\), composite priority; Decision Tree fold-back, \(RP=EV-CE\), \(EVSI=EVWSI-EVWOI\); all 5 Uncertainty criteria (Maximin, Maximax, Hurwicz, Savage Regret, Laplace).</td>
+  <td>&mdash;</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<!-- ======================== Q1 · LINEAR PROGRAMMING ======================== -->
+<h2 id="s-lp">Q1 &middot; Linear Programming, Sensitivity, Transportation &amp; Integer LP <span class="badge focus">Exam focus</span></h2>
+
+<!-- L1 -->
+<div class="card" data-k="l1">
+<h3>L1. Standard Form, Simplex Tableaux &amp; Special Cases <span class="badge ref">Refresh</span> <span class="tag">Q1 core</span></h3>
+
+<h4>1. The big picture</h4>
+<p>A <b>Linear Program (LP)</b> maximizes or minimizes a linear objective \(z = c^T x\) over linear inequalities \(Ax \le b\). Geometrically, every inequality cuts space in half, so the feasible set is a convex polygon (polyhedron). Because level lines of \(c^T x\) are flat, any finite optimum sits at a <b>corner (extreme point)</b>. The <b>Simplex Method</b> walks from one corner (Basic Feasible Solution, BFS) to a better adjacent corner until no improving edge exists.</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 185" width="680" height="185" role="img" aria-label="Simplex corner walk from origin to optimal vertex">
+  <defs><marker id="arr-lp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/></marker></defs>
+  <!-- Axes -->
+  <line x1="50" y1="155" x2="295" y2="155" stroke="var(--text)" stroke-width="1.6" marker-end="url(#arr-lp)"/>
+  <line x1="50" y1="155" x2="50" y2="20" stroke="var(--text)" stroke-width="1.6" marker-end="url(#arr-lp)"/>
+  <text x="302" y="159" fill="var(--text)" font-size="12">x₁</text>
+  <text x="45" y="14" fill="var(--text)" font-size="12">x₂</text>
+  <!-- Feasible polygon for x1+2x2<=10, 3x1+x2<=15: corners (0,0),(5,0),(4,3),(0,5) scaled x*36, y*22 -->
+  <polygon points="50,155 230,155 194,89 50,45" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <!-- Corner walk -->
+  <polyline points="50,155 230,155 194,89" fill="none" stroke="var(--danger)" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arr-lp)"/>
+  <circle cx="50" cy="155" r="4" fill="var(--muted)"/><text x="20" y="170" fill="var(--muted)" font-size="11">(0,0) z=0</text>
+  <circle cx="230" cy="155" r="4.5" fill="var(--danger)"/><text x="208" y="172" fill="var(--danger)" font-size="11">(5,0) z=25</text>
+  <circle cx="194" cy="89" r="5" fill="var(--success)"/><text x="204" y="85" fill="var(--success)" font-size="12" font-weight="700">(4,3) z*=32</text>
+  <circle cx="50" cy="45" r="4" fill="var(--muted)"/><text x="58" y="42" fill="var(--muted)" font-size="11">(0,5) z=20</text>
+  <!-- Box on right -->
+  <rect x="350" y="20" width="315" height="145" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="366" y="43" fill="var(--text)" font-size="12.5" font-weight="700">Reading Special Cases off a Tableau</text>
+  <text x="366" y="68" fill="var(--danger)" font-size="11.5" font-weight="700">1. Degenerate BFS:</text>
+  <text x="366" y="84" fill="var(--muted)" font-size="11">A BASIC variable has RHS = 0.</text>
+  <text x="366" y="108" fill="var(--accent)" font-size="11.5" font-weight="700">2. Alternative Optima:</text>
+  <text x="366" y="124" fill="var(--muted)" font-size="11">Optimal tableau + NONBASIC reduced cost = 0.</text>
+  <text x="366" y="148" fill="var(--warning)" font-size="11.5" font-weight="700">3. Unbounded: neg reduced cost, all col ≤ 0.</text>
+</svg>
+<div class="cap"><b>Simplex geometry:</b> Every pivot exchanges one nonbasic variable (entering, most negative bottom-row entry) with one basic variable (leaving, smallest positive ratio \(b_i/a_{ij}\)), sliding along one edge of the feasible polygon.</div>
+</div>
+
+<h4>2. Symbol table</h4>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Conversion rule</th></tr></thead>
+<tbody>
+<tr><td>\(s_i \ge 0\)</td><td>Slack variable for \(\le\) constraint</td><td>\(a_i^T x \le b_i \implies a_i^T x + s_i = b_i\) (provides initial basic variable).</td></tr>
+<tr><td>\(e_i \ge 0\)</td><td>Surplus variable for \(\ge\) constraint</td><td>\(a_i^T x \ge b_i \implies a_i^T x - e_i + a_i = b_i\) (needs artificial \(a_i\) too!).</td></tr>
+<tr><td>\(a_i \ge 0\)</td><td>Artificial variable for \(=\) or \(\ge\)</td><td>Temporary variable penalized by \(+M a_i\) (min) or driven to 0 in Phase I; if any \(a_i \gt 0\) at end of Phase I \(\implies\) <b>infeasible</b>.</td></tr>
+<tr><td>\(X_0\) (or \(X_B\))</td><td>Current basic variable column</td><td>Unit-column variables; their values equal the RHS column. Nonbasic variables \(= 0\).</td></tr>
+</tbody>
+</table></div>
+
+<h4>3. Exact slide tableau conventions &amp; algorithm</h4>
+<div class="formula is-base">
+<div class="fhead"><span>Simplex Tableau Sign Convention (Slide p. 26)</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+\text{Minimization } (\min c^T x):\quad &\text{Bottom row } = [\,C^T - C_0^T A \;\mid\; -C_0^T B\,], \quad z^* = -(\text{bottom-right corner}). \\
+\text{Maximization } (\max c^T x):\quad &\text{Bottom row } = [\,-C^T + C_0^T A \;\mid\; +C_0^T B\,], \quad z^* = +(\text{bottom-right corner}).
+\end{aligned}\]
+</div>
+<ol class="steps">
+  <li><b>Entering column:</b> Pick the <b>most negative</b> entry in the bottom row (excluding RHS). If <em>all</em> entries are \(\ge 0\), STOP &mdash; optimal!</li>
+  <li><b>Leaving row (minimum-ratio test):</b> Over rows with strictly positive entry \(a_{ij} \gt 0\) in the entering column, compute \(b_i / a_{ij}\) and pick the smallest ratio. If no \(a_{ij} \gt 0\), the LP is <b>unbounded</b>.</li>
+  <li><b>Pivot:</b> Divide the pivot row by the pivot element to make it \(1\), then eliminate all other entries in that column (including the bottom row) to \(0\). Update the basic variable name on the left.</li>
+  <li><b>Two-phase method (for \(\ge\) or \(=\) constraints):</b> Split the bottom row into a constant row and an \(M\)-row (or minimize \(\sum a_i\) first). Once the \(M\)-row is all \(\ge 0\), if an artificial variable remains basic at a positive value the LP is <b>infeasible</b>; otherwise drop the \(M\)-row and artificial columns and continue Phase II.</li>
+</ol>
+
+<div class="ex">
+<p><b>Worked example:</b> \(\max z = 5x_1 + 4x_2\) s.t. \(x_1 + 2x_2 \le 10,\ 3x_1 + x_2 \le 15,\ x_1,x_2 \ge 0\). Add slacks \(s_1, s_2\): initial bottom row is \([-5,\ -4,\ 0,\ 0 \mid 0]\).</p>
+<p><b>Pivot 1:</b> \(x_1\) enters (\(-5\)). Ratios: \(10/1=10\), \(15/3=5 \implies s_2\) leaves. New BFS: \((5, 0), z = 25\). Bottom row becomes \([0,\ -\tfrac{7}{3},\ 0,\ \tfrac{5}{3} \mid 25]\).</p>
+<p><b>Pivot 2:</b> \(x_2\) enters (\(-\tfrac{7}{3}\)). Ratios: \(5/(5/3)=3\), \(5/(1/3)=15 \implies s_1\) leaves. Final bottom row: \([0,\ 0,\ \tfrac{7}{5},\ \tfrac{6}{5} \mid 32]\). All \(\ge 0\) \(\implies\) <b>optimal \((x_1^*, x_2^*) = (4, 3),\ z^* = 32\)</b>.</p>
+</div>
+
+<div class="pit"><b>Pitfalls (from Quiz 1 Mock 2 misses):</b> (1) <b>Unbounded region \(\neq\) unbounded objective</b>: a \(\ge\)-minimization has an infinite feasible region, yet still has a finite minimum corner. (2) Do <b>not</b> swap degeneracy (a <em>basic</em> variable has RHS \(= 0\)) with alternative optima (optimal tableau has a <em>nonbasic</em> reduced cost \(= 0\)). (3) Never run the ratio test on zero or negative column entries!</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=8" data-pages="lecture-01-04-linear-and-nonlinear-programming:8,9,10,11,12,13,14,15,16">Lec 1 pp. 8&ndash;16 (standard form, slack/surplus/artificial)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=26" data-pages="lecture-01-04-linear-and-nonlinear-programming:26,27,28,29,30,31,32,33,34">Lec 2 pp. 26&ndash;34 (min/max tableaux &amp; simplex pivots)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=36" data-pages="lecture-01-04-linear-and-nonlinear-programming:36,37,38,39,40">Lec 2 pp. 36&ndash;40 (two-phase &amp; infeasibility)</a></div>
+
+<div class="chk">
+  <div class="chk-row">An optimal max-simplex tableau has basic variables \(x_1=4, x_2=5\) and <b>nonbasic</b> variable \(x_3\) with bottom-row reduced cost \(0\). This indicates:
+    <select data-key="l1">
+      <option value="">&mdash; choose &mdash;</option>
+      <option value="degenerate BFS">Degenerate BFS</option>
+      <option value="alternative optima">Alternative optima</option>
+      <option value="unbounded objective">Unbounded objective</option>
+      <option value="infeasible LP">Infeasible LP</option>
+    </select>
+    <button class="btn">check</button><span class="fb"></span>
+  </div>
+</div>
+</div>
+
+<!-- L2 -->
+<div class="card" data-k="l2">
+<h3>L2. Duality, Complementary Slackness &amp; LP Sensitivity \([S,\ y^T]\) <span class="badge focus">Exam focus &middot; Quiz 1 gap</span> <span class="tag">High yield</span></h3>
+
+<h4>1. The big picture</h4>
+<p>Every LP has a twin called its <b>dual</b>: each primal resource constraint becomes a dual variable \(y_i\) (its <b>shadow price</b> &mdash; the extra profit per extra unit of resource \(i\)). Better yet, the final simplex tableau already stores the exact inverse basis matrix \(S = B^{-1}\) under the slack columns and the shadow prices \(y^T\) in the bottom row under the slack columns! So when a problem asks <em>&ldquo;what if budget \(B\), profit \(C^*\), or column \(A^*\) changes?&rdquo;</em>, you do <b>not</b> re-solve from scratch &mdash; you plug directly into four matrix products.</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 155" width="680" height="155" role="img" aria-label="Anatomy of the final maximization simplex tableau for sensitivity analysis">
+  <rect x="20" y="16" width="640" height="122" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+  <!-- Header row -->
+  <rect x="20" y="16" width="640" height="30" rx="9" fill="var(--surface-2)"/>
+  <text x="65" y="36" fill="var(--muted)" font-size="12" font-weight="700" text-anchor="middle">X_B</text>
+  <text x="210" y="36" fill="var(--text)" font-size="12" font-weight="700" text-anchor="middle">Original vars X*</text>
+  <text x="415" y="36" fill="var(--accent)" font-size="12" font-weight="700" text-anchor="middle">Slack cols (stores S = B⁻¹)</text>
+  <text x="595" y="36" fill="var(--success)" font-size="12" font-weight="700" text-anchor="middle">RHS</text>
+  <!-- Dividers -->
+  <line x1="110" y1="16" x2="110" y2="138" stroke="var(--border)"/>
+  <line x1="310" y1="16" x2="310" y2="138" stroke="var(--border)"/>
+  <line x1="530" y1="16" x2="530" y2="138" stroke="var(--border)"/>
+  <line x1="20" y1="92" x2="660" y2="92" stroke="var(--text)" stroke-width="1.4"/>
+  <!-- Body -->
+  <text x="65" y="72" fill="var(--text)" font-size="12" text-anchor="middle">Basic</text>
+  <text x="210" y="72" fill="var(--text)" font-size="13" font-weight="700" text-anchor="middle">S A*_c</text>
+  <text x="415" y="72" fill="var(--accent)" font-size="13" font-weight="700" text-anchor="middle">S</text>
+  <text x="595" y="72" fill="var(--success)" font-size="13" font-weight="700" text-anchor="middle">S B_c ≥ 0?</text>
+  <!-- Bottom row -->
+  <text x="65" y="120" fill="var(--muted)" font-size="11.5" text-anchor="middle">z-row</text>
+  <text x="210" y="120" fill="var(--danger)" font-size="13" font-weight="700" text-anchor="middle">yᵀ A*_c − C*_cᵀ ≥ 0?</text>
+  <text x="415" y="120" fill="var(--accent)" font-size="13" font-weight="700" text-anchor="middle">yᵀ = C_Bᵀ S ≥ 0?</text>
+  <text x="595" y="120" fill="var(--success)" font-size="13" font-weight="700" text-anchor="middle">z* = yᵀ B_c</text>
+</svg>
+<div class="cap"><b>The one picture for all LP sensitivity:</b> Keep the old basis optimal iff (1) every RHS entry \(S B_c \ge 0\) (primal feasible) AND (2) every bottom-row entry \(y^T A^*_c - C^{*T}_c \ge 0\) and \(y^T \ge 0\) (dual feasible).</div>
+</div>
+
+<h4>2. Symbol table</h4>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Where to read it in the final max tableau</th></tr></thead>
+<tbody>
+<tr><td>\(S = B^{-1}\)</td><td>Basis inverse matrix</td><td>Block of rows under the original <b>slack columns</b>.</td></tr>
+<tr><td>\(y^T = C_B^T S\)</td><td>Dual optimal vector (shadow prices)</td><td>Bottom \(z\)-row entries under the <b>slack columns</b>.</td></tr>
+<tr><td>\(A^*_c,\ B_c,\ C^*_c\)</td><td>Changed constraint matrix, RHS, or objective vector</td><td>New numbers replacing original \(A^*, B, C^*\).</td></tr>
+</tbody>
+</table></div>
+
+<h4>3. Base equations &amp; three sensitivity tests</h4>
+<div class="formula is-base">
+<div class="fhead"><span>Symmetric Primal&ndash;Dual Pair &amp; Complementary Slackness</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+&\text{Primal: } \min c^T x \text{ s.t. } Ax \ge b,\ x \ge 0 \quad \Longleftrightarrow \quad \text{Dual: } \max b^T w \text{ s.t. } A^T w \le c,\ w \ge 0. \\
+&\text{Complementary slackness: } w_i^*\big((Ax^*)_i - b_i\big) = 0, \quad x_j^*\big(c_j - (A^T w^*)_j\big) = 0.
+\end{aligned}\]
+</div>
+<div class="formula is-derived">
+<div class="fhead"><span>Revised Final Max-Tableau (Slide pp. 49&ndash;50)</span><span class="prov derived">Derive from S = B&minus;&sup1;</span></div>
+\[\text{RHS} = S B_c, \qquad y^T = C_B^T S, \qquad \text{Reduced cost of } x_j = y^T A^*_{c,j} - c_{c,j}, \qquad z_{\text{new}}^* = y^T B_c.\]
+</div>
+<ol class="steps">
+  <li><b>Change in RHS (\(B \to B_c = B + \Delta B\)):</b> The bottom row does <em>not</em> change, so optimality holds automatically as long as <b>feasibility</b> holds: require every component of \(X_B^{\text{new}} = S B_c \ge 0\). Inside that range, \(\Delta z^* = y^T \Delta B\) (shadow price &times; change).</li>
+  <li><b>Change in a nonbasic variable \(x_j\) (\(c_j\) or column \(A_j\)):</b> Neither \(S\) nor \(y^T\) changes! Simply compute its new reduced cost \(y^T A_{c,j} - c_{c,j}\). If \(\ge 0\), the old optimum stands; if \(\lt 0\), replace column \(j\) with \(S A_{c,j}\) and pivot \(x_j\) in. (This also prices a brand-new product!)</li>
+  <li><b>Change in a basic variable&rsquo;s \(c_k \to c_k + \delta\):</b> \(C_B^T\) changes, so recompute \(y_{\text{new}}^T = C_{B,\text{new}}^T S\). Require \(y_{\text{new}}^T \ge 0\) AND \(y_{\text{new}}^T A_j - c_j \ge 0\) for all nonbasic \(j\). Within this range, the optimal corner \(X_B^*\) is <b>unchanged</b>!</li>
+</ol>
+
+<div class="ex">
+<p><b>Worked example (continuing L1):</b> \(\max 5x_1+4x_2\) s.t. \(x_1+2x_2 \le 10,\ 3x_1+x_2 \le 15\). Final basis \(X_B = [x_1, x_2]^T\), \[B = \begin{bmatrix}1&2\\3&1\end{bmatrix}\], so \[S = B^{-1} = \tfrac{1}{5}\begin{bmatrix}-1&2\\3&-1\end{bmatrix}\] and \(y^T = [5,4]S = [\tfrac{7}{5},\ \tfrac{6}{5}]\).</p>
+<p><b>Change \(b_1 \to 10 + \Delta\):</b> \[X_B^{\text{new}} = S\begin{bmatrix}10+\Delta\\15\end{bmatrix} = \begin{bmatrix}4 - \tfrac{1}{5}\Delta \\ 3 + \tfrac{3}{5}\Delta\end{bmatrix} \ge 0 \implies -5 \le \Delta \le 20\] (so \(b_1 \in [5, 30]\)). Within this range each extra unit of resource 1 adds \(y_1 = \tfrac{7}{5} = 1.4\) to \(z^*\).</p>
+</div>
+
+<div class="pit"><b>Pitfall:</b> Never extrapolate \(\Delta z^* = y_i \Delta b_i\) outside the allowable RHS range! Once any entry of \(S B_c\) drops below \(0\), the basis changes and you must re-pivot. Also: if an LP has \(\gt 2\) variables but only \(2\) constraints, take its <b>dual</b> (2 variables!), solve the dual graphically, and recover primal values by complementary slackness (Week 3 trick).</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=41" data-pages="lecture-01-04-linear-and-nonlinear-programming:41,42,43,44,45,46,47">Lec 2 pp. 41&ndash;47 (duality &amp; complementary slackness)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=48" data-pages="lecture-01-04-linear-and-nonlinear-programming:48,49,50,51,52,53,54,55,56,57,58">Lec 2 pp. 48&ndash;58 (LP sensitivity via \(S, y^T\))</a></div>
+
+<div class="chk">
+  <div class="chk-row">Using the L1/L2 LP (\[S = \tfrac{1}{5}\begin{bmatrix}-1&2\\3&-1\end{bmatrix}\], \(X_B^*=[4,3]^T\), \(y^T=[\tfrac{7}{5},\tfrac{6}{5}]\)): if \(b_2\) changes from \(15\) to \(15+\Delta\), find the <b>maximum allowable increase</b> \(\Delta_{\max}\): <input data-key="l2"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">Find the new optimal objective \(z^*\) when \(b_2\) increases from \(15\) to \(20\) (\(\Delta = +5\)): <input data-key="l2b"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- L3 -->
+<div class="card" data-k="l3">
+<h3>L3. Transportation Model: VAM, Potentials \((u_i, v_j)\) &amp; Closed-Loop Pivot <span class="badge focus">Exam focus</span> <span class="tag">Past Q1/Q2</span></h3>
+
+<h4>1. The big picture</h4>
+<p>Shipping goods from \(m\) factories (supplies \(s_i\)) to \(n\) stores (demands \(d_j\)) at unit costs \(c_{ij}\) is a special LP whose constraints are pure row and column sums. Instead of a huge simplex tableau, we work directly on an \(m\times n\) grid: (1) balance total supply and demand with a zero-cost dummy if needed, (2) get a near-optimal start via <b>Vogel&rsquo;s Approximation Method (VAM)</b>, (3) test optimality with row/column potentials \(u_i, v_j\), and (4) if any empty cell has \(c_{ij} - u_i - v_j \lt 0\), shift flow around a unique alternating \(+/-\) closed loop.</p>
+
+<h4>2. Symbol table</h4>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>\(x_{ij} \ge 0\)</td><td>Units shipped from source \(i\) to destination \(j\)</td><td>Non-degenerate BFS has exactly \(m + n - 1\) circled (basic) cells.</td></tr>
+<tr><td>\(u_i,\ v_j\)</td><td>Dual potentials for row \(i\) and column \(j\)</td><td>Set one potential to \(0\) (pick row/col with most basic cells), solve \(u_i + v_j = c_{ij}\) on every basic cell.</td></tr>
+<tr><td>\(\bar c_{ij} = c_{ij} - u_i - v_j\)</td><td>Reduced cost of empty (nonbasic) cell \((i,j)\)</td><td>Min-cost optimal iff every \(\bar c_{ij} \ge 0\).</td></tr>
+</tbody>
+</table></div>
+
+<h4>3. Step-by-step algorithm</h4>
+<div class="formula is-base">
+<div class="fhead"><span>Transportation Optimality &amp; Cost Sensitivity Rules</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+\text{Basic cell count} &= m + n - 1, \qquad u_i + v_j = c_{ij} \text{ (on basic cells)}, \\
+\text{Optimality (min)}:\quad &c_{ij} - u_i - v_j \ge 0 \quad \forall \text{ nonbasic } (i,j).
+\end{aligned}\]
+</div>
+<ol class="steps">
+  <li><b>Balance check:</b> If \(\sum s_i \neq \sum d_j\), add a dummy row or column (cost \(0\)) for the shortage so totals match.</li>
+  <li><b>Initial BFS via VAM:</b> For every remaining row and column, compute its <b>penalty</b> \(= (\text{2nd smallest cost}) - (\text{smallest cost})\). Pick the row or column with the <b>largest penalty</b>, allocate \(\min(s_i, d_j)\) to its cheapest cell, reduce supply/demand, and cross off the exhausted row or column. Repeat until all allocated.</li>
+  <li><b>Test optimality:</b> Assign \(u_i, v_j\) from \(u_i + v_j = c_{ij}\) on basic cells, then compute \(\bar c_{ij} = c_{ij} - u_i - v_j\) on every empty cell. All \(\ge 0 \implies\) STOP (optimal!).</li>
+  <li><b>Closed-loop improvement:</b> Start with \(+\theta\) at the most negative \(\bar c_{ij}\), trace horizontal/vertical steps hitting <b>only basic cells</b> to return to start, alternating \(+, -, +, -\). Set \(\theta = \min\) of the allocations at the \(-\) corners; add \(\theta\) to \(+\) corners, subtract \(\theta\) from \(-\) corners. One \(-\) cell drops to \(0\) and leaves the basis.</li>
+  <li><b>Nonbasic cost sensitivity (\(c_{pq} \to c_{pq} + \Delta\)):</b> Since \((p,q)\) is nonbasic, \(u_i, v_j\) stay unchanged! Current solution stays optimal iff \((c_{pq} + \Delta) - u_p - v_q \ge 0 \implies \Delta \ge u_p + v_q - c_{pq}\).</li>
+</ol>
+
+<div class="ex">
+<p><b>Worked example:</b> 2 factories \(S=[30, 50]\), 3 stores \(D=[20, 35, 25]\) (balanced, sum \(80\)); costs Row 1 \(=[6, 8, 10]\), Row 2 \(=[7, 5, 9]\).</p>
+<p><b>VAM:</b> Row penalties \(2, 2\); col penalties \(1, \mathbf{3}, 1\). Col 2 wins; cheapest is \((2,2)=5 \implies x_{22}=35\). Remaining \(S=[30,15], D=[20,0,25]\). Next penalties: row 1 \(= 10-6 = \mathbf{4}\), row 2 \(=2\), cols \(1,1\). Row 1 wins \(\implies x_{11}=20\). Remaining Col 3 gets \(x_{13}=10,\ x_{23}=15\). Count: \(4 = 2+3-1\) basic cells.</p>
+<p><b>Optimality:</b> Set \(u_2 = 0 \implies v_2 = 5,\ v_3 = 9 \implies u_1 = 10 - 9 = 1 \implies v_1 = 6 - 1 = 5\). Nonbasic checks: \(\bar c_{12} = 8 - 1 - 5 = +2 \ge 0\), \(\bar c_{21} = 7 - 0 - 5 = +2 \ge 0\). <b>Optimal!</b> Total cost \(= 20(6) + 10(10) + 35(5) + 15(9) = \$530\).</p>
+</div>
+
+<div class="pit"><b>Pitfalls:</b> (1) If a single VAM step exhausts <em>both</em> a row and a column simultaneously, cross off only <b>one</b> and place a circled \(0\) basic cell so you still have \(m+n-1\) basic cells (otherwise \(u_i, v_j\) gets stuck!). (2) Remember: the <b>Hungarian / Assignment method</b> is explicitly NOT tested in the final (Week 3 transcript).</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=65" data-pages="lecture-01-04-linear-and-nonlinear-programming:65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80">Lec 3 pp. 65&ndash;80 (transportation model, VAM, \(u_i, v_j\), closed loop)</a></div>
+
+<div class="chk">
+  <div class="chk-row">How many basic cells must a non-degenerate balanced \(3\times 4\) transportation tableau contain? <input data-key="l3"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">For a nonbasic cell with \(c_{23} = 11\), \(u_2 = 4\), \(v_3 = 9\), compute its reduced cost \(\bar c_{23} = c_{23} - u_2 - v_3\): <input data-key="l3b"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- L4 -->
+<div class="card" data-k="l4">
+<h3>L4. Integer LP &amp; Branch-and-Bound <span class="badge focus">Exam focus &middot; Wk 3 flagged</span> <span class="tag">Final material</span></h3>
+
+<h4>1. The big picture</h4>
+<p>When decision variables must be whole numbers (\(x_i \in \mathbb{Z}_{\ge 0}\)), dropping the integer requirement gives the <b>LP relaxation</b>. Simply rounding the relaxed solution is <b>wrong</b> (it can be infeasible or suboptimal). <b>Branch-and-Bound (B&amp;B)</b> solves the LP relaxation at the root, splits any fractional variable \(x_k = f\) into two mutually exclusive sub-problems (\(x_k \le \lfloor f \rfloor\) and \(x_k \ge \lceil f \rceil\)), and prunes branches that cannot beat the best integer solution found so far (the <b>incumbent</b>).</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 185" width="680" height="185" role="img" aria-label="Branch and bound tree for max 5x1+8x2">
+  <rect x="235" y="10" width="210" height="38" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="340" y="27" fill="var(--text)" font-size="11.5" font-weight="700" text-anchor="middle">Root LP: (2.25, 3.75), z = 41.25</text>
+  <text x="340" y="42" fill="var(--muted)" font-size="10.5" text-anchor="middle">branch on fractional x₂ = 3.75</text>
+  <line x1="295" y1="48" x2="155" y2="82" stroke="var(--text)" stroke-width="1.5"/>
+  <line x1="385" y1="48" x2="500" y2="82" stroke="var(--text)" stroke-width="1.5"/>
+  <text x="200" y="68" fill="var(--accent)" font-size="11" font-weight="700">x₂ ≤ 3</text>
+  <text x="458" y="68" fill="var(--accent)" font-size="11" font-weight="700">x₂ ≥ 4</text>
+  <!-- Left child -->
+  <rect x="55" y="82" width="200" height="38" rx="7" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.6"/>
+  <text x="155" y="99" fill="var(--text)" font-size="11.5" font-weight="700" text-anchor="middle">Node 1: (3, 3), z = 39</text>
+  <text x="155" y="114" fill="var(--success)" font-size="10.5" font-weight="700" text-anchor="middle">INTEGER! Incumbent z* = 39</text>
+  <!-- Right child -->
+  <rect x="395" y="82" width="210" height="38" rx="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="500" y="99" fill="var(--text)" font-size="11.5" font-weight="700" text-anchor="middle">Node 2: (1.8, 4), z = 41 &gt; 39</text>
+  <text x="500" y="114" fill="var(--muted)" font-size="10.5" text-anchor="middle">branch on x₁ = 1.8</text>
+  <line x1="455" y1="120" x2="360" y2="146" stroke="var(--text)" stroke-width="1.5"/>
+  <line x1="545" y1="120" x2="610" y2="146" stroke="var(--text)" stroke-width="1.5"/>
+  <text x="385" y="138" fill="var(--accent)" font-size="10.5" font-weight="700">x₁ ≤ 1</text>
+  <text x="588" y="138" fill="var(--accent)" font-size="10.5" font-weight="700">x₁ ≥ 2</text>
+  <rect x="230" y="146" width="245" height="32" rx="7" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.6"/>
+  <text x="352" y="166" fill="var(--success)" font-size="11" font-weight="700" text-anchor="middle">→ x₂≥5 gives (0,5), z* = 40 (OPT!)</text>
+  <rect x="520" y="146" width="145" height="32" rx="7" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1.5"/>
+  <text x="592" y="166" fill="var(--danger)" font-size="11" font-weight="700" text-anchor="middle">Infeasible (prune)</text>
+</svg>
+<div class="cap"><b>Branch-and-Bound in action:</b> Even though Node 1 found integer \((3,3)\) with \(z=39\), we could NOT stop because Node 2&rsquo;s relaxed bound \(41 \gt 39\). Branching further uncovers the true integer optimum \((0,5), z^* = 40\).</div>
+</div>
+
+<h4>2. Three pruning (fathoming) rules</h4>
+<div class="formula is-base">
+<div class="fhead"><span>Branch-and-Bound Rules (Maximization)</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+\text{Branch on fractional } x_k = f:&\quad \text{Left: } x_k \le \lfloor f \rfloor, \qquad \text{Right: } x_k \ge \lceil f \rceil. \\
+\text{Prune a node if:}&\quad \text{(1) Infeasible, (2) Integer (update incumbent } z_{\text{inc}}\text{), or (3) } z_{\text{LP}} \le z_{\text{inc}}.
+\end{aligned}\]
+</div>
+
+<div class="ex">
+<p><b>Worked example:</b> \(\max z = 5x_1 + 8x_2\) s.t. \(x_1 + x_2 \le 6,\ 5x_1 + 9x_2 \le 45,\ x_1,x_2 \in \mathbb{Z}_{\ge 0}\).<br>
+Root relaxation: \((2.25, 3.75),\ z = 41.25\). Branch \(x_2 \le 3 \implies (3,3),\ z = 39\) (integer incumbent). Branch \(x_2 \ge 4 \implies (1.8, 4),\ z = 41 \gt 39\). Branch \(x_1 \ge 2 \implies 5(2)+9(4)=46 \gt 45\) (infeasible, pruned). Branch \(x_1 \le 1 \implies (1, 4.44),\ z = 40.56\); splitting \(x_2 \le 4\) gives \((1,4), z=37 \le 39\) (pruned), and \(x_2 \ge 5\) gives <b>\((0,5),\ z^* = 40\)</b> (new incumbent; no open nodes left \(\implies\) optimal!).</p>
+</div>
+
+<div class="pit"><b>Pitfall (Week 3 transcript):</b> For a 2-variable integer LP on a graph, slide the objective line to its last contact with an integer lattice point &mdash; Prof. Su Rong explicitly warned: <em>&ldquo;whenever you enumerate lattice points, I will give you zero marks.&rdquo;</em></div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/EE6204_Exercises-part1.pdf#page=1" data-pages="EE6204_Exercises-part1:1,2,3">Week 3 Exercise Class pp. 1&ndash;3 (Q1 graphical, Q2 simplex, Q3 Branch &amp; Bound)</a></div>
+
+<div class="chk">
+  <div class="chk-row">In a maximization B&amp;B tree, your current integer incumbent has \(z_{\text{inc}} = 20\). A new child node&rsquo;s LP relaxation is fractional with \(z_{\text{LP}} = 19.8\). What do you do?
+    <select data-key="l4">
+      <option value="">&mdash; choose &mdash;</option>
+      <option value="branch further">Branch on the fractional variable</option>
+      <option value="prune by bound">Prune by bound (19.8 &le; 20, cannot beat incumbent)</option>
+      <option value="round down">Round down to an integer and replace incumbent</option>
+    </select>
+    <button class="btn">check</button><span class="fb"></span>
+  </div>
+</div>
+</div>
+
+<!-- EX1 BRIDGE -->
+<div class="card exam-q" data-k="ex1">
+<div class="exam-banner"><b>Exam-Style Bridge Q1 &rarr; Q2 &middot; LP Optimum, Sensitivity &amp; Pricing a New Product</b><span class="badge exam">20-mark style</span></div>
+<p>A workshop produces two products \(x_1, x_2 \ge 0\) to maximize profit \(z = 8x_1 + 6x_2\) subject to two machine-hour limits:<br>
+Machine A: \(2x_1 + x_2 \le 20\), &nbsp; Machine B: \(x_1 + 2x_2 \le 22\).<br>
+<em>(No formulas provided in exam &mdash; use your memorized simplex &amp; sensitivity rules.)</em></p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Find the optimal profit \(z^*\) (exact): <input data-key="ex1_z"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> From \(S = B^{-1}\) and \(y^T = C_B^T S\), find the shadow price \(y_1\) of Machine A (fraction or 4 d.p.): <input data-key="ex1_y1"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> If Machine A hours change from \(20\) to \(20 + \Delta\), find the <b>maximum allowable increase</b> \(\Delta_{\max}\) keeping the current basis feasible: <input data-key="ex1_dmax"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(d)</b> A new product \(x_3\) yields profit \(c_3 = 9\) and uses \(a_3 = [2,\ 1]^T\) hours on Machines A &amp; B. Compute its reduced cost \(y^T a_3 - c_3\) (negative means it should enter!): <input data-key="ex1_rc3"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution (attempt all 4 boxes first)</summary>
+<div class="sol-body">
+  <p><b>(a)</b> Both constraints bind at the optimum: \(2x_1 + x_2 = 20\) and \(x_1 + 2x_2 = 22 \implies 3x_1 = 18 \implies x_1^* = 6,\ x_2^* = 8\), giving \(z^* = 8(6) + 6(8) = \mathbf{96}\).</p>
+  <p><b>(b)</b> Basis \[B = \begin{bmatrix}2&1\\1&2\end{bmatrix}\] has \(\det(B) = 3\), so \[S = B^{-1} = \tfrac{1}{3}\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\]. Thus \[y^T = C_B^T S = [8,\ 6]\cdot\tfrac{1}{3}\begin{bmatrix}2&-1\\-1&2\end{bmatrix} = \mathbf{[\tfrac{10}{3},\ \tfrac{4}{3}]}\]. Shadow price of Machine A is \(y_1 = \mathbf{10/3 \approx 3.3333}\).</p>
+  <p><b>(c)</b> \[X_B^{\text{new}} = S\begin{bmatrix}20+\Delta\\22\end{bmatrix} = \begin{bmatrix}6 + \tfrac{2}{3}\Delta \\ 8 - \tfrac{1}{3}\Delta\end{bmatrix} \ge 0 \implies -9 \le \Delta \le 24\]. So \(\Delta_{\max} = \mathbf{24}\).</p>
+  <p><b>(d)</b> Reduced cost of new product \(x_3\): \(y^T a_3 - c_3 = \tfrac{10}{3}(2) + \tfrac{4}{3}(1) - 9 = 8 - 9 = \mathbf{-1 \lt 0}\). Since it is negative in a max tableau, introducing \(x_3\) <b>increases</b> profit and \(x_3\) should enter the basis.</p>
+</div>
+</details>
+</div>
+
+<!-- ======================== Q2 · NONLINEAR PROGRAMMING ======================== -->
+<h2 id="s-nlp">Q2 &middot; Nonlinear Programming, Lagrange Multipliers &amp; KKT <span class="badge focus">Exam focus</span></h2>
+
+<!-- N1 -->
+<div class="card" data-k="n1">
+<h3>N1. Unconstrained Multivariable NLP: Gradient, Hessian &amp; Sylvester (+ 1D Search Gist) <span class="badge focus">Exam focus</span> <span class="tag">Q2 foundation</span></h3>
+
+<h4>1. The big picture</h4>
+<p>In a nonlinear program, the optimum no longer has to sit at a corner &mdash; it can sit in the smooth interior (like the bottom of a bowl) or on a curved boundary. For unconstrained smooth functions \(f(x_1, \dots, x_n)\), finding an interior optimum has two steps: (1) find where the slope is flat (\(\nabla f = 0\), a <b>stationary point</b>), then (2) check the curvature matrix (the <b>Hessian \(H = \nabla^2 f\)</b>) using <b>Sylvester&rsquo;s leading principal minors</b> to tell a valley (minimum) from a hill (maximum) or a saddle.</p>
+
+<h4>2. Symbol table</h4>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>How to compute</th></tr></thead>
+<tbody>
+<tr><td>\(\nabla f(X)\)</td><td>Gradient column vector</td><td>\([\partial f/\partial x_1,\ \dots,\ \partial f/\partial x_n]^T\).</td></tr>
+<tr><td>\(H(X) = \nabla^2 f(X)\)</td><td>Symmetric \(n\times n\) Hessian matrix</td><td>Entry \((i,j)\) is \(\partial^2 f / (\partial x_i \partial x_j)\).</td></tr>
+<tr><td>\(A_1, A_2, \dots, A_n\)</td><td>Leading principal minors of \(H\)</td><td>\(A_k = \det(\text{top-left } k\times k \text{ submatrix of } H)\).</td></tr>
+</tbody>
+</table></div>
+
+<h4>3. Exact optimality &amp; Sylvester criteria</h4>
+<div class="formula is-base">
+<div class="fhead"><span>Unconstrained Optimality &amp; Sylvester&rsquo;s Criterion (Slide p. 112)</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+\text{Necessary:}\quad &\nabla f(X^*) = 0. \\
+\text{Positive definite } (H \succ 0 \implies \text{strict local min}):\quad &A_1 \gt 0,\ A_2 \gt 0,\ \dots,\ A_n \gt 0. \\
+\text{Negative definite } (H \prec 0 \implies \text{strict local max}):\quad &A_1 \lt 0,\ A_2 \gt 0,\ A_3 \lt 0,\ \dots \text{ (alternating, starting }-\text{)}.
+\end{aligned}\]
+</div>
+<p><b>1D search gist (unimodal on \([a,b]\), pp. 97&ndash;108):</b> Compare two interior points \(x_1 \lt x_2\). For minimization, if \(f(x_1) \lt f(x_2)\) discard \([x_2, b]\); if \(f(x_1) \gt f(x_2)\) discard \([a, x_1]\). <b>Golden-section search</b> places points at fixed fraction \(\tau = 0.618\) of interval length so each step reuses one old point; <b>Fibonacci search</b> uses ratios \(F_{k-1}/F_k\) chosen from \(F_N \ge (b-a)/\epsilon\). <em>(Week 4 transcript: Newton&rsquo;s method can be ignored.)</em></p>
+
+<div class="ex">
+<p><b>Worked example:</b> Minimize \(f(x_1, x_2) = x_1^2 + 3x_2^2 - 2x_1 x_2 - 4x_1 - 8x_2 + 10\).<br>
+\[\nabla f = \begin{bmatrix}2x_1 - 2x_2 - 4 \\ 6x_2 - 2x_1 - 8\end{bmatrix} = 0 \implies x_1 = 4,\ x_2 = \tfrac{8}{3}\]. Hessian \[H = \begin{bmatrix}2 & -2 \\ -2 & 6\end{bmatrix}\] has \(A_1 = 2 \gt 0\) and \(A_2 = 2(6) - (-2)^2 = 8 \gt 0 \implies H \succ 0\) everywhere \(\implies\) strict (and global!) minimum.</p>
+</div>
+
+<div class="pit"><b>Pitfall:</b> For negative definiteness, \(A_2 = \det(H)\) is <b>positive</b>, NOT negative! Signs alternate \((-, +, -, \dots)\). If \(A_2 \lt 0\) in 2D, the eigenvalues have opposite signs \(\implies\) <b>indefinite (saddle point)</b>.</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=97" data-pages="lecture-01-04-linear-and-nonlinear-programming:97,98,99,100,101,102,103,104,105,106,107,108">Lec 4 pp. 97&ndash;108 (1D unimodal, Fibonacci, golden section)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=110" data-pages="lecture-01-04-linear-and-nonlinear-programming:110,111,112,113,114,115,116">Lec 4 pp. 110&ndash;116 (gradient, Hessian, Sylvester minors)</a></div>
+
+<div class="chk">
+  <div class="chk-row">At a stationary point, \[H = \begin{bmatrix}-4 & 2 \\ 2 & -3\end{bmatrix}\]. Compute \(A_2 = \det(H)\): <input data-key="n1"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">Therefore this stationary point is a:
+    <select data-key="n1b">
+      <option value="">&mdash; choose &mdash;</option>
+      <option value="strict local min">Strict local minimum (H &succ; 0)</option>
+      <option value="strict local max">Strict local maximum (H &prec; 0)</option>
+      <option value="saddle point">Saddle point (indefinite)</option>
+    </select>
+    <button class="btn">check</button><span class="fb"></span>
+  </div>
+</div>
+</div>
+
+<!-- N2 -->
+<div class="card" data-k="n2">
+<h3>N2. Equality Constraints: Lagrange Multipliers &amp; Tangent-Space Check \(M\) <span class="badge focus">Exam focus</span> <span class="tag">5 of 5 past Q2s</span></h3>
+
+<h4>1. The big picture</h4>
+<p>When minimizing \(f(X)\) along a surface \(h_i(X) = 0\), you cannot walk in every direction &mdash; you must stay on the surface. At an optimum \(X^*\), the downhill direction \(-\nabla f(X^*)\) has no component <em>along</em> the surface; it must be balanced purely by the constraint normals \(\nabla h_i(X^*)\), which is exactly \(\nabla_x L = 0\). For the second-order check, we only care whether \(L\) curves upward in directions \(Y\) that stay tangent to the constraint surface (\(\nabla h(X^*)^T Y = 0\))!</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 155" width="680" height="155" role="img" aria-label="Tangent space M and gradient balance for Lagrange multipliers">
+  <defs><marker id="arr-lag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/></marker></defs>
+  <!-- Constraint curve -->
+  <path d="M 45 125 Q 170 40 305 115" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+  <text x="62" y="135" fill="var(--accent)" font-size="11.5" font-weight="700">Surface h(X) = 0</text>
+  <!-- Tangent line M -->
+  <line x1="80" y1="74" x2="275" y2="74" stroke="var(--success)" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="282" y="78" fill="var(--success)" font-size="11.5" font-weight="700">Tangent space M: ∇hᵀY = 0</text>
+  <!-- Point X* -->
+  <circle cx="176" cy="74" r="5" fill="var(--text)"/>
+  <text x="184" y="92" fill="var(--text)" font-size="12" font-weight="700">X*</text>
+  <!-- Gradients -->
+  <line x1="176" y1="74" x2="176" y2="22" stroke="var(--danger)" stroke-width="2.2" marker-end="url(#arr-lag)"/>
+  <text x="186" y="34" fill="var(--danger)" font-size="11.5" font-weight="700">∇f(X*)</text>
+  <line x1="176" y1="74" x2="176" y2="124" stroke="var(--warning)" stroke-width="2.2" marker-end="url(#arr-lag)"/>
+  <text x="186" y="124" fill="var(--warning)" font-size="11.5" font-weight="700">λ∇h(X*)</text>
+  <!-- Summary box -->
+  <rect x="442" y="20" width="222" height="114" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="456" y="44" fill="var(--text)" font-size="12" font-weight="700">Why test on M only?</text>
+  <text x="456" y="66" fill="var(--muted)" font-size="11">The full Hessian ∇²_xx L can be</text>
+  <text x="456" y="83" fill="var(--danger)" font-size="11" font-weight="700">INDEFINITE</text>
+  <text x="456" y="100" fill="var(--muted)" font-size="11">yet STILL give a strict local min</text>
+  <text x="456" y="117" fill="var(--success)" font-size="11" font-weight="700">if Yᵀ(∇²_xx L)Y &gt; 0 ∀ Y∈M\{0}!</text>
+</svg>
+<div class="cap"><b>Key exam habit:</b> Never declare &ldquo;saddle point&rdquo; just because \(\nabla^2_{xx} L\) is indefinite! Always substitute \(\nabla h(X^*)^T Y = 0\) into \(Y^T \nabla^2_{xx} L Y\) first.</div>
+</div>
+
+<h4>2. Symbol table &amp; exact slide equations</h4>
+<div class="formula is-base">
+<div class="fhead"><span>Equality-Constrained Lagrangian &amp; Sufficient Condition (Slide p. 120)</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+L(X,\lambda) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X), \qquad \nabla_x L(X^*,\lambda^*) = 0,\quad h(X^*) = 0. \\
+\text{Sufficient for strict local min:}\quad &Y^T \nabla^2_{xx} L(X^*,\lambda^*) Y \gt 0 \quad \forall\, Y \neq 0 \text{ in } M = \{Y : \nabla h(X^*)^T Y = 0\}.
+\end{aligned}\]
+</div>
+<ol class="steps">
+  <li><b>Standardize:</b> Write the problem as \(\min f(X)\) (if \(\max f\), minimize \(-f\)) with every equality as \(h_i(X) = 0\).</li>
+  <li><b>First-order system:</b> Form \(L = f + \sum \lambda_i h_i\) and solve \(\partial L/\partial x_j = 0\) together with \(h_i(X) = 0\) for \((X^*, \lambda^*)\).</li>
+  <li><b>Build tangent space \(M\):</b> Compute \(\nabla h_i(X^*)\), write \(\nabla h_i(X^*)^T Y = 0\), and express dependent \(y_k\)&rsquo;s in terms of the free \(y\) components.</li>
+  <li><b>Evaluate restricted curvature:</b> Compute the Hessian \(\nabla^2_{xx} L(X^*, \lambda^*)\) and simplify \(Y^T \nabla^2_{xx} L Y\) on \(M\). Strictly positive for all \(Y \neq 0 \implies\) strict local min (strictly negative \(\implies\) strict local max).</li>
+</ol>
+
+<div class="ex">
+<p><b>Worked example:</b> \(\min f(x_1, x_2) = 2x_1^2 + x_2^2\) s.t. \(h(x_1, x_2) = x_1 + x_2 - 6 = 0\).<br>
+\(L = 2x_1^2 + x_2^2 + \lambda(x_1 + x_2 - 6)\). Stationarity: \(4x_1 + \lambda = 0,\ 2x_2 + \lambda = 0 \implies x_2 = 2x_1\). With \(x_1 + x_2 = 6\): \(x_1^* = 2,\ x_2^* = 4,\ \lambda^* = -8,\ f^* = 24\).<br>
+Tangent space: \(\nabla h = [1, 1]^T \implies y_1 + y_2 = 0 \implies y_2 = -y_1\). Hessian \[\nabla^2_{xx} L = \begin{bmatrix}4&0\\0&2\end{bmatrix}\]. On \(M\): \(Y^T \nabla^2_{xx} L Y = 4y_1^2 + 2(-y_1)^2 = 6y_1^2 \gt 0\) for all \(y_1 \neq 0 \implies\) <b>strict local minimum</b>.</p>
+</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=120" data-pages="lecture-01-04-linear-and-nonlinear-programming:120,121,122,123,124,125,126,127,128">Lec 4 pp. 120&ndash;128 (Lagrange multipliers, regularity, tangent space \(M\))</a></div>
+
+<div class="chk">
+  <div class="chk-row">For \(\min f(x_1,x_2) = x_1^2 + 4x_2^2\) s.t. \(h(x_1,x_2) = x_1 + 2x_2 - 10 = 0\) with \(L = f + \lambda h\), find \(\lambda^*\): <input data-key="n2"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- N3 -->
+<div class="card" data-k="n3">
+<h3>N3. Inequality Constraints: KKT Conditions, Convexity Theorem &amp; NLP Sensitivity <span class="badge focus">Exam focus</span> <span class="tag">Wk 4 + Past Q2</span></h3>
+
+<h4>1. The big picture</h4>
+<p>Inequality constraints \(g_j(X) \le 0\) act like one-way fences. At the optimum, each fence is either <b>inactive</b> (\(g_j \lt 0\), you are strictly inside the fence so its pushing force \(\mu_j = 0\)) or <b>active</b> (\(g_j = 0\), you press against it with a nonnegative force \(\mu_j \ge 0\)). The four <b>Karush&ndash;Kuhn&ndash;Tucker (KKT)</b> conditions encode this exact balance. In Week 4, Prof. Su Rong also emphasized checking whether a <em>given</em> \((X^*, \lambda^*, \mu^*)\) satisfies KKT and using the <b>K-T Convexity Theorem</b> to certify global optimality in one step!</p>
+
+<h4>2. Exact slide convention (\(g_j(X) \le 0\)!)</h4>
+<div class="formula is-base">
+<div class="fhead"><span>KKT Conditions for \(\min f(X)\) s.t. \(h_i(X)=0,\ g_j(X)\le 0\) (Slide pp. 129, 132)</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_j(X), \\
+\text{(1) Stationarity: } &\nabla_x L(X^*,\lambda^*,\mu^*) = 0, \qquad \text{(2) Primal feasible: } h_i(X^*)=0,\ g_j(X^*)\le 0, \\
+\text{(3) Compl. slackness: } &\mu_j^* g_j(X^*) = 0, \qquad \text{(4) Dual feasible: } \mu_j^* \ge 0.
+\end{aligned}\]
+</div>
+<div class="formula is-base">
+<div class="fhead"><span>Second-Order / Convexity Certificate &amp; NLP Sensitivity (Slide pp. 136, 139&ndash;140)</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+\text{K-T Sufficient Theorem:}\quad &\text{If } f \text{ convex, all } g_j \text{ convex (in } g_j \le 0 \text{ form), all } h_i \text{ linear} \implies \text{KKT point is GLOBAL min!} \\
+\text{Otherwise test } M'':\quad &Y^T \nabla^2_{xx} L\, Y \gt 0 \text{ on } \{Y : \nabla h^T Y = 0,\ \nabla g_j^T Y = 0\ \forall j\in J\},\ J=\{j: g_j=0,\ \mu_j^*\gt 0\}. \\
+\text{NLP Sensitivity } (h_i'-\alpha_i=0,\ g_j'-\beta_j\le 0):\quad &\Delta f^* = f_{\text{new}} - f^* \approx -\sum_{i=1}^m \lambda_i^* \Delta \alpha_i - \sum_{j=1}^p \mu_j^* \Delta \beta_j.
+\end{aligned}\]
+</div>
+
+<div class="ex">
+<p><b>Worked example:</b> \(\min f(x_1, x_2) = (x_1-3)^2 + (x_2-2)^2\) s.t. \(g_1 = x_1 + x_2 - 3 \le 0,\ g_2 = -x_1 \le 0\).<br>
+\(L = (x_1-3)^2 + (x_2-2)^2 + \mu_1(x_1+x_2-3) + \mu_2(-x_1)\). Test active sets:<br>
+&bull; \(\mu_1=\mu_2=0 \implies (3,2)\), violates \(g_1 = 2 \gt 0\).<br>
+&bull; \(\mu_1 \gt 0,\ \mu_2 = 0 \implies 2(x_1-3)+\mu_1=0,\ 2(x_2-2)+\mu_1=0\) and \(x_1+x_2=3 \implies \mathbf{x_1^*=2,\ x_2^*=1,\ \mu_1^*=2 \gt 0,\ \mu_2^*=0},\ f^*=2\). Primal feasible (\(g_1=0, g_2=-2\le 0\)).<br>
+&bull; <b>Certificate:</b> \(\nabla^2 f = 2I \succ 0\) (convex), \(g_1, g_2\) are linear (convex) \(\implies\) <b>global minimum</b> by K-T sufficient theorem.<br>
+&bull; <b>Sensitivity:</b> If \(x_1+x_2 \le 3\) relaxes to \(3.2\) (\(\Delta \beta_1 = +0.2\)), \(\Delta f^* \approx -\mu_1^* \Delta \beta_1 = -2(0.2) = -0.4\).</p>
+</div>
+
+<div class="pit"><b>Pitfalls:</b> (1) <b>Sign convention!</b> Always convert \(\max f\) to \(\min(-f)\) and \(a(X) \ge b\) to \(b - a(X) \le 0\) <em>before</em> writing \(L\), so \(\mu_j \ge 0\) never flips on you (Prof. Su Rong explicitly warned in Week 4: <em>&ldquo;In the exam I may change to maximization &mdash; do not blindly copy the example!&rdquo;</em>). (2) Check the sign in NLP sensitivity: \(h_i = h_i'(X) - \alpha_i = 0\) has a <b>minus</b> sign before \(\alpha_i\), giving \(\Delta f^* \approx -\lambda_i^* \Delta \alpha_i\).</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=129" data-pages="lecture-01-04-linear-and-nonlinear-programming:129,130,131,132,133,134">Lec 4 pp. 129&ndash;134 (KKT conditions &amp; mixed constraints)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=135" data-pages="lecture-01-04-linear-and-nonlinear-programming:135,136,137,138">Lec 4 pp. 135&ndash;138 (convexity &amp; K-T sufficient theorem)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=139" data-pages="lecture-01-04-linear-and-nonlinear-programming:139,140,141">Lec 4 pp. 139&ndash;141 (NLP sensitivity \(\Delta f^*\))</a></div>
+
+<div class="chk">
+  <div class="chk-row">In the slide convention (\(\min f\) s.t. \(g_1(X) = x_1 + 2x_2 - 8 \le 0\)), an active constraint has \(\mu_1^* = 3\). If the RHS increases from \(8\) to \(8.5\) (\(\Delta \beta_1 = +0.5\)), estimate \(\Delta f^*\): <input data-key="n3"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- EX2 BRIDGE -->
+<div class="card exam-q" data-k="ex2">
+<div class="exam-banner"><b>Exam-Style Bridge Q2 &rarr; Q3 &middot; Constrained NLP Tank Design, Tangent Space \(M\) &amp; Sensitivity</b><span class="badge exam">20-mark style</span></div>
+<p>You must design an <b>open-top rectangular tank</b> with a square base of side \(x_1\text{ m}\) and height \(x_2\text{ m}\) to hold exactly \(V = 64\text{ m}^3\). The base material costs \(\$10/\text{m}^2\) and the four vertical side walls cost \(\$5/\text{m}^2\), giving total material cost \(f(x_1,x_2) = 10x_1^2 + 20x_1 x_2\) subject to \(h(x_1,x_2) = x_1^2 x_2 - 64 = 0\) (\(x_1, x_2 \gt 0\)).<br>
+<em>(No formulas provided in exam &mdash; use Lagrange multipliers \(L = f + \lambda h\), tangent space \(M\), and NLP sensitivity.)</em></p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Solve \(\nabla_x L = 0,\ h = 0\) for the optimal base side \(x_1^*\) (m): <input data-key="ex2_x1"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Find the optimal Lagrange multiplier \(\lambda^*\): <input data-key="ex2_lam"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> Compute the minimum total material cost \(f^*\) ($): <input data-key="ex2_f"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(d)</b> If required volume rises from \(64\) to \(66\text{ m}^3\) (\(\Delta B = +2\)), estimate the cost change \(\Delta f^* \approx -\lambda^* \Delta B\) ($): <input data-key="ex2_df"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &mdash; including the full tangent-space \(M\) second-order proof (attempt first)</summary>
+<div class="sol-body">
+  <p><b>(a)&ndash;(c)</b> \(L(x_1,x_2,\lambda) = 10x_1^2 + 20x_1 x_2 + \lambda(x_1^2 x_2 - 64)\).<br>
+  \(\partial L/\partial x_2 = 20x_1 + \lambda x_1^2 = 0 \implies \lambda = -20/x_1\) (since \(x_1 \gt 0\)).<br>
+  \(\partial L/\partial x_1 = 20x_1 + 20x_2 + 2\lambda x_1 x_2 = 20x_1 + 20x_2 - 40x_2 = 20(x_1 - x_2) = 0 \implies x_1 = x_2\).<br>
+  Plug into \(x_1^2 x_2 = 64 \implies x_1^3 = 64 \implies \mathbf{x_1^* = 4,\ x_2^* = 4,\ \lambda^* = -5}\).<br>
+  Minimum cost: \(f^* = 10(16) + 20(16) = \mathbf{\$480}\).</p>
+  <p><b>Second-order proof on \(M\) (crucial exam step!):</b><br>
+  \(\nabla h(4,4) = [2x_1 x_2,\ x_1^2]^T = [32,\ 16]^T \implies M = \{Y : 32y_1 + 16y_2 = 0\} = \{[y_1,\ -2y_1]^T\}\).<br>
+  Hessian \[\nabla^2_{xx} L(4,4,-5) = \begin{bmatrix}20 + 2\lambda x_2 & 20 + 2\lambda x_1 \\ 20 + 2\lambda x_1 & 0\end{bmatrix} = \begin{bmatrix}-20 & -20 \\ -20 & 0\end{bmatrix}\]. Notice this matrix is <b>indefinite</b> (\(\det = -400 \lt 0\)), yet on \(M\):<br>
+  \(Y^T \nabla^2_{xx} L\, Y = -20y_1^2 + 2(-20)y_1(-2y_1) + 0 = \mathbf{60y_1^2 \gt 0}\) for all \(y_1 \neq 0\) \(\implies\) <b>strict local minimum certified!</b></p>
+  <p><b>(d)</b> \(\Delta f^* \approx -\lambda^* \Delta B = -(-5)(+2) = \mathbf{+\$10}\) (new cost \(\approx \$490\); exact \(30\cdot 66^{2/3} = \$489.95\)).</p>
+</div>
+</details>
+</div>
+
+<!-- ======================== Q3 · RANDOM VARIABLES & DTMC ======================== -->
+<h2 id="s-dtmc">Q3 &middot; Random Variables, Poisson Processes &amp; DTMC <span class="badge focus">Exam focus</span></h2>
+
+<!-- R1 -->
+<div class="card" data-k="r1">
+<h3>R1. Geometric, Exponential &amp; Poisson Distributions &amp; Memoryless Property <span class="badge ref">Refresh</span> <span class="tag">Part 2 base</span></h3>
+
+<h4>1. The big picture</h4>
+<p>All of Part 2 rests on three distributions that share one superpower &mdash; <b>memorylessness</b> (how long you have already waited gives zero clue about how much longer remains). In discrete time (steps \(1, 2, \dots\)), waiting for the first success is <b>Geometric</b> (this governs DTMC sojourn times!). In continuous time (\(t \ge 0\)), waiting between random arrivals is <b>Exponential</b> (this governs CTMC sojourn times and M/M queues!), and counting how many arrivals happen in \([0, t]\) is a <b>Poisson process</b>.</p>
+
+<h4>2. Symbol table &amp; base formulas (NONE on Appendix A!)</h4>
+<div class="formula is-base">
+<div class="fhead"><span>The Three Memoryless / Counting Distributions</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+\text{Geometric } (p):\quad &P(X = k) = (1-p)^{k-1} p\ (k\ge 1), \quad E(X) = \frac{1}{p}, \quad P(X \gt m+n \mid X \gt m) = P(X \gt n). \\
+\text{Exponential } \mathrm{EXP}(\lambda):\quad &F_X(x) = 1 - e^{-\lambda x},\quad P(X \gt x) = e^{-\lambda x}\ (x \ge 0),\quad E(X) = \frac{1}{\lambda}, \\
+&P(X \gt x+y \mid X \gt x) = P(X \gt y),\quad \min(X_1,\dots,X_n) \sim \mathrm{EXP}\!\Big(\sum \lambda_i\Big). \\
+\text{Poisson process } (\text{rate } \lambda):\quad &P(X(t) = k) = \frac{e^{-\lambda t}(\lambda t)^k}{k!}\ (k = 0,1,2,\dots),\quad E[X(t)] = \lambda t.
+\end{aligned}\]
+</div>
+<div class="formula is-derived">
+<div class="fhead"><span>Superposition &amp; Splitting of Independent Poisson Processes</span><span class="prov derived">Derive from EXP min</span></div>
+\[\text{Merge rates } \lambda_1,\dots,\lambda_n \implies \text{Poisson}\!\Big(\sum \lambda_i\Big); \qquad \text{Split rate } \lambda \text{ with prob } p_i \implies \text{independent Poisson}(p_i \lambda).\]
+</div>
+
+<div class="ex">
+<p><b>Worked example:</b> Machine lifetimes follow \(\mathrm{EXP}(\lambda = 0.2/\text{hr})\) (mean \(1/0.2 = 5\text{ hr}\)). Given it survived \(3\text{ hr}\), probability it survives past \(8\text{ hr}\) is \(P(T \gt 8 \mid T \gt 3) = P(T \gt 5) = e^{-0.2(5)} = e^{-1} \approx 0.3679\). If urgent jobs arrive as Poisson(\(3/\text{hr}\)) and \(40\%\) route to Station A, Station A sees Poisson(\(1.2/\text{hr}\)).</p>
+</div>
+
+<div class="pit"><b>Pitfall:</b> Always check whether the parameter given is a <b>rate</b> (\(\lambda = 2/\text{hr}\)) or a <b>mean time</b> (\(E(X) = 2\text{ hr} \implies \lambda = 1/2\)). Also match time units between \(\lambda\) and \(t\) before computing \(\lambda t\)!</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/part-2/lecture-00-probability-preliminaries.pdf#page=103" data-pages="lecture-00-probability-preliminaries:103,104,105,106,107,108,109,110">Lec 0 pp. 103&ndash;110 (Poisson r.v., printed pp. 98&ndash;105)</a> &middot; <a class="cite" href="../../resources/part-2/lecture-01-random-processes.pdf#page=3" data-pages="lecture-01-random-processes:3,4,5,6,7,8,9,10,11,12,13,14,15,16,17">Lec 1 pp. 3&ndash;17 (Geometric, Exponential, memoryless, Poisson process)</a></div>
+
+<div class="chk">
+  <div class="chk-row">Packets arrive as a Poisson process at rate \(\lambda = 2/\text{min}\). Compute \(P(\text{exactly } 1 \text{ arrival in } 0.5\text{ min})\) (4 d.p.): <input data-key="r1"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- R2 -->
+<div class="card" data-k="r2">
+<h3>R2. DTMC: State Space, TPM \(P\), \(n\)-Step, Mean Sojourn &amp; Steady State <span class="badge focus">Exam focus</span> <span class="tag">7 of 7 past Q3s</span></h3>
+
+<h4>1. The big picture</h4>
+<p>A <b>Discrete-Time Markov Chain (DTMC)</b> jumps between discrete states \(S = \{0, 1, \dots\}\) at discrete ticks \(n = 0, 1, 2, \dots\) such that the next state \(X_{n+1}\) depends <b>only on the current state \(X_n\)</b>, not on earlier history. All one-step transition probabilities live in one square matrix \(P = [p_{ij}]\) where <b>every row sums to \(1\)</b>. From \(P\) alone you get everything the exam asks: how long you stay in state \(i\) before leaving (\(E(T_i)\)), the distribution after \(n\) steps (\(\pi(n)\)), and the long-run fraction of time in each state (\(Y\)).</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 140" width="680" height="140" role="img" aria-label="2-state DTMC transition diagram with self-loops and steady state balance">
+  <defs><marker id="arr-dt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/></marker></defs>
+  <!-- State 0 -->
+  <circle cx="135" cy="75" r="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="135" y="80" fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle">0</text>
+  <!-- Self loop 0 -->
+  <path d="M 116 56 C 72 20, 72 130, 116 94" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arr-dt)"/>
+  <text x="58" y="79" fill="var(--muted)" font-size="11.5" text-anchor="middle">p₀₀ = 0.7</text>
+  <!-- State 1 -->
+  <circle cx="315" cy="75" r="26" fill="var(--success-soft)" stroke="var(--success)" stroke-width="2"/>
+  <text x="315" y="80" fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <!-- Self loop 1 -->
+  <path d="M 334 56 C 378 20, 378 130, 334 94" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arr-dt)"/>
+  <text x="394" y="79" fill="var(--muted)" font-size="11.5" text-anchor="middle">p₁₁ = 0.8</text>
+  <!-- Arrows between 0 and 1 -->
+  <path d="M 159 63 Q 225 32 291 63" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-dt)"/>
+  <text x="225" y="42" fill="var(--accent)" font-size="12" font-weight="700" text-anchor="middle">p₀₁ = 0.3</text>
+  <path d="M 291 87 Q 225 118 159 87" fill="none" stroke="var(--success)" stroke-width="2" marker-end="url(#arr-dt)"/>
+  <text x="225" y="116" fill="var(--success)" font-size="12" font-weight="700" text-anchor="middle">p₁₀ = 0.2</text>
+  <!-- Summary -->
+  <rect x="448" y="18" width="218" height="104" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="462" y="41" fill="var(--text)" font-size="11.5" font-weight="700">DTMC Quick Checks</text>
+  <text x="462" y="63" fill="var(--accent)" font-size="11">• Every row of P sums to 1</text>
+  <text x="462" y="83" fill="var(--success)" font-size="11">• Sojourn T_i ~ Geom(1 − p_ii)</text>
+  <text x="462" y="103" fill="var(--danger)" font-size="11">• Steady state: Y = YP, Σy_j = 1</text>
+</svg>
+<div class="cap"><b>2-state shortcut:</b> For any 2-state DTMC, \(Y = YP\) simplifies to \(p_{01} y_0 = p_{10} y_1 \implies y_0 = \frac{p_{10}}{p_{01}+p_{10}},\ y_1 = \frac{p_{01}}{p_{01}+p_{10}}\).</div>
+</div>
+
+<h4>2. Symbol table &amp; equations (NONE on Appendix A!)</h4>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Sanity check</th></tr></thead>
+<tbody>
+<tr><td>\(P = [p_{ij}]\)</td><td>One-step TPM: \(p_{ij} = P(X_n=j \mid X_{n-1}=i)\)</td><td>Row = FROM state \(i\), Column = TO state \(j\); \(\sum_j p_{ij} = 1\).</td></tr>
+<tr><td>\(T_i\)</td><td>Sojourn time in state \(i\) (consecutive steps before leaving)</td><td>Geometric with &ldquo;leave&rdquo; probability \(1 - p_{ii}\).</td></tr>
+<tr><td>\(\pi(n)\)</td><td>Row vector \([p_0(n), p_1(n), \dots]\) of state probs at step \(n\)</td><td>\(\sum_j p_j(n) = 1\).</td></tr>
+<tr><td>\(Y = [y_0, y_1, \dots]\)</td><td>Steady-state row vector \(\lim_{n\to\infty}\pi(n)\)</td><td>Long-run fraction of steps spent in each state; \(\sum_j y_j = 1\).</td></tr>
+</tbody>
+</table></div>
+
+<div class="formula is-base">
+<div class="fhead"><span>DTMC Core Equations (NOT on Appendix A)</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+\text{Row sum:}\quad &\sum_{j \in S} p_{ij} = 1, \qquad P(n) = P^n, \qquad \pi(n) = \pi(0) P^n, \\
+\text{Steady state:}\quad &Y = Y P \quad \text{and} \quad \sum_{j \in S} y_j = 1 \quad (0 \le y_j \le 1).
+\end{aligned}\]
+</div>
+<div class="formula is-derived">
+<div class="fhead"><span>Mean Sojourn Time &amp; Long-Run Expected Profit</span><span class="prov derived">Derive from Geometric(1 &minus; p_ii)</span></div>
+\[E(T_i) = \frac{1}{1 - p_{ii}} \quad \text{(leave prob is } 1 - p_{ii}\text{)}, \qquad E[\text{weekly profit}] = \sum_{j \in S} (\text{net profit in state } j)\, y_j.\]
+</div>
+
+<div class="ex">
+<p><b>Worked example (diagram above):</b> \[P = \begin{bmatrix}0.7 & 0.3 \\ 0.2 & 0.8\end{bmatrix}\]. Mean sojourns: \(E(T_0) = \tfrac{1}{1-0.7} = \tfrac{10}{3} \approx 3.33\) steps, \(E(T_1) = \tfrac{1}{1-0.8} = 5\) steps. Steady state: \(0.3 y_0 = 0.2 y_1\) and \(y_0 + y_1 = 1 \implies Y = [\tfrac{2}{5},\ \tfrac{3}{5}] = [0.4,\ 0.6]\). If \(\pi(0) = [1, 0]\), after 2 steps: \(\pi(1) = [0.7, 0.3]\), \(\pi(2) = \pi(1)P = [0.7(0.7)+0.3(0.2),\ 0.7(0.3)+0.3(0.8)] = [0.55,\ 0.45]\).</p>
+</div>
+
+<div class="pit"><b>Pitfall:</b> When solving \(Y = YP\) for \(k\) states, one equation is always redundant (because columns of \(P - I\) sum to \(0\)). Drop ONE equation from \(Y = YP\) and replace it with \(\sum y_j = 1\)! And remember \(Y\) is a <b>row</b> vector on the <b>left</b> of \(P\) (so column \(j\) of \(P\) gives the equation for \(y_j\)).</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/part-2/lecture-01-random-processes.pdf#page=20" data-pages="lecture-01-random-processes:20,21,22,23,24">Lec 1 pp. 20&ndash;24 (DTMC, TPM, sojourn time)</a> &middot; <a class="cite" href="../../resources/part-2/lecture-01-random-processes.pdf#page=34" data-pages="lecture-01-random-processes:34,35,36,37,38,39,40,41,42,43,44">Lec 1 pp. 34&ndash;44 (C-K, \(\pi(n)=\pi(0)P^n\), steady state \(Y=YP\))</a></div>
+
+<div class="chk">
+  <div class="chk-row">For the 3-state DTMC \[P = \begin{bmatrix}0.5 & 0.5 & 0 \\ 0.25 & 0.5 & 0.25 \\ 0 & 0.5 & 0.5\end{bmatrix}\], find the steady-state probability \(y_1\): <input data-key="r2"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">Find the mean sojourn time \(E(T_0)\) in state \(0\) (steps): <input data-key="r2b"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- R3 -->
+<div class="card" data-k="r3">
+<h3>R3. Inventory DTMC &amp; 2-Step State Augmentation <span class="badge focus">Exam focus &middot; Quiz 2 gap</span> <span class="tag">Classic Q3 trap</span></h3>
+
+<h4>1. The big picture</h4>
+<p>Dr. Patricia Wong&rsquo;s favorite Q3 setup is an <b>\((s, S)\) inventory shop</b> (cars, PCs, TVs) facing random weekly Poisson demand \(D_n \sim \mathrm{Poisson}(\lambda)\). Two classic traps cost students almost the entire question: (1) computing the <b>empty-shelf transition \(p_{i0}\)</b> as \(P(D = i)\) instead of the tail \(P(D \ge i)\), and (2) forgetting to <b>augment the state space</b> to a pair \((B_{k-1}, B_k)\) when an order takes <em>1 full week</em> to arrive (like AY2018-19 Q3)!</p>
+
+<h4>2. The two rules that prevent every inventory DTMC mistake</h4>
+<div class="formula is-base">
+<div class="fhead"><span>\((s, S)\) Inventory Transition Law &amp; Tail Rule</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+\text{Stock at start of week } n+1:\quad &I_{\text{start}} = \begin{cases} S & \text{if } X_n \le s \text{ (restock triggered)}, \\ X_n & \text{if } X_n \gt s \text{ (no order)}. \end{cases} \\
+\text{End-of-week transition } (X_{n+1} = \max(0,\ I_{\text{start}} - D)):\quad &p_{ij} = \begin{cases} P(D = I_{\text{start}} - j) & \text{if } 1 \le j \le I_{\text{start}}, \\ \mathbf{P(D \ge I_{\text{start}}) = 1 - \sum_{k=0}^{I_{\text{start}}-1} P(D=k)} & \text{if } j = 0, \\ 0 & \text{if } j \gt I_{\text{start}}. \end{cases}
+\end{aligned}\]
+</div>
+<ol class="steps">
+  <li><b>Check the Markov property first:</b> If restocking is <em>instant</em> (arrives before next week starts), \(X_n = \text{stock at end of week } n\) is a DTMC. If an order placed at end of week \(k-1\) arrives only at the start of week \(k+1\) (1-week delivery lag!), then knowing only \(B_k = 0\) does <b>not</b> tell you whether a delivery is already on the way (which depends on \(B_{k-1}\))! So \(\{B_k\}\) is <b>NOT</b> a Markov chain; define the 2-week state \(X_k = (B_{k-1}, B_k)\) instead!</li>
+  <li><b>Always verify every row sums to \(1\):</b> Because \(p_{i0} = P(D \ge I_{\text{start}})\), the row sum is automatically \(P(D=0)+\dots+P(D=I_{\text{start}}-1)+P(D \ge I_{\text{start}}) = 1\). If a row doesn&rsquo;t sum to \(1\), you almost certainly wrote \(P(D=I_{\text{start}})\) instead of \(P(D \ge I_{\text{start}})\) in column \(0\)!</li>
+</ol>
+
+<div class="ex">
+<p><b>Worked example (instant restock):</b> Max stock \(S = 2\), reorder threshold \(s = 0\) (restock to \(2\) whenever end-of-week stock hits \(0\)), weekly demand \(D \sim \mathrm{Poisson}(0.5)\): \(P(D=0) = e^{-0.5} \approx 0.6065\), \(P(D=1) = 0.5e^{-0.5} \approx 0.3033\), \(P(D \ge 2) = 1 - 1.5e^{-0.5} \approx 0.0902\).</p>
+<p>&bull; From state \(0\) (restocks to \(2\)) or state \(2\) (starts at \(2\)): row is \([P(D \ge 2),\ P(D=1),\ P(D=0)] = [0.0902,\ 0.3033,\ 0.6065]\) (sum \(= 1\)).<br>
+&bull; From state \(1\) (no restock, starts at \(1\)): row is \([P(D \ge 1),\ P(D=0),\ 0] = [0.3935,\ 0.6065,\ 0]\) (sum \(= 1\)).</p>
+</div>
+
+<div class="pit"><b>Pitfall (carried over from Quiz 2 Mock Q2):</b> When demand exceeds available stock, unsold stock floors at \(0\) (lost sales) &mdash; so <b>all</b> demands \(D \ge I_{\text{start}}\) funnel into state \(j = 0\)! Also read carefully whether restocking happens when \(X_n = 0\) only (\(s=0\)) or when \(X_n \le 1\) (\(s=1\)).</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/part-2/two-questions-random-process-queue.pdf#page=1" data-pages="two-questions-random-process-queue:1,2,3,4">Lecturer&rsquo;s 2 Sample Questions pp. 1&ndash;4 (PC-shop \((s,S)\) inventory DTMC)</a> &middot; <a class="cite" href="../../resources/part-3/three-questions.pdf#page=8" data-pages="three-questions:8,9,10,11">Lecturer&rsquo;s 3 Sample Questions pp. 8&ndash;11 (Q3 DTMC)</a> &middot; <a class="cite" href="../../resources/part-3/three-questions-solutions.pdf#page=5" data-pages="three-questions-solutions:5,6,7,8">Q3 Worked Solution pp. 5&ndash;8</a></div>
+
+<div class="chk">
+  <div class="chk-row">A shop holds at most \(2\) units (restocks to \(2\) when stock hits \(0\)), with weekly demand \(D \sim \mathrm{Poisson}(1)\). Compute \(p_{20} = P(D \ge 2)\) (4 d.p.): <input data-key="r3"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- EX3 BRIDGE -->
+<div class="card exam-q" data-k="ex3">
+<div class="exam-banner"><b>Exam-Style Bridge Q3 &rarr; Q4 &middot; DTMC Strategy Comparison, Sojourn Times &amp; Expected Profit</b><span class="badge exam">20-mark style</span></div>
+<p>A coffee roaster classifies weekly demand as <b>Low (state 0)</b> or <b>High (state 1)</b>. Before deducting promotion costs, weekly profit is \(\$4,000\) in a Low week and \(\$10,000\) in a High week. Running a promotion costs \(\$1,500\) during a Low week and \(\$1,000\) during a High week. Two policies are considered:<br>
+&bull; <b>Policy A (promote in Low weeks only):</b> \[P_A = \begin{bmatrix}1/4 & 3/4 \\ 1/2 & 1/2\end{bmatrix}\].<br>
+&bull; <b>Policy B (promote in High weeks only):</b> \[P_B = \begin{bmatrix}3/5 & 2/5 \\ 1/5 & 4/5\end{bmatrix}\].<br>
+<em>(No formulas provided in exam &mdash; use \(E(T_i) = 1/(1-p_{ii})\) and \(Y = YP\).)</em></p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Under Policy A, find the mean sojourn time \(E(T_0)\) in Low sales (weeks, fraction or 4 d.p.): <input data-key="ex3_t0a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Under Policy A, find the steady-state High-sales probability \(y_1^{(A)}\): <input data-key="ex3_y1a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> Under Policy A, find the long-run expected weekly profit ($ after promo cost): <input data-key="ex3_profa"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(d)</b> Under Policy B, find \(y_1^{(B)}\) (fraction or 4 d.p.): <input data-key="ex3_y1b"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; final recommendation (attempt first)</summary>
+<div class="sol-body">
+  <p><b>(a)</b> Policy A: \(E(T_0) = \frac{1}{1 - 1/4} = \mathbf{4/3 \approx 1.3333\text{ weeks}}\), \(E(T_1) = \frac{1}{1 - 1/2} = 2\text{ weeks}\). (Policy B: \(E(T_0) = \frac{1}{1-3/5} = 2.5\), \(E(T_1) = \frac{1}{1-4/5} = 5\). So A gives shorter low-sales runs; B gives longer high-sales runs.)</p>
+  <p><b>(b)</b> Policy A: \(\frac{3}{4} y_0 = \frac{1}{2} y_1 \implies y_0 = \frac{2}{3} y_1\). With \(y_0 + y_1 = 1\): \(y_0^{(A)} = \frac{2}{5} = 0.4\), \(\mathbf{y_1^{(A)} = \frac{3}{5} = 0.6}\).</p>
+  <p><b>(c)</b> Policy A promotes in state 0 (net \(4000 - 1500 = \$2,500\)) and not in state 1 (net \(\$10,000\)):<br>
+  \(E[\text{profit}_A] = 0.4(2500) + 0.6(10000) = 1000 + 6000 = \mathbf{\$7,000/\text{week}}\).</p>
+  <p><b>(d)</b> Policy B: \(\frac{2}{5} y_0 = \frac{1}{5} y_1 \implies y_1 = 2 y_0 \implies y_0^{(B)} = \frac{1}{3}\), \(\mathbf{y_1^{(B)} = \frac{2}{3} \approx 0.6667}\).<br>
+  Policy B net weekly profit: \(\frac{1}{3}(4000) + \frac{2}{3}(10000 - 1000) = \frac{4000 + 18000}{3} = \mathbf{\$7,333.33/\text{week}} \gt \$7,000 \implies\) <b>Recommend Policy B</b> for higher long-run expected profit!</p>
+</div>
+</details>
+</div>
+
+<!-- ======================== Q4 · CTMC & QUEUEING MODELS ======================== -->
+<h2 id="s-ctmc">Q4 &middot; Continuous-Time Markov Chains &amp; Queueing Models <span class="badge focus">Exam focus</span></h2>
+
+<!-- Q1 -->
+<div class="card" data-k="q1">
+<h3>Q1. CTMC: Generator \(Q\), Rate Balance, Birth&ndash;Death &amp; Production Rate \(R\) <span class="badge focus">Exam focus &middot; Quiz 2 gap</span> <span class="tag">5 of 7 past Q4s</span></h3>
+
+<h4>1. The big picture</h4>
+<p>A <b>Continuous-Time Markov Chain (CTMC)</b> can jump between discrete states at <em>any</em> real time \(t \ge 0\). Instead of transition probabilities per tick, arrows carry <b>transition rates</b> \(q_{ij} \ge 0\) (e.g., failures/hr, repairs/hr). The sojourn time in state \(i\) is automatically \(\mathrm{EXP}(-q_{ii})\) where \(-q_{ii} = \sum_{j\neq i} q_{ij}\) is the total rate of leaving state \(i\). In steady state, probabilities stop changing, so for every state: <b>total probability flow OUT = total probability flow IN</b> (Dr. Patricia Wong, Week 7: <em>&ldquo;don&rsquo;t memorize the formula &mdash; read outflow = inflow straight off the diagram!&rdquo;</em>).</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 155" width="680" height="155" role="img" aria-label="Single machine CTMC with setup, processing, and repair states under resume vs discard policy">
+  <defs><marker id="arr-ct" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/></marker></defs>
+  <!-- State 0 -->
+  <circle cx="95" cy="82" r="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="95" y="79" fill="var(--text)" font-size="12.5" font-weight="700" text-anchor="middle">0</text>
+  <text x="95" y="94" fill="var(--muted)" font-size="10" text-anchor="middle">Setup</text>
+  <!-- State 1 -->
+  <circle cx="265" cy="82" r="28" fill="var(--success-soft)" stroke="var(--success)" stroke-width="2"/>
+  <text x="265" y="79" fill="var(--text)" font-size="12.5" font-weight="700" text-anchor="middle">1</text>
+  <text x="265" y="94" fill="var(--muted)" font-size="10" text-anchor="middle">Process</text>
+  <!-- State 2 -->
+  <circle cx="435" cy="82" r="28" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="2"/>
+  <text x="435" y="79" fill="var(--text)" font-size="12.5" font-weight="700" text-anchor="middle">2</text>
+  <text x="435" y="94" fill="var(--muted)" font-size="10" text-anchor="middle">Repair</text>
+  <!-- Arrows 0 <-> 1 -->
+  <path d="M 122 72 Q 180 46 238 72" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-ct)"/>
+  <text x="180" y="54" fill="var(--accent)" font-size="12" font-weight="700" text-anchor="middle">s</text>
+  <path d="M 238 92 Q 180 118 122 92" fill="none" stroke="var(--success)" stroke-width="2" marker-end="url(#arr-ct)"/>
+  <text x="180" y="118" fill="var(--success)" font-size="12" font-weight="700" text-anchor="middle">p</text>
+  <!-- Arrows 1 <-> 2 -->
+  <path d="M 292 72 Q 350 46 408 72" fill="none" stroke="var(--danger)" stroke-width="2" marker-end="url(#arr-ct)"/>
+  <text x="350" y="54" fill="var(--danger)" font-size="12" font-weight="700" text-anchor="middle">f</text>
+  <!-- Resume 2 -> 1 -->
+  <path d="M 408 92 Q 350 118 292 92" fill="none" stroke="var(--success)" stroke-width="2" marker-end="url(#arr-ct)"/>
+  <text x="350" y="118" fill="var(--success)" font-size="11.5" font-weight="700" text-anchor="middle">r (resume)</text>
+  <!-- Discard 2 -> 0 dashed -->
+  <path d="M 426 55 Q 265 4 104 55" fill="none" stroke="var(--warning)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-ct)"/>
+  <text x="265" y="21" fill="var(--warning)" font-size="11" font-weight="700" text-anchor="middle">r (discard policy: 2 → 0 instead of 2 → 1)</text>
+  <!-- Formula box -->
+  <rect x="492" y="20" width="176" height="118" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="506" y="42" fill="var(--text)" font-size="11.5" font-weight="700">Machine Metrics</text>
+  <text x="506" y="64" fill="var(--success)" font-size="11">R = p · π₁ (parts/hr)</text>
+  <text x="506" y="86" fill="var(--accent)" font-size="11">Avail. = (1 + f/r)⁻¹</text>
+  <text x="506" y="108" fill="var(--muted)" font-size="10.5">Mean completion =</text>
+  <text x="506" y="124" fill="var(--muted)" font-size="10.5">(1 + f/r) · (1/p)</text>
+</svg>
+<div class="cap"><b>Resume vs Discard (Lecture Eg 9.1):</b> Under <em>resume</em>, repair returns to state 1 (processing continues); under <em>discard</em>, the half-done part is scrapped so repair returns to state 0 (fresh setup needed), lowering \(R = p\pi_1\)!</div>
+</div>
+
+<h4>2. Symbol table &amp; equations (NONE on Appendix A!)</h4>
+<div class="formula is-base">
+<div class="fhead"><span>CTMC Generator \(Q\), Sojourn, Rate Balance &amp; Production Rate</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+\text{Generator } Q = [q_{ij}]:\quad &q_{ij} \ge 0\ (i\neq j),\quad q_{ii} = -\sum_{j\neq i} q_{ij} \implies \sum_j q_{ij} = 0 \text{ (every row sums to } 0\text{)}. \\
+\text{Sojourn time:}\quad &T_i \sim \mathrm{EXP}(-q_{ii}), \qquad E(T_i) = \frac{1}{-q_{ii}}. \\
+\text{Steady state:}\quad &\pi Q = 0 \iff \underbrace{\Big(\sum_{k\neq j} q_{jk}\Big)\pi_j}_{\text{outflow from } j} = \underbrace{\sum_{i\neq j} q_{ij}\pi_i}_{\text{inflow into } j}, \qquad \sum_j \pi_j = 1. \\
+\text{Production rate:}\quad &R = p\,\pi_1 \text{ (processing rate } \times \text{ prob of processing state)}.
+\end{aligned}\]
+</div>
+<div class="formula is-derived">
+<div class="fhead"><span>Birth&ndash;Death Process Product Formula (Derive from cut-balance \(\lambda_k \pi_k = \mu_{k+1} \pi_{k+1}\))</span><span class="prov derived">Derive from Rate Balance</span></div>
+\[\pi_k = \pi_0 \prod_{i=0}^{k-1} \frac{\lambda_i}{\mu_{i+1}} \quad (k \ge 1), \qquad \pi_0 = \left(1 + \sum_{k=1}^\infty \prod_{i=0}^{k-1}\frac{\lambda_i}{\mu_{i+1}}\right)^{-1}.\]
+</div>
+
+<div class="ex">
+<p><b>Worked example (Machine Eg 9.1 with \(s=4, p=2, f=1, r=2\) per hour):</b><br>
+&bull; <b>Resume policy (\(2 \to 1\)):</b> \[Q = \begin{bmatrix}-4 & 4 & 0 \\ 2 & -3 & 1 \\ 0 & 2 & -2\end{bmatrix}\] (rows sum to \(0\)). Rate balance: at state 0, \(4\pi_0 = 2\pi_1 \implies \pi_0 = 0.5\pi_1\); at state 2, \(2\pi_2 = 1\pi_1 \implies \pi_2 = 0.5\pi_1\). Normalize: \((0.5 + 1 + 0.5)\pi_1 = 1 \implies \pi = [0.25,\ 0.50,\ 0.25]\). Production rate \(R = p\pi_1 = 2(0.50) = 1.0\text{ part/hr}\). Mean sojourn in state 1: \(1/(-q_{11}) = 1/3\text{ hr}\).<br>
+&bull; <b>Discard policy (\(2 \to 0\)):</b> Outflow from state 1 \(= (p+f)\pi_1 = 3\pi_1\) equals inflow \(s\pi_0 = 4\pi_0 \implies \pi_0 = \tfrac{3}{4}\pi_1\), still \(\pi_2 = \tfrac{1}{2}\pi_1 \implies (\tfrac{3}{4}+1+\tfrac{1}{2})\pi_1 = 1 \implies \pi_1' = \tfrac{4}{9}\), \(R' = \tfrac{8}{9} \approx 0.889\text{ parts/hr} \lt 1.0\).</p>
+</div>
+
+<div class="pit"><b>Pitfall (from Quiz 2 Mock Q3):</b> (1) Never put probabilities into \(Q\) &mdash; entries are <b>rates</b>, and diagonal \(q_{ii}\) is <b>negative</b> (never drawn on the diagram; computed as \(-\sum_{j\neq i} q_{ij}\)). (2) When the question asks &ldquo;how does switching discard \(\to\) resume affect \(R\) without calculation?&rdquo;, state: repair returns straight to processing instead of repeating setup, increasing \(\pi_1\) and hence \(R = p\pi_1\).</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/part-2/lecture-01-random-processes.pdf#page=46" data-pages="lecture-01-random-processes:46,47,48,49,50,51">Lec 1 pp. 46&ndash;51 (CTMC, exponential sojourn, machine model)</a> &middot; <a class="cite" href="../../resources/part-2/lecture-01-random-processes.pdf#page=55" data-pages="lecture-01-random-processes:55,56,57,58,59,60,61,62,63,64,65,66,67">Lec 1 pp. 55&ndash;67 (generator \(Q\), \(\pi Q=0\), rate balance, Eg 9.1, \(R\))</a> &middot; <a class="cite" href="../../resources/part-2/lecture-01-random-processes.pdf#page=70" data-pages="lecture-01-random-processes:70,71,72">Lec 1 pp. 70&ndash;72 (birth&ndash;death product formula)</a></div>
+
+<div class="chk">
+  <div class="chk-row">For the resume-policy machine with \(s=4, p=2, f=1, r=2\text{ hr}^{-1}\), find steady-state processing probability \(\pi_1\): <input data-key="q1"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">Find the average production rate \(R = p\pi_1\) (parts/hr): <input data-key="q1b"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- Q2 -->
+<div class="card" data-k="q2">
+<h3>Q2. Queueing Models: Appendix A (Provided!) vs What You Must Memorize <span class="badge focus">Exam focus &middot; Quiz 2 gap</span> <span class="tag">Appendix A given!</span></h3>
+
+<h4>1. The big picture</h4>
+<p>Good news: <b>ALL closed-form formulas for all four queueing models (`M/M/1`, `M/M/1/N`, `M/M/m`, and `M^b/M/1`) are PRINTED on Appendix A</b>, which is handed to you in the exam! Your real exam job is (1) recognizing which of the 4 models fits the story, (2) checking stability (\(\rho \lt 1\) for infinite queues) and units, (3) plugging cleanly into Appendix A, and (4) knowing the <b>five things Appendix A leaves out</b>: Little&rsquo;s Law, server idle proportion, pooling comparison, M/M/1/N at \(\rho=1\), and the <b>M/M/1 waiting-time CDFs \(F_d(t), F_w(t)\)</b>!</p>
+
+<h4>2. Symbol table</h4>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Key watch-out</th></tr></thead>
+<tbody>
+<tr><td>\(\lambda,\ \mu\)</td><td>Arrival rate (or batch arrival rate in \(M^b\)/M/1) &amp; <b>per-server</b> service rate</td><td>In M/M/m, \(\mu\) is ONE server&rsquo;s rate, so \(\rho = \lambda/(m\mu)\) (NOT \(\lambda/\mu\))!</td></tr>
+<tr><td>\(L,\ Q\)</td><td>Mean number in <b>system</b> (\(L\)) vs waiting in <b>queue</b> (\(Q\))</td><td>\(L = Q + \text{mean busy servers}\).</td></tr>
+<tr><td>\(W,\ D\)</td><td>Mean time in <b>system</b> (\(W\)) vs delay in <b>queue</b> (\(D\))</td><td>\(W = D + 1/\mu\).</td></tr>
+<tr><td>\(N\) (in M/M/1/N)</td><td>Max total customers in <b>system</b> (1 in service + \(N-1\) waiting seats!)</td><td>&ldquo;1 chair + 2 waiting seats&rdquo; \(\implies N = 3\), NOT \(2\)!</td></tr>
+</tbody>
+</table></div>
+
+<h4>3. Provided on Appendix A vs Memorize</h4>
+<div class="formula is-appx">
+<div class="fhead"><span>M/M/1 &amp; M/M/1/N Formulas</span><a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1">Provided &middot; Appendix A (p.1)</a></div>
+\[\begin{aligned}
+\textbf{M/M/1 } (\rho = \tfrac{\lambda}{\mu} \lt 1):\quad &\pi_0 = 1-\rho,\quad \pi_k = \rho^k(1-\rho),\quad L = \frac{\rho}{1-\rho},\quad Q = \frac{\rho^2}{1-\rho},\quad W = \frac{1}{\mu-\lambda},\quad D = \frac{\lambda}{\mu(\mu-\lambda)}. \\
+\textbf{M/M/1/N } (\rho = \tfrac{\lambda}{\mu}):\quad &\pi_0 = \frac{1-\rho}{1-\rho^{N+1}},\quad \pi_k = \rho^k\pi_0,\quad L = \frac{\rho[1-\rho^N-N\rho^N(1-\rho)]}{(1-\rho)(1-\rho^{N+1})},\quad W = \frac{L}{\lambda},\quad D = \frac{Q}{\lambda}.
+\end{aligned}\]
+</div>
+<div class="formula is-appx">
+<div class="fhead"><span>M/M/m &amp; \(M^b\)/M/1 Formulas</span><a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=2" data-pages="exam-appendix:2">Provided &middot; Appendix A (p.2)</a></div>
+\[\begin{aligned}
+\textbf{M/M/m } (\rho = \tfrac{\lambda}{m\mu} \lt 1):\quad &\pi_0 = \left[\frac{(m\rho)^m}{m!(1-\rho)} + \sum_{k=0}^{m-1}\frac{(m\rho)^k}{k!}\right]^{-1},\quad Q = \frac{\rho(m\rho)^m \pi_0}{m!(1-\rho)^2},\quad L = Q + \frac{\lambda}{\mu},\quad W = \frac{L}{\lambda},\quad D = W - \frac{1}{\mu}. \\
+\textbf{\(M^b\)/M/1 } (\rho = \tfrac{b\lambda}{\mu} \lt 1):\quad &\pi_0 = 1-\rho,\quad L = \frac{\rho(1+b)}{2(1-\rho)},\quad Q = L-\rho,\quad W = \frac{1+b}{2\mu(1-\rho)},\quad D = W - \frac{1}{\mu}.
+\end{aligned}\]
+</div>
+<div class="formula is-base">
+<div class="fhead"><span>NOT on Appendix A &mdash; Little&rsquo;s Law, Idle Fraction &amp; M/M/1 Waiting-Time CDFs (Week 8)</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+\text{Little's Law:}\quad &L = \lambda W,\qquad Q = \lambda D,\qquad W = D + \frac{1}{\mu} \quad (\text{for } M^b\text{/M/1, } L = b\lambda W). \\
+\text{M/M/1 queue delay } d:\quad &F_d(t) = P(d \le t) = 1 - \rho\,e^{-\mu(1-\rho)t}\ (t \ge 0) \implies P(d \gt t) = \rho\,e^{-(\mu-\lambda)t},\quad P(d=0) = 1-\rho. \\
+\text{M/M/1 system time } w:\quad &F_w(t) = P(w \le t) = 1 - e^{-(\mu-\lambda)t}\ (t \ge 0) \implies w \sim \mathrm{EXP}(\mu - \lambda),\quad P(w \gt t) = e^{-(\mu-\lambda)t}. \\
+\text{Avg idle fraction per server:}\quad &\text{M/M/1: } \pi_0 = 1-\rho;\qquad \text{M/M/2: } \pi_0 + \tfrac{1}{2}\pi_1 = 1-\rho.
+\end{aligned}\]
+</div>
+
+<div class="why"><b>Pooling hierarchy (Lecture Eg 5.1, p. 27):</b> Comparing equal total capacity \(2\mu\) for total arrival rate \(\lambda\): <b>1 fast M/M/1 (\(2\mu\))</b> gives the smallest \(W\) and \(L\); <b>pooled M/M/2 (\(\mu\) each)</b> is strictly better than <b>2 separate M/M/1 queues (\(\lambda/2, \mu\))</b> because no server sits idle while another has a line! (Note: M/M/2 can beat a single \(2\mu\) server on queue-only delay \(D\), even though total time \(W\) is longer because each individual server is slower.)</div>
+
+<div class="pit"><b>Pitfalls:</b> (1) <b>Appendix A M/M/1/N convention:</b> Appendix A defines \(W = L/\lambda\) and \(D = Q/\lambda\) with the <b>nominal</b> \(\lambda\) (matching Lecture Eg 4.1, p. 19), NOT \(\lambda_{\text{eff}} = \lambda(1-\pi_N)\). Follow Appendix A unless a question explicitly asks for effective arrival rate! (2) At \(\rho = 1\) in M/M/1/N, Appendix A&rsquo;s \(0/0\) collapses to uniform \(\pi_k = \tfrac{1}{N+1}\) and \(L = \tfrac{N}{2}\). (3) In \(M^b\)/M/1, \(\lambda\) is the arrival rate of <b>batches</b> of size \(b\), so customer arrival rate is \(b\lambda\) and \(\rho = b\lambda/\mu\).</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1,2">Exam Appendix A pp. 1&ndash;2 (PROVIDED in exam)</a> &middot; <a class="cite" href="../../resources/part-2/lecture-02-queuing-models.pdf#page=4" data-pages="lecture-02-queuing-models:4,5,6,7,8,9,10,11,12,13,14,15,16">Lec 2 pp. 4&ndash;16 (Little, M/M/1, waiting-time CDFs \(F_d, F_w\))</a> &middot; <a class="cite" href="../../resources/part-2/lecture-02-queuing-models.pdf#page=17" data-pages="lecture-02-queuing-models:17,18,19,20,21,22,23,24,25,26,27">Lec 2 pp. 17&ndash;27 (M/M/1/N, M/M/m, pooling Eg 5.1)</a> &middot; <a class="cite" href="../../resources/part-2/lecture-02-queuing-models.pdf#page=28" data-pages="lecture-02-queuing-models:28,29,30,31,32,33">Lec 2 pp. 28&ndash;33 (\(M^b\)/M/1)</a></div>
+
+<div class="chk">
+  <div class="chk-row">For an M/M/1 queue with \(\lambda = 3/\text{hr}\) and \(\mu = 5/\text{hr}\), compute \(P(w \gt 0.5\text{ hr})\) (total system time exceeds 0.5 hr; 4 d.p.): <input data-key="q2"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">For an \(M^b\)/M/1 queue with batch size \(b = 2\), batch arrival rate \(\lambda = 2/\text{hr}\), service rate \(\mu = 8/\text{hr}\), use <a class="cite" href="../../resources/part-2/exam-appendix.pdf#page=2" data-pages="exam-appendix:2">Appendix A (p.2)</a> to find \(L\): <input data-key="q2b"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- EX4 BRIDGE -->
+<div class="card exam-q" data-k="ex4">
+<div class="exam-banner"><b>Exam-Style Bridge Q4 &rarr; Q5 &middot; Queueing System Comparison + Wait-Time Tail</b><span class="badge exam">20-mark style</span></div>
+<p>A parcel hub receives parcels as a Poisson process at \(\lambda = 6/\text{hr}\). Compare three candidate designs:<br>
+&bull; <b>Design 1 (M/M/1):</b> One fast sorter with \(\mu_1 = 10/\text{hr}\).<br>
+&bull; <b>Design 2 (M/M/2):</b> Two standard sorters sharing one queue, each with \(\mu_2 = 5/\text{hr}\).<br>
+&bull; <b>Design 3 (M/M/1/3):</b> One fast sorter (\(\mu_1 = 10/\text{hr}\)) with a conveyor holding at most <b>2 waiting parcels</b> (\(N = 1 + 2 = 3\)).<br>
+<em>(Use <a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1,2">Provided &middot; Appendix A</a> for (a), (c), (d); use your memorized \(F_d(t)\) for (b)!)</em></p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Design 1 (M/M/1): find mean time in system \(W_1\) (hours): <input data-key="ex4_w1"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Design 1 (M/M/1): find \(P(\text{queue delay } d \gt 0.25\text{ hr})\) (4 d.p.; NOT on Appendix A!): <input data-key="ex4_pd1"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> Design 2 (M/M/2): find mean time in system \(W_2\) (hours, fraction or 4 d.p.): <input data-key="ex4_w2"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(d)</b> Design 3 (M/M/1/3): find the blocking probability \(\pi_3\) that an arriving parcel is rejected (4 d.p.): <input data-key="ex4_pi3"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; design comparison (attempt first)</summary>
+<div class="sol-body">
+  <p><b>(a) Design 1 (M/M/1, \(\rho = 6/10 = 0.6 \lt 1\)):</b> From Appendix A p. 1, \(L_1 = \frac{0.6}{0.4} = 1.5\), \(W_1 = \frac{1}{10-6} = \mathbf{0.25\text{ hr}}\), \(D_1 = W_1 - 0.1 = 0.15\text{ hr}\).</p>
+  <p><b>(b) Queue-delay tail (memorized):</b> \(P(d \gt 0.25) = \rho\,e^{-(\mu-\lambda)t} = 0.6\,e^{-(10-6)(0.25)} = 0.6\,e^{-1} \approx \mathbf{0.2207}\).</p>
+  <p><b>(c) Design 2 (M/M/2, \(\rho = \frac{6}{2\cdot 5} = 0.6,\ m\rho = 1.2\)):</b> From Appendix A p. 2:<br>
+  \(\pi_0 = \left[\frac{1.2^2}{2!(0.4)} + 1 + 1.2\right]^{-1} = [1.8 + 2.2]^{-1} = 0.25\).<br>
+  \(Q_2 = \frac{0.6(1.2)^2(0.25)}{2!(0.4)^2} = \frac{0.216}{0.32} = 0.675\), \(L_2 = Q_2 + 1.2 = 1.875\), \(W_2 = \frac{1.875}{6} = \mathbf{0.3125\text{ hr}}\) (\(= 5/16\)), \(D_2 = 0.675/6 = 0.1125\text{ hr}\).<br>
+  <em>Comparison:</em> Design 1 wins on total system time \(W\) (\(0.25 \lt 0.3125\)) and \(L\) (\(1.5 \lt 1.875\)), while Design 2 wins on queue-only delay \(D\) (\(0.1125 \lt 0.15\)); both have identical average idle proportion per server (\(0.40 = \pi_0 + \tfrac{1}{2}\pi_1\)).</p>
+  <p><b>(d) Design 3 (M/M/1/3, \(\rho = 0.6,\ N = 3\)):</b> From Appendix A p. 1: \(\pi_0 = \frac{1-0.6}{1-0.6^4} = \frac{0.4}{0.8704} = \frac{125}{272} \approx 0.4596\), so \(\pi_3 = 0.6^3 \pi_0 = \frac{27}{272} \approx \mathbf{0.0993}\) (9.93% rejected).</p>
+</div>
+</details>
+</div>
+
+<!-- ======================== Q5 · DECISION ANALYSIS ======================== -->
+<h2 id="s-da">Q5 &middot; Decision Analysis (Certainty, Risk &amp; Uncertainty) <span class="badge focus">Exam focus &middot; New for final</span></h2>
+
+<!-- D1 -->
+<div class="card" data-k="d1">
+<h3>D1. Certainty: Analytic Hierarchy Process (AHP) &amp; Consistency Ratio <span class="badge focus">Exam focus</span> <span class="tag">RI provided in Q!</span></h3>
+
+<h4>1. The big picture</h4>
+<p>When outcomes are <b>certain</b> but you must weigh multiple conflicting criteria (e.g., Price vs Comfort vs Style, or Soul Mate vs Earning Power vs Parents), <b>AHP</b> breaks the problem into three clean levels: <b>Level 1</b> (Overall Goal) &rarr; <b>Level 2</b> (Criteria) &rarr; <b>Level 3</b> (Decision Alternatives). Instead of guessing arbitrary weights, you compare items <b>two at a time</b> using a reciprocal matrix \(A\) (\(a_{ji} = 1/a_{ij}\)), normalize columns and average rows to extract priority weights, check that your pairwise judgments are logically consistent (\(CR \le 0.1\)), and multiply the Level 3 matrix by the Level 2 weights to get the final ranking!</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 175" width="680" height="175" role="img" aria-label="Three-level AHP hierarchy diagram">
+  <!-- Level 1 -->
+  <rect x="240" y="10" width="200" height="32" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="340" y="30" fill="var(--text)" font-size="12" font-weight="700" text-anchor="middle">Level 1: Overall Goal</text>
+  <!-- Lines to Level 2 -->
+  <line x1="340" y1="42" x2="120" y2="70" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="340" y1="42" x2="340" y2="70" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="340" y1="42" x2="560" y2="70" stroke="var(--muted)" stroke-width="1.5"/>
+  <!-- Level 2 -->
+  <rect x="40" y="70" width="160" height="32" rx="7" fill="var(--surface)" stroke="var(--success)" stroke-width="1.6"/>
+  <text x="120" y="90" fill="var(--text)" font-size="11.5" font-weight="700" text-anchor="middle">Criterion 1 (w₁)</text>
+  <rect x="260" y="70" width="160" height="32" rx="7" fill="var(--surface)" stroke="var(--success)" stroke-width="1.6"/>
+  <text x="340" y="90" fill="var(--text)" font-size="11.5" font-weight="700" text-anchor="middle">Criterion 2 (w₂)</text>
+  <rect x="480" y="70" width="160" height="32" rx="7" fill="var(--surface)" stroke="var(--success)" stroke-width="1.6"/>
+  <text x="560" y="90" fill="var(--text)" font-size="11.5" font-weight="700" text-anchor="middle">Criterion 3 (w₃)</text>
+  <!-- Lines to Level 3 -->
+  <line x1="120" y1="102" x2="120" y2="128" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="340" y1="102" x2="340" y2="128" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="560" y1="102" x2="560" y2="128" stroke="var(--muted)" stroke-width="1.5"/>
+  <!-- Level 3 -->
+  <rect x="40" y="128" width="160" height="36" rx="7" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="120" y="144" fill="var(--text)" font-size="11" text-anchor="middle">Alt A, Alt B, ...</text>
+  <text x="120" y="158" fill="var(--muted)" font-size="10" text-anchor="middle">(local priority col 1)</text>
+  <rect x="260" y="128" width="160" height="36" rx="7" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="340" y="144" fill="var(--text)" font-size="11" text-anchor="middle">Alt A, Alt B, ...</text>
+  <text x="340" y="158" fill="var(--muted)" font-size="10" text-anchor="middle">(local priority col 2)</text>
+  <rect x="480" y="128" width="160" height="36" rx="7" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="560" y="144" fill="var(--text)" font-size="11" text-anchor="middle">Alt A, Alt B, ...</text>
+  <text x="560" y="158" fill="var(--muted)" font-size="10" text-anchor="middle">(local priority col 3)</text>
+</svg>
+<div class="cap"><b>Always draw this 3-level tree when asked!</b> Part (a) of an AHP exam question routinely awards 2&ndash;4 marks purely for drawing and labelling Level 1 (Goal), Level 2 (Criteria), and Level 3 (Alternatives under each criterion).</div>
+</div>
+
+<h4>2. Symbol table &amp; exact 5-step consistency check</h4>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Provided?</th></tr></thead>
+<tbody>
+<tr><td>\(A = [a_{ij}]\)</td><td>\(n\times n\) pairwise comparison matrix (\(a_{ii}=1,\ a_{ji}=1/a_{ij}\))</td><td><span class="prov qgiven">Provided in Question</span></td></tr>
+<tr><td>\(w\)</td><td>Priority vector (column-normalized, then row-averaged; \(\sum w_i = 1\))</td><td>Compute by synthesis</td></tr>
+<tr><td>\(\lambda_{\max}\)</td><td>Approx. largest eigenvalue: average of \((Aw)_i / w_i\)</td><td>Compute from \(A\) and \(w\)</td></tr>
+<tr><td>\(CI,\ CR\)</td><td>Consistency Index &amp; Consistency Ratio</td><td><span class="prov base">Memorize</span> formulas</td></tr>
+<tr><td>\(RI\)</td><td>Random Index (e.g. \(n=3 \Rightarrow 0.58\), \(n=4 \Rightarrow 0.90\), \(n=5 \Rightarrow 1.12\))</td><td><span class="prov qgiven">Provided in Question</span> (Wks 10 &amp; 13)</td></tr>
+</tbody>
+</table></div>
+
+<div class="formula is-base">
+<div class="fhead"><span>AHP Synthesis, Consistency Ratio &amp; Composite Priority</span><span class="prov base">Memorize &middot; Base</span> <span class="prov qgiven">RI Provided in Q</span></div>
+\[\begin{aligned}
+\text{Priority vector } w:\quad &\text{(1) Sum each column, (2) Divide entry by its column sum, (3) Row average.} \\
+\text{Consistency (5 steps):}\quad &\mathbf{v} = A w \;\to\; r_i = \frac{v_i}{w_i} \;\to\; \lambda_{\max} = \frac{1}{n}\sum_{i=1}^n r_i \;\to\; CI = \frac{\lambda_{\max} - n}{n - 1} \;\to\; CR = \frac{CI}{RI}. \\
+\text{Acceptability rule:}\quad &CR \le 0.10 \implies \text{reasonable / acceptable consistency!} \\
+\text{Composite priority:}\quad &\mathbf{p}_{\text{overall}} = (\text{Level 3 local-priority matrix}) \times (\text{Level 2 criteria priority vector } w).
+\end{aligned}\]
+</div>
+
+<div class="ex">
+<p><b>Worked example:</b> Criteria Performance (\(P\)), Battery (\(B\)), Weight (\(W\)) have \[A = \begin{bmatrix}1&3&5\\1/3&1&2\\1/5&1/2&1\end{bmatrix}\] (with \(RI = 0.58\) provided).<br>
+<b>1. Synthesis:</b> Col sums \(= [1.5333,\ 4.5,\ 8.0]\). Normalized rows average to \(w = [0.6479,\ 0.2299,\ 0.1222]^T\) (sum \(= 1\)).<br>
+<b>2. Consistency:</b> \(Aw = [1.9488,\ 0.6902,\ 0.3667]^T\). Divide by \(w\): \([3.0077,\ 3.0022,\ 3.0011]\). Average: \(\lambda_{\max} = 3.0037\). Thus \(CI = \frac{3.0037-3}{2} = 0.0018\), \(CR = \frac{0.0018}{0.58} = 0.0032 \le 0.10 \implies\) <b>acceptable consistency</b>!</p>
+</div>
+
+<div class="pit"><b>Pitfalls:</b> (1) For any \(2\times 2\) reciprocal matrix \[\begin{bmatrix}1&a\\1/a&1\end{bmatrix}\], both normalized columns are identical: \(w = [\frac{a}{a+1},\ \frac{1}{a+1}]^T\) and \(CI = 0\) automatically! (2) Watch row vs column orientation in the Level 3 matrix: <b>rows = alternatives</b>, <b>columns = criteria</b>, so multiplying by the criteria column vector \(w\) yields one score per alternative!</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/part-3/decision-analysis-ahp.pdf#page=11" data-pages="decision-analysis-ahp:11,12,13,14,15,16,17,18,19,20,21,22,23,24">AHP Slides pp. 11&ndash;24 (hierarchy, pairwise matrix, synthesis)</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-ahp.pdf#page=25" data-pages="decision-analysis-ahp:25,26,27,28,29,30,31">AHP Slides pp. 25&ndash;31 (consistency ratio &amp; \(RI\) table)</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-ahp.pdf#page=32" data-pages="decision-analysis-ahp:32,33,34,35,36,37,38,39">AHP Slides pp. 32&ndash;39 (Level 3 &amp; composite priority)</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-summary.pdf#page=1" data-pages="decision-analysis-summary:1,2,3,4">Summary pp. 1&ndash;4</a> &middot; <a class="cite" href="../../resources/part-3/three-questions-solutions.pdf#page=9" data-pages="three-questions-solutions:9,10,11,12,13">Q2 Solution pp. 9&ndash;13</a></div>
+
+<div class="chk">
+  <div class="chk-row">A \(4\times 4\) criteria pairwise matrix has \(\lambda_{\max} = 4.18\) and <b>provided</b> \(RI = 0.90\). Compute its Consistency Ratio \(CR\) (4 d.p.): <input data-key="d1"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- D2 -->
+<div class="card" data-k="d2">
+<h3>D2. Risk: Decision Trees, Backward Induction &amp; Value of Information (EVSI) <span class="badge focus">Exam focus</span> <span class="tag">High yield Q5</span></h3>
+
+<h4>1. The big picture</h4>
+<p>Under <b>risk</b>, the probabilities of future random states are <em>known</em>, and decisions happen in stages (e.g., &ldquo;first decide whether to pay for a market test, see the test result, then decide whether to launch&rdquo;). A <b>decision tree</b> lays out time from <b>left to right</b> using <b>squares \(\square\)</b> for choices you control and <b>circles \(\bigcirc\)</b> for chance events nature controls. You put the <b>net final payoff</b> (or final asset position) at every right-hand tip, then <b>fold backwards from right to left</b>: average at circles, maximize at squares!</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 185" width="680" height="185" role="img" aria-label="Two-stage decision tree showing decision square, chance circle, backward induction, and EVSI">
+  <!-- Root decision square -->
+  <rect x="22" y="78" width="24" height="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="34" y="94" fill="var(--accent)" font-size="11" font-weight="700" text-anchor="middle">D0</text>
+  <!-- Branch 1: Test (top) -->
+  <line x1="46" y1="84" x2="165" y2="45" stroke="var(--text)" stroke-width="1.8"/>
+  <text x="102" y="54" fill="var(--accent)" font-size="11" font-weight="700" text-anchor="middle">Test (−cost c)</text>
+  <!-- Chance circle C1 -->
+  <circle cx="179" cy="45" r="14" fill="var(--warning-soft)" stroke="var(--warning)" stroke-width="2"/>
+  <text x="179" y="49" fill="var(--warning)" font-size="10.5" font-weight="700" text-anchor="middle">C1</text>
+  <!-- Sub-branches from C1 -->
+  <line x1="193" y1="40" x2="310" y2="24" stroke="var(--text)" stroke-width="1.5"/>
+  <text x="252" y="25" fill="var(--muted)" font-size="10.5" text-anchor="middle">Pos (p)</text>
+  <rect x="310" y="13" width="22" height="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="321" y="28" fill="var(--accent)" font-size="10" font-weight="700" text-anchor="middle">D1</text>
+  <line x1="332" y1="24" x2="405" y2="24" stroke="var(--success)" stroke-width="1.6"/>
+  <text x="412" y="28" fill="var(--success)" font-size="11" font-weight="700">best EV | Pos</text>
+  <line x1="193" y1="50" x2="310" y2="66" stroke="var(--text)" stroke-width="1.5"/>
+  <text x="252" y="70" fill="var(--muted)" font-size="10.5" text-anchor="middle">Neg (1−p)</text>
+  <rect x="310" y="55" width="22" height="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="321" y="70" fill="var(--accent)" font-size="10" font-weight="700" text-anchor="middle">D2</text>
+  <line x1="332" y1="66" x2="405" y2="66" stroke="var(--success)" stroke-width="1.6"/>
+  <text x="412" y="70" fill="var(--success)" font-size="11" font-weight="700">best EV | Neg</text>
+  <!-- Branch 2: No Test (bottom) -->
+  <line x1="46" y1="96" x2="165" y2="138" stroke="var(--text)" stroke-width="1.8"/>
+  <text x="102" y="132" fill="var(--muted)" font-size="11" font-weight="700" text-anchor="middle">No Test</text>
+  <rect x="165" y="126" width="24" height="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="177" y="142" fill="var(--accent)" font-size="10" font-weight="700" text-anchor="middle">D3</text>
+  <line x1="189" y1="138" x2="310" y2="138" stroke="var(--muted)" stroke-width="1.6"/>
+  <text x="318" y="142" fill="var(--text)" font-size="11" font-weight="700">EVWOI (no test)</text>
+  <!-- Rule box -->
+  <rect x="498" y="14" width="170" height="156" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="512" y="36" fill="var(--text)" font-size="11.5" font-weight="700">Fold Back: R → L</text>
+  <text x="512" y="58" fill="var(--warning)" font-size="11">○ Event: Σ p_i · payoff_i</text>
+  <text x="512" y="78" fill="var(--accent)" font-size="11">□ Decision: max branch</text>
+  <text x="512" y="100" fill="var(--muted)" font-size="10.5">Mark chosen branch</text>
+  <text x="512" y="114" fill="var(--muted)" font-size="10.5">with // (double tick)</text>
+  <text x="512" y="138" fill="var(--success)" font-size="11" font-weight="700">EVSI = EVWSI − EVWOI</text>
+  <text x="512" y="155" fill="var(--muted)" font-size="10">(set test cost = 0 for EVWSI!)</text>
+</svg>
+<div class="cap"><b>Crucial exam checklist:</b> When asked for your <b>recommended strategy</b>, state the complete contingent plan (&ldquo;Do X; if Pos then Y; if Neg then Z&rdquo;) AND when asked for <b>possible actual profits/losses</b>, list ONLY the terminal leaves reachable by following your chosen branches!</div>
+</div>
+
+<h4>2. Base formulas (NOT on Appendix A!)</h4>
+<div class="formula is-base">
+<div class="fhead"><span>Expected Value &amp; Value of Sample Information (EVSI)</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+\text{Event node }\bigcirc:\quad &EV = \sum_i p_i \cdot (\text{branch value}_i), \qquad \text{Decision node }\square:\quad \max(\text{branch values}). \\
+\text{Value of test (max affordable fee):}\quad &\mathbf{EVSI = EVWSI - EVWOI}, \\
+&\text{where } EVWSI = \text{optimal } EV \text{ on the Test branch assuming the test is }\mathbf{COSTLESS}, \\
+&\text{and } EVWOI = \text{optimal } EV \text{ on the No-Test (original information) branch.}
+\end{aligned}\]
+</div>
+
+<div class="ex">
+<p><b>Worked example (Value of Information trap!):</b> Suppose a test costs \(\$20\text{k}\). With the test included, optimal Test-branch EV is \(\$125\text{k}\); No-Test branch EV is \(EVWOI = \$120\text{k}\). What is the <b>maximum</b> you can pay for the test?<br>
+Remove the \(\$20\text{k}\) test cost (if the optimal choices after Pos/Neg stay unchanged, add back \(\$20\text{k}\) to every Test leaf): \(EVWSI = 125 + 20 = \$145\text{k}\). Thus \(EVSI = 145 - 120 = \mathbf{\$25\text{k}}\) (NOT \(125 - 120 = \$5\text{k}\)!). Always double-check whether removing the test cost flips any inner decision node!</p>
+</div>
+
+<div class="pit"><b>Pitfalls:</b> (1) <b>Sunk costs in tips:</b> Every terminal leaf MUST subtract ALL costs incurred along the path from root to that leaf (e.g., agent fee even when negotiation fails, like in `three-questions` Q1!). (2) <b>EVWSI requires a COSTLESS test:</b> Do not subtract the test fee when computing EVWSI, or you will underestimate EVSI by the test fee!</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/part-3/decision-analysis-decision-tree.pdf#page=7" data-pages="decision-analysis-decision-tree:7,8,9,10,11,12,13,14,15,16">Decision Tree pp. 7&ndash;16 (conventions &amp; fold-back)</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-decision-tree.pdf#page=21" data-pages="decision-analysis-decision-tree:21,22,23,24,25,26,27,28,29,30,31">Chocola Multi-Stage Tree pp. 21&ndash;31</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-decision-tree.pdf#page=72" data-pages="decision-analysis-decision-tree:72,73,74,75,76,77">Value of Information (EVSI) pp. 72&ndash;77</a> &middot; <a class="cite" href="../../resources/part-3/three-questions.pdf#page=1" data-pages="three-questions:1,2,3">Q1 (JJ Ambassador) pp. 1&ndash;3</a> &middot; <a class="cite" href="../../resources/part-3/three-questions-solutions.pdf#page=1" data-pages="three-questions-solutions:1,2,3,4">Q1 Solution pp. 1&ndash;4</a></div>
+
+<div class="chk">
+  <div class="chk-row">If optimal expected profit with a <b>costless</b> market study is \(\$145\text{k}\) and optimal expected profit without the study is \(\$120\text{k}\), find the maximum amount (EVSI, in \(\$ \text{k}\)) the firm should pay for the study: <input data-key="d2"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- D3 -->
+<div class="card" data-k="d3">
+<h3>D3. Utility Theory: Von Neumann&ndash;Morgenstern, Certainty Equivalent &amp; Risk Premium <span class="badge focus">Exam focus</span> <span class="tag">Risk attitude</span></h3>
+
+<h4>1. The big picture</h4>
+<p>Expected dollar value (\(EV\)) fails when big losses hurt much more than big wins feel good (most people prefer a guaranteed \(\$10\text{k}\) over a 50/50 coin flip for \(\$30\text{k}\) or \(\$0\), even though \(EV = \$15\text{k} \gt \$10\text{k}\)). <b>Utility theory</b> maps every money payoff \(x\) to a personal satisfaction score \(u(x) \in [0, 1]\), then chooses the strategy with the highest <b>expected utility \(E[u(L)]\)</b>. Comparing the sure cash value you think a gamble is worth (<b>Certainty Equivalent, \(CE\)</b>) against its average payout (\(EV\)) gives your <b>Risk Premium \(RP = EV - CE\)</b>.</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 155" width="680" height="155" role="img" aria-label="Concave risk-averse utility curve showing CE less than EV and positive risk premium">
+  <line x1="55" y1="130" x2="320" y2="130" stroke="var(--text)" stroke-width="1.5"/>
+  <line x1="55" y1="130" x2="55" y2="18" stroke="var(--text)" stroke-width="1.5"/>
+  <text x="326" y="134" fill="var(--text)" font-size="11.5">x (payoff)</text>
+  <text x="48" y="13" fill="var(--text)" font-size="11.5">u(x)</text>
+  <!-- Concave curve -->
+  <path d="M 65 122 Q 120 35 305 24" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="242" y="20" fill="var(--accent)" font-size="11" font-weight="700">Concave = Risk-averse</text>
+  <!-- Chord between x1=85 and x2=285 -->
+  <line x1="85" y1="98" x2="285" y2="27" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="85" cy="98" r="3.5" fill="var(--text)"/>
+  <circle cx="285" cy="27" r="3.5" fill="var(--text)"/>
+  <!-- Midpoint EV at x=185, y=62.5 -->
+  <circle cx="185" cy="62.5" r="4" fill="var(--danger)"/>
+  <line x1="185" y1="62.5" x2="185" y2="130" stroke="var(--danger)" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <text x="185" y="144" fill="var(--danger)" font-size="11" font-weight="700" text-anchor="middle">EV(L)</text>
+  <!-- Horizontal from midpoint left to curve (CE around x=138, y=62.5) -->
+  <line x1="138" y1="62.5" x2="185" y2="62.5" stroke="var(--success)" stroke-width="2.2"/>
+  <circle cx="138" cy="62.5" r="4" fill="var(--success)"/>
+  <line x1="138" y1="62.5" x2="138" y2="130" stroke="var(--success)" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <text x="132" y="144" fill="var(--success)" font-size="11" font-weight="700" text-anchor="middle">CE(L)</text>
+  <text x="162" y="55" fill="var(--success)" font-size="10.5" font-weight="700" text-anchor="middle">RP &gt; 0</text>
+  <!-- Box on right -->
+  <rect x="372" y="18" width="292" height="122" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="386" y="40" fill="var(--text)" font-size="12" font-weight="700">Risk Attitude from RP(L) = EV(L) − CE(L)</text>
+  <text x="386" y="64" fill="var(--success)" font-size="11.5" font-weight="700">• RP &gt; 0 (CE &lt; EV): Risk-averse (concave u)</text>
+  <text x="386" y="88" fill="var(--accent)" font-size="11.5" font-weight="700">• RP = 0 (CE = EV): Risk-neutral (linear u)</text>
+  <text x="386" y="112" fill="var(--danger)" font-size="11.5" font-weight="700">• RP &lt; 0 (CE &gt; EV): Risk-seeking (convex u)</text>
+</svg>
+<div class="cap"><b>How to put utility into a decision tree:</b> Simply replace every terminal money payoff \(x\) with \(u(x)\) (keeping all probabilities identical!), then fold back exactly as before using expected utility \(E[u]\) instead of \(EV\).</div>
+</div>
+
+<h4>2. Base formulas (NOT on Appendix A!)</h4>
+<div class="formula is-base">
+<div class="fhead"><span>VNM Utility, Certainty Equivalent \(CE(L)\) &amp; Risk Premium \(RP(L)\)</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}
+\text{VNM scale:}\quad &u(\text{worst } x_0) = 0,\qquad u(\text{best } x_1) = 1,\qquad u(r_i) = q_i \text{ (indifference prob)}, \\
+\text{Expected utility:}\quad &E[u(L)] = \sum_{i=1}^n p_i\,u(r_i), \qquad u\big(CE(L)\big) = E[u(L)], \\
+\text{Risk premium:}\quad &RP(L) = EV(L) - CE(L) \quad \begin{cases} \gt 0 & \text{risk-averse}, \\ = 0 & \text{risk-neutral}, \\ \lt 0 & \text{risk-seeking}. \end{cases}
+\end{aligned}\]
+</div>
+
+<div class="ex">
+<p><b>Worked example:</b> Utility \(u(x) = \sqrt{x}\) (for wealth \(x \ge 0\)). Lottery \(L\) pays \(\$10,000\) (prob \(0.5\)) or \(\$2,500\) (prob \(0.5\)).<br>
+\(EV(L) = 0.5(10000) + 0.5(2500) = \$6,250\). Expected utility: \(E[u(L)] = 0.5\sqrt{10000} + 0.5\sqrt{2500} = 0.5(100) + 0.5(50) = 75\).<br>
+Certainty equivalent: \(\sqrt{CE(L)} = 75 \implies CE(L) = 75^2 = \$5,625\).<br>
+Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-averse</b> (willing to give up up to \(\$625\) of expected value to avoid the gamble!).</p>
+</div>
+
+<div class="pit"><b>Pitfall:</b> Notice the order in \(RP(L) = EV(L) - CE(L)\) (EV minus CE, NOT CE minus EV!). Remember: a <em>risk-averse</em> person accepts a sure amount <em>smaller</em> than EV (\(CE \lt EV\)), so \(EV - CE \gt 0\) is a positive &ldquo;insurance premium&rdquo; they are willing to pay!</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/part-3/decision-analysis-decision-tree.pdf#page=32" data-pages="decision-analysis-decision-tree:32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48">Utility Theory &amp; VNM pp. 32&ndash;48</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-decision-tree.pdf#page=51" data-pages="decision-analysis-decision-tree:51,52,53,54,55,56,57,58,59,60">CE, RP &amp; Risk Attitude pp. 51&ndash;60</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-decision-tree.pdf#page=61" data-pages="decision-analysis-decision-tree:61,62,63,64,65,66,67,68,69,70,71">Utility in Decision Tree pp. 61&ndash;71</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-summary.pdf#page=6" data-pages="decision-analysis-summary:6,7,8,9,10,11">Summary pp. 6&ndash;11</a></div>
+
+<div class="chk">
+  <div class="chk-row">A lottery \(L\) pays \(\$1600\) (prob \(0.5\)) or \(\$400\) (prob \(0.5\)). For a decision maker with \(u(x) = \sqrt{x}\), compute the Risk Premium \(RP(L)\) ($): <input data-key="d3"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- D4 -->
+<div class="card" data-k="d4">
+<h3>D4. Uncertainty: All Five Decision Criteria (Payoff vs Cost Tables!) <span class="badge focus">Exam focus</span> <span class="tag">Fast Q5 marks</span></h3>
+
+<h4>1. The big picture</h4>
+<p>Under <b>uncertainty</b>, you know the strategies \(D_i\) (rows), future states \(S_j\) (columns), and matrix entries \(g_{ij}\) (payoffs or costs), but the <b>probabilities of states \(S_j\) are completely unknown</b>. Five simple criteria capture five attitudes from pure pessimism to pure optimism. The <em>only</em> trap is forgetting to flip max/min when the table lists <b>COSTS</b> instead of <b>PAYOFFS</b>!</p>
+
+<h4>2. Complete 5-criteria comparison table (NOT on Appendix A!)</h4>
+<div class="formula is-base">
+<div class="fhead"><span>The 5 Uncertainty Criteria &mdash; Payoff vs Cost Polarity</span><span class="prov base">Memorize &middot; Base</span> <span class="prov qgiven">Matrix &amp; C_opt Provided in Q</span></div>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>Criterion</th><th>Payoff / Profit Matrix (higher = better)</th><th>Cost / Loss Matrix (lower = better)</th></tr></thead>
+<tbody>
+<tr><td><b>1. Pessimism</b></td><td><b>Maximin:</b> \(\max_i (\min_j g_{ij})\) (best of row minimums)</td><td><b>Minimax:</b> \(\min_i (\max_j g_{ij})\) (smallest of row maximums)</td></tr>
+<tr><td><b>2. Optimism</b></td><td><b>Maximax:</b> \(\max_i (\max_j g_{ij})\) (best of row maximums)</td><td><b>Minimin:</b> \(\min_i (\min_j g_{ij})\) (smallest of row minimums)</td></tr>
+<tr><td><b>3. Hurwicz</b> (\(C_{\text{opt}}\in[0,1]\))</td><td><b>Maximize</b> \(H_i = C_{\text{opt}}(\max_j g_{ij}) + (1-C_{\text{opt}})(\min_j g_{ij})\)</td><td><b>Minimize</b> \(H_i = C_{\text{opt}}(\min_j g_{ij}) + (1-C_{\text{opt}})(\max_j g_{ij})\)</td></tr>
+<tr><td><b>4. Regret (Savage)</b></td><td>Col best \(g_j^* = \max_i g_{ij}\), regret \(r_{ij} = |g_j^* - g_{ij}|\), then <b>Minimax</b> \(\min_i(\max_j r_{ij})\)</td><td>Col best \(g_j^* = \min_i g_{ij}\), regret \(r_{ij} = |g_j^* - g_{ij}|\), then <b>Minimax</b> \(\min_i(\max_j r_{ij})\)</td></tr>
+<tr><td><b>5. Laplace</b> (\(m\) states)</td><td>Equal prob \(1/m\): <b>Maximize</b> \(\frac{1}{m}\sum_j g_{ij}\)</td><td>Equal prob \(1/m\): <b>Minimize</b> \(\frac{1}{m}\sum_j g_{ij}\)</td></tr>
+</tbody>
+</table></div>
+</div>
+<p><b>Estimating \(C_{\text{opt}}\) (slides pp. 11&ndash;12):</b> If a decision maker is indifferent between gamble \(D_1\) (best \(B\), worst \(W\)) and sure payoff \(X\), equate their Hurwicz scores: \(C_{\text{opt}}\cdot B + (1 - C_{\text{opt}})\cdot W = X \implies C_{\text{opt}} = \frac{X - W}{B - W}\).</p>
+
+<div class="ex">
+<p><b>Worked example (Payoff table):</b> \(D_1 = [-20, 10, 50]\), \(D_2 = [0, 20, 30]\), \(D_3 = [10, 10, 10]\).</p>
+<p>&bull; <b>Maximin:</b> row mins \([-20, 0, \mathbf{10}] \implies \mathbf{D_3}\).<br>
+&bull; <b>Maximax:</b> row maxes \([\mathbf{50}, 30, 10] \implies \mathbf{D_1}\).<br>
+&bull; <b>Hurwicz (\(C_{\text{opt}} = 0.4\)):</b> \(H_1 = 0.4(50)+0.6(-20) = 8\), \(H_2 = 0.4(30)+0.6(0) = \mathbf{12}\), \(H_3 = 10 \implies \mathbf{D_2}\).<br>
+&bull; <b>Savage Regret:</b> Col maxes \(= [10, 20, 50]\). Regret rows: \(D_1=[30, 10, 0]\) (max \(30\)), \(D_2=[10, 0, 20]\) (max \(\mathbf{20}\)), \(D_3=[0, 10, 40]\) (max \(40\)). Minimax regret \(= 20 \implies \mathbf{D_2}\).<br>
+&bull; <b>Laplace:</b> row averages \([13.33,\ \mathbf{16.67},\ 10.00] \implies \mathbf{D_2}\).</p>
+</div>
+
+<div class="pit"><b>Pitfalls:</b> (1) In <b>Savage Regret</b>, column best \(g_j^*\) is found <b>down each column</b> (holding state \(S_j\) fixed!), NOT across rows. And regret is ALWAYS a loss, so you ALWAYS finish with <b>Minimax</b> (minimize the maximum row regret) regardless of whether the original table was payoffs or costs! (2) In <b>Hurwicz</b>, \(C_{\text{opt}}\) ALWAYS multiplies the <b>best</b> outcome in the row (max payoff OR min cost!).</div>
+
+<div class="refs"><b>References:</b> <a class="cite" href="../../resources/part-3/decision-analysis-uncertainty.pdf#page=2" data-pages="decision-analysis-uncertainty:2,3,4,5,6,7,8,9,10,11,12,13,14,15">Uncertainty Slides pp. 2&ndash;15 (all 5 criteria + estimating \(C_{\text{opt}}\))</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-summary.pdf#page=12" data-pages="decision-analysis-summary:12,13,14">Summary pp. 12&ndash;14</a></div>
+
+<div class="chk">
+  <div class="chk-row">In a <b>COST</b> table, strategy \(D_1\) has costs \([40,\ 100]\) across two states. For \(C_{\text{opt}} = 0.3\), compute the Hurwicz expected cost \(H_1\): <input data-key="d4"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
+
+<!-- EX5 CAPSTONE BRIDGE -->
+<div class="card exam-q" data-k="ex5">
+<div class="exam-banner"><b>Exam-Style Capstone Q5 &middot; Full Part 3 Decision Analysis (AHP + Decision Tree / EVSI + Savage Regret)</b><span class="badge exam">20-mark style</span></div>
+<p><b>Part A (AHP):</b> Choosing between Vendor 1 and Vendor 2 using 3 criteria \(C_1, C_2, C_3\) with pairwise matrix \[A = \begin{bmatrix}1&3&4\\1/3&1&2\\1/4&1/2&1\end{bmatrix}\] (<span class="prov qgiven">Provided: RI = 0.58</span>). Local priorities of [Vendor 1, Vendor 2] are \([0.75, 0.25]\) on \(C_1\), \([0.20, 0.80]\) on \(C_2\), and \([0.25, 0.75]\) on \(C_3\).<br>
+<b>Part B (Decision Tree &amp; EVSI):</b> A biotech firm can <b>Skip Trial</b> (Launch gives \(+\$10\text{M}\) with prob \(0.55\) or \(-\$8\text{M}\) with prob \(0.45\); Drop gives \(\$0\)) OR pay <b>\(\$0.8\text{M}\)</b> for a <b>Pilot Trial</b> (50% Positive, 50% Negative; if Positive, Launch succeeds with prob \(0.90\); if Negative, Launch succeeds with prob \(0.20\)).<br>
+<b>Part C (Uncertainty):</b> Payoff matrix (in \(\$ \text{k}\)): \(D_1 = [-15, 25, 45]\), \(D_2 = [5, 15, 35]\), \(D_3 = [12, 12, 18]\).</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> AHP Consistency Ratio \(CR\) of criteria matrix \(A\) (4 d.p.): <input data-key="ex5_cr"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> AHP composite priority of <b>Vendor 1</b> (4 d.p.): <input data-key="ex5_comp1"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> Decision Tree: maximum expected profit of the optimal strategy (in \(\$ \text{M}\), 2 d.p.): <input data-key="ex5_ev"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(d)</b> Decision Tree: EVSI &mdash; maximum affordable fee for the Pilot Trial (in \(\$ \text{M}\), 2 d.p.): <input data-key="ex5_evsi"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(e)</b> Uncertainty: Savage <b>minimax regret</b> value (in \(\$ \text{k}\)): <input data-key="ex5_reg"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution (attempt all 5 boxes first)</summary>
+<div class="sol-body">
+  <p><b>(a) AHP Consistency:</b> Col sums of \(A\): \([1.5833,\ 4.5,\ 7.0]\). Normalized row averages give \(w = [0.6232,\ 0.2395,\ 0.1373]^T\).<br>
+  \(Aw = [1.8909,\ 0.7218,\ 0.4128]^T\); divide by \(w \implies [3.0341,\ 3.0141,\ 3.0067]\); average \(\lambda_{\max} = 3.0183\).<br>
+  \(CI = \frac{3.0183 - 3}{2} = 0.0092\), \(CR = \frac{0.0092}{0.58} = \mathbf{0.0158 \le 0.10}\) (acceptable!).</p>
+  <p><b>(b) AHP Composite:</b> Vendor 1 \(= 0.75(0.6232) + 0.20(0.2395) + 0.25(0.1373) = \mathbf{0.5496}\) (Vendor 2 \(= 0.4504 \implies\) <b>Recommend Vendor 1</b>).</p>
+  <p><b>(c) Decision Tree:</b><br>
+  &bull; <em>Skip Trial:</em> Launch EV \(= 0.55(10) + 0.45(-8) = \$1.9\text{M}\) vs Drop \(\$0 \implies EVWOI = \$1.9\text{M}\).<br>
+  &bull; <em>Run Pilot Trial (cost \(\$0.8\text{M}\)):</em> After Pos, Launch \(= 0.9(9.2) + 0.1(-8.8) = \$7.4\text{M}\) vs Drop \(-\$0.8\text{M} \implies\) Launch (\(\$7.4\text{M}\)). After Neg, Launch \(= 0.2(9.2) + 0.8(-8.8) = -\$5.2\text{M}\) vs Drop \(-\$0.8\text{M} \implies\) Drop (\(-\$0.8\text{M}\)).<br>
+  Trial EV \(= 0.5(7.4) + 0.5(-0.8) = \mathbf{\$3.3\text{M}} \gt \$1.9\text{M}\). Strategy: run Pilot Trial; Launch if Positive, Drop if Negative. Possible actual profits: \(+\$9.2\text{M},\ -\$8.8\text{M},\ -\$0.8\text{M}\).</p>
+  <p><b>(d) EVSI:</b> Set trial cost \(= 0\): Pos \(\to 0.9(10)+0.1(-8) = \$8.2\text{M}\); Neg \(\to\) Drop \(\$0\). Thus \(EVWSI = 0.5(8.2) + 0.5(0) = \$4.1\text{M}\), so \(EVSI = 4.1 - 1.9 = \mathbf{\$2.2\text{M}}\).</p>
+  <p><b>(e) Savage Regret:</b> Column maxes \(= [12,\ 25,\ 45]\). Regret rows: \(D_1 = [27, 0, 0]\) (max \(27\)), \(D_2 = [7, 10, 10]\) (max \(\mathbf{10}\)), \(D_3 = [0, 13, 27]\) (max \(27\)). Minimax regret \(= \mathbf{10}\) (select \(D_2\)).</p>
+</div>
+</details>
+</div>
+
+<p class="sub" style="font-size:.86rem;margin-top:28px">Unofficial study aid. Formulas follow the cited EE6204 slides and official Exam Appendix A; every key is independently recomputed by <code>final-check.py</code>.</p>
+</main>
+</div>
+
+<dialog id="srcDlg"><div class="row" style="justify-content:space-between;position:sticky;top:-14px;background:var(--surface);padding:6px 0;z-index:2;border-bottom:1px solid var(--border)"><b id="srcTitle"></b><span><a id="srcOpen" target="_blank">Open PDF</a> <button class="btn" id="srcClose">Close</button></span></div><div id="srcImgs"></div></dialog>
+
+<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l3": 6.0, "l3b": -2.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "q1": 0.5, "q1b": 1.0, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0}</script>
+<script>
+(function () {
+  var KEY = 'ee6204-final-primer-v1';
+  var KEYS = JSON.parse(document.getElementById('keys').textContent);
+  var WRONG_HINTS = {
+    'l1:degenerate BFS': 'Degeneracy is a BASIC variable with RHS = 0; here x3 is nonbasic with reduced cost 0.',
+    'l1:unbounded objective': 'Unboundedness requires a NEGATIVE reduced cost with all column entries <= 0.',
+    'l1:infeasible LP': 'Infeasibility means an artificial variable stays positive after Phase I.',
+    'l4:branch further': 'Since LP relaxation 19.8 <= incumbent 20, no integer descendant can ever beat 20.',
+    'l4:round down': 'Rounding fractional solutions is never valid in B&B; prune because 19.8 <= 20.',
+    'n1b:strict local min': 'Positive definite needs A1 > 0 AND A2 > 0; here A1 = -4 < 0.',
+    'n1b:saddle point': 'A 2x2 saddle has det(H) = A2 < 0; here A1 = -4 < 0 and A2 = +8 > 0 (alternating -> negative definite).'
+  };
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+  function parseNum(s) {
+    s = (s || '').trim();
+    var m = s.match(/^(-?[\d.]+)\s*\/\s*(-?[\d.]+)$/);
+    if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+    return parseFloat(s);
+  }
+
+  var checks = [];
+  document.querySelectorAll('.card[data-k]').forEach(function (card) {
+    card.querySelectorAll('.chk-row button').forEach(function (btn) {
+      var field = btn.previousElementSibling;
+      var fb = btn.nextElementSibling;
+      var id = field.dataset.key;
+      var ans = KEYS[id];
+      var isSelect = field.tagName === 'SELECT';
+      function evalAns() {
+        if (isSelect) return field.value === ans;
+        var v = parseNum(field.value);
+        return isFinite(v) && Math.abs(v - ans) <= Math.max(0.0015, Math.abs(ans) * 0.0025);
+      }
+      function show(good) {
+        if (good) {
+          fb.textContent = '\u2713 correct';
+          fb.style.color = 'var(--success)';
+        } else {
+          var hint = isSelect && WRONG_HINTS[id + ':' + field.value];
+          fb.textContent = hint ? ('\u2717 ' + hint) : '\u2717 not yet \u2014 recheck the steps above';
+          fb.style.color = 'var(--danger)';
+        }
+      }
+      checks.push({ id: id, card: card });
+      if (st[id]) { field.value = st[id].v; show(st[id].ok); }
+      function run() {
+        var g = evalAns();
+        st[id] = { v: field.value, ok: g };
+        save(); show(g); refresh();
+      }
+      btn.addEventListener('click', run);
+      if (!isSelect) field.addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
+    });
+  });
+
+  var toc = document.getElementById('toc-links');
+  var secs = Array.prototype.map.call(document.querySelectorAll('main h2[id]'), function (h) {
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.innerHTML = '<span>' + h.firstChild.textContent.trim() + '</span><span class="sc"></span>';
+    toc.appendChild(a);
+    var cards = [];
+    var n = h.nextElementSibling;
+    while (n && n.tagName !== 'H2') {
+      if (n.matches('.card[data-k]')) cards.push(n);
+      n = n.nextElementSibling;
+    }
+    return { a: a, cards: cards };
+  });
+
+  function refresh() {
+    var tot = 0, ok = 0;
+    secs.forEach(function (s) {
+      var t = 0, o = 0;
+      checks.forEach(function (c) {
+        if (s.cards.indexOf(c.card) >= 0) { t++; if (st[c.id] && st[c.id].ok) o++; }
+      });
+      var sc = s.a.querySelector('.sc');
+      sc.textContent = o + '/' + t;
+      sc.classList.toggle('ok', t > 0 && o === t);
+      tot += t; ok += o;
+    });
+    document.querySelectorAll('.card[data-k]').forEach(function (card) {
+      var mine = checks.filter(function (c) { return c.card === card; });
+      card.classList.toggle('done', mine.length > 0 && mine.every(function (c) { return st[c.id] && st[c.id].ok; }));
+    });
+    document.getElementById('score').textContent = ok;
+    document.getElementById('total').textContent = tot;
+  }
+  refresh();
+
+  document.getElementById('reset').onclick = function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  };
+  var root = document.documentElement;
+  try { var th = localStorage.getItem('ee6204-theme'); if (th) root.dataset.theme = th; } catch (e) {}
+  document.getElementById('theme').onclick = function () {
+    var n = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = n;
+    try { localStorage.setItem('ee6204-theme', n); } catch (e) {}
+  };
+
+  var dlg = document.getElementById('srcDlg');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-pages]');
+    if (!a) return;
+    e.preventDefault();
+    var parts = a.dataset.pages.split(':'), box = document.getElementById('srcImgs');
+    box.innerHTML = '';
+    parts[1].split(',').forEach(function (p) {
+      var img = document.createElement('img');
+      img.loading = 'lazy';
+      img.alt = parts[0] + ' page ' + p;
+      img.src = 'final-pages/' + parts[0] + '-p' + ('00' + p).slice(-3) + '.jpg';
+      box.appendChild(img);
+    });
+    var t = a.cloneNode(true);
+    t.querySelectorAll('.katex-mathml').forEach(function (m) { m.remove(); });
+    document.getElementById('srcTitle').textContent = t.textContent;
+    document.getElementById('srcOpen').href = a.getAttribute('href');
+    dlg.showModal();
+  });
+  document.getElementById('srcClose').onclick = function () { dlg.close(); };
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>

@@ -1,17 +1,16 @@
 # EE-6204 status
 
-Systems Analysis.  Part 1: LP / NLP (Prof. Su Rong).  Part 2: random processes, Markov chains, queueing.  Part 3: decision analysis (AHP).  History and settled quiz details: `LOG.md`.  Paths are relative to `EE-6204/`.
+Systems Analysis.  Part 1: LP / NLP (Prof. Su Rong).  Part 2: random processes, Markov chains, queueing.  Part 3: decision analysis (AHP, decision trees, uncertainty).  History and settled quiz details: `LOG.md`.  Paths are relative to `EE-6204/`.
 
 ## Now
 
-- **Next assessment: final exam, 60 %** (official Welcome announcement: Quiz 1 16 %, Quiz 2 16 %, Assignment 8 %, Exam 60 %).  Date, venue and format are **not recorded locally**; read NTULearn / the exam timetable first.  Quizzes 1 and 2 are over (Quiz 2 was 23 Oct 2026).
-- Lecturer remarks already on file that bound the final: the Hungarian / assignment method is tested in neither Quiz 1 nor the final; branch and bound is "final-exam material" (Week 3 transcript, unofficial wording).
+- **Next assessment: final exam, 60 %** (official Welcome announcement: Quiz 1 16 %, Quiz 2 16 %, Assignment 8 %, Exam 60 %).  Date, venue and 26S1 official rules are **not posted on NTULearn yet**; historical paper shape (unofficial, AY2015–2023) is 3 h, closed book, 5 compulsory × 20 marks, with Appendix A (`resources/part-2/exam-appendix.pdf`) provided for queues and AHP $RI$ provided in the question.  See `quizzes/final/final-intel.md`.
+- **Current protocol step:** Step 1 (`quizzes/final/final-primer.html`) complete.  **Next:** Step 2 (`final-mock-a-guided.html`) or Step 3 (cold full-length Mock B).
+- Lecturer scope bounds on file (transcripts, unofficial wording): Hungarian / assignment method out; Newton's method out (Week 4); branch and bound is final-exam material (Week 3); Prof. Su Rong flagged conceptual/verification KKT questions for Part 1B (Week 4), while historical Q2 papers test full Lagrange/KKT derivation.
 - Open loops:
-  1. Part 2 is not in either LaTeX note; it exists only in `notes/quiz2-prep-learning.html`.
-  2. Quiz 2 mock result (9/25: DTMC inventory, CTMC and all queue items weak) was drilled in `quizzes/quiz-2-followup.html` but never folded into the notes.
-  3. Part 3 (decision analysis): slides, summary, three sample questions + solutions and Weeks 11–13 transcripts are now local (`resources/part-3/`), but there is no note and no study page yet.
-  4. Week 4 (NLP / KKT) and Weeks 9–13 transcripts are unmined.  The 26S1 Week 13 transcript is a single line of noise; use the 25S2 Week 13 recording the lecturer re-posted in its place.
-  5. No final-exam intel file yet (`quizzes/final-intel.md` does not exist).
+  1. Part 2 and Part 3 are not yet in either LaTeX note (`notes/beginner-notes.tex`, `notes/notes.tex`); both are covered in `quizzes/final/final-primer.html` (and Part 2 in `notes/quiz2-prep-learning.html`).
+  2. Carried-forward mock weaknesses to drill in final mocks: LP sensitivity (blank in Quiz 1 Mock 2), DTMC inventory, CTMC rate balance, all queueing models (9/25 in Quiz 2 Mock), plus newly taught Part 3.
+  3. Build `quizzes/final/final-mock-a-guided.html` and cold Mock B next.
 
 ## Notes
 
@@ -24,43 +23,43 @@ Systems Analysis.  Part 1: LP / NLP (Prof. Su Rong).  Part 2: random processes, 
 
 | Source (`resources/`) | Pages | Covered in | Qualifier |
 |---|---|---|---|
-| `lecture-01-04-linear-and-nonlinear-programming.pdf` | 1–141 | beginner §1–9; review §1–6 | Tableaux summarised selectively. |
+| `lecture-01-04-linear-and-nonlinear-programming.pdf` | 1–141 | beginner §1–9; review §1–6; `quizzes/final/final-primer.html` | Tableaux summarised selectively; primer cites slide ranges with pop-ups. |
 | `introduction-to-linear-programming.pdf` | 1–43 | beginner §1–4; review §1–2 | |
-| `EE6204_Exercises-part1.pdf` (keep this filename: it is an iCloud sync target) | 5 pp. | both notes, Appendix A; `notes/exercises-part1-mock.html` | Q3 tree and Q4–Q5 solutions are completed in the notes, blank in the source. |
-| `week-01…03-transcript.txt` (cleaned) | Weeks 1–3 | both notes | Week 3 = exercise class. |
-| `transcripts-raw/week-01…13-transcript.txt` | Weeks 1–13 | Weeks 5–8 mined for Quiz 2 intel only | Week 4 = NLP/KKT, 9–13 unmined.  Week 13 (26S1) is 80 bytes of noise. Machine transcripts. |
-| `transcripts-raw/week-13-25s2-transcript.txt` | 25S2 Week 13 | not covered | Last semester's recording, re-posted in the 26S1 gallery: finishes decision under uncertainty, then works the three sample questions. |
-| `part-3/decision-analysis-ahp.pdf` | 43 pp. | not covered | AHP; the assignment (`../assignments/`) tests this. |
-| `part-3/decision-analysis-decision-tree.pdf`, `part-3/decision-tree-handwritten-notes.pdf` | 77, 9 pp. | not covered | |
-| `part-3/decision-analysis-uncertainty.pdf` | 15 pp. | not covered | |
-| `part-3/decision-analysis-summary.pdf` | 14 pp. | not covered | Lecturer's summary. |
-| `part-3/three-questions.pdf`, `part-3/three-questions-solutions.pdf` | 11, 13 pp. | not covered | Lecturer's sample questions with worked solutions. |
-| `part-2/lecture-00-probability-preliminaries.pdf` | 115 pp. | `notes/quiz2-prep-learning.html` (pp. 98–110 only) | No LaTeX. |
-| `part-2/lecture-01-random-processes.pdf` | 72 pp. | `notes/quiz2-prep-learning.html` Modules 1–7 | Quiz depth; image-only pages not transcribed.  No LaTeX. |
-| `part-2/lecture-02-queuing-models.pdf` | 33 pp. | `notes/quiz2-prep-learning.html` Module 8 | pp. 29–31 (generating functions) not reproduced.  No LaTeX. |
-| `part-2/exam-appendix.pdf` | 2 pp. | summarised in `quizzes/quiz-2-intel.md` | Formula sheet given in Quiz 2: M/M/1, M/M/1/N, M/M/m, Mᵇ/M/1. |
-| `part-2/two-questions-random-process-queue.pdf`, `part-2/exercises-solution.pdf` | 7, 1 pp. | worked in `notes/quiz2-prep-learning.html` | Lecturer's sample questions. |
-| `part-2/main-points-lecture-{1,2,3}.pdf`, `part-2/queue-summary.pdf`, handwritten and additional notes in `part-2/` | — | consistent with the HTML page | `part-2/dtmc-ctmc-notation-comparison.pdf` (18 pp.) not read in detail. |
+| `EE6204_Exercises-part1.pdf` (keep this filename: iCloud sync target) | 5 pp. | both notes, Appendix A; `notes/exercises-part1-mock.html`; `quizzes/final/final-primer.html` (pp. 1–3) | Q3 B&B tree and Q4–Q5 completed in notes. |
+| `week-01…03-transcript.txt` (cleaned) | Weeks 1–3 | both notes; `quizzes/final/final-intel.md` | Week 3 = exercise class. |
+| `transcripts-raw/week-01…13-transcript.txt` & `week-13-25s2-transcript.txt` | Weeks 1–13 + 25S2 Wk 13 | Mined for Quiz 2 & Final intel (`quizzes/final/final-intel.md`) | Machine transcripts; 26S1 Wk 13 is noise (use 25S2 Wk 13). Not yet folded into LaTeX. |
+| `part-2/lecture-00-probability-preliminaries.pdf` | 115 pp. | `notes/quiz2-prep-learning.html` & `quizzes/final/final-primer.html` (PDF pp. 103–110) | Poisson r.v. only; no LaTeX. |
+| `part-2/lecture-01-random-processes.pdf` | 72 pp. | `notes/quiz2-prep-learning.html`; `quizzes/final/final-primer.html` (Q3–Q4) | No LaTeX. |
+| `part-2/lecture-02-queuing-models.pdf` | 33 pp. | `notes/quiz2-prep-learning.html`; `quizzes/final/final-primer.html` (Q4) | Generating-function proof omitted; no LaTeX. |
+| `part-2/exam-appendix.pdf` | 2 pp. | `quizzes/quiz-2-intel.md`; `quizzes/final/final-intel.md` & `final-primer.html` | Official Appendix A: M/M/1, M/M/1/N, M/M/m, Mᵇ/M/1. |
+| `part-2/two-questions-random-process-queue.pdf`, `part-2/exercises-solution.pdf` | 7, 1 pp. | `notes/quiz2-prep-learning.html`; `quizzes/final/final-primer.html` | Lecturer's sample questions. |
+| `part-2/main-points-lecture-{1,2,3}.pdf`, `part-2/queue-summary.pdf`, additional/handwritten notes | — | consistent with HTML pages | `dtmc-ctmc-notation-comparison.pdf` (18 pp.) not read in detail. |
+| `part-3/decision-analysis-ahp.pdf` | 43 pp. | `quizzes/final/final-primer.html` (D1, EX5) | No LaTeX. |
+| `part-3/decision-analysis-decision-tree.pdf`, `decision-tree-handwritten-notes.pdf` | 77, 9 pp. | `quizzes/final/final-primer.html` (D2–D3, EX5) | No LaTeX. |
+| `part-3/decision-analysis-uncertainty.pdf` | 15 pp. | `quizzes/final/final-primer.html` (D4, EX5) | No LaTeX. |
+| `part-3/decision-analysis-summary.pdf` | 14 pp. | `quizzes/final/final-primer.html` (Q5) | Lecturer's summary. |
+| `part-3/three-questions.pdf`, `three-questions-solutions.pdf` | 11, 13 pp. | `quizzes/final/final-primer.html` (R3, D1, D2 citations) | Lecturer's sample questions with worked solutions. |
 | `../assignments/decision-analysis-ahp-assignment.pdf` | 1–8 | not covered | Question paper only, no key. |
-| `public-archive-2026-08-24/` | about 110 files | not covered | Unofficial student material; index in its `README.md`. |
+| `public-archive-2026-08-24/` | ~110 files | Mined for historical exam shape (`quizzes/final/final-intel.md`) | Unofficial student archive; keys not adopted. |
 
 ## Study pages
 
 Open from `index.html`.  All are unofficial practice.
 
+- `quizzes/final/final-primer.html` – Step 1 self-taught final primer (Q1–Q5, 16 full-depth cards + 5 exam-style bridge questions, formula provision badges, 43 checks, 339 pop-up pages); checker `quizzes/final/final-check.py`.
 - `notes/quiz1-prep-learning.html` – LP / simplex / sensitivity course, 10 modules, pivot walker.
 - `notes/exercises-part1-mock.html` – the five Week 3 exercise problems as a marked mock.
 - `notes/quiz2-prep-learning.html` – Part 2 course, 10 modules, 47 checks, steady-state solver, queue calculator; page images `notes/quiz2-pages/`.
 - `quizzes/quiz-1-mcq-practice.html` / `.md` – 18-item MCQ mock in the official Quiz 1 format.
 - `quizzes/quiz-1-prediction.html` / `.md` – free-response method drill (not the real format).
-- `assessment/quiz.html` – second 27-item MCQ mock built with the `course-assessment` skill; its bank, key and weakness log are beside it.  Frozen; do not add new work here.
+- `assessment/quiz.html` – second 27-item MCQ mock (`course-assessment` skill).  Frozen; do not add new work here.
 - `quizzes/quiz-2-prediction.html` / `.md` – 25-box mock in the official Quiz 2 format; checker `quiz-2-prediction-check.py`.
 - `quizzes/quiz-2-followup.html` – 20-box drill on the mock's misses.
 - `quizzes/quiz-2-flashcards.html` – 41 cards; not checked page by page against the PDFs.
-- Intel: `quizzes/quiz-1-intel.md`, `quiz-2-intel.md`, `quiz-1-official-announcement.pdf`.
+- Intel: `quizzes/quiz-1-intel.md`, `quizzes/quiz-2-intel.md`, `quizzes/final/final-intel.md`, `quizzes/quiz-1-official-announcement.pdf`.
 
 ## Unresolved
 
-- Final-exam date, format and scope (see Now).
-- Four pages carry uncommitted local edits from 2026-10-15 that swap `../resources/`, `../notes/`, `../quizzes/` links for `resources-link/`, `notes-link/`, `quizzes-link/`, folders that do not exist, so those links are broken in the working copy: `notes/exercises-part1-mock.html`, `notes/quiz1-prep-learning.html`, `quizzes/quiz-1-mcq-practice.html`, `quizzes/quiz-1-prediction.html`.  The committed versions are correct.  Waiting for the learner to say revert (`git restore <file>`) or keep.
+- Final-exam date, venue, and official 26S1 announcement (not yet posted on NTULearn).
+- Four pages carry uncommitted local edits from 2026-10-15 that swap `../resources/`, `../notes/`, `../quizzes/` links for nonexistent `*-link/` folders: `notes/exercises-part1-mock.html`, `notes/quiz1-prep-learning.html`, `quizzes/quiz-1-mcq-practice.html`, `quizzes/quiz-1-prediction.html`.  Waiting for the learner to say revert or keep (also blocks flat-to-folder migration of `quiz-1-*` / `quiz-2-*`).
 - `notes/quiz2-prep-learning.html`: one long inline formula overflows at phone width.
