@@ -419,7 +419,9 @@ Within \(b_1 \in [5, 30]\), each extra unit of resource 1 adds \(y_1 = \tfrac{7}
 <div class="refs"><b>References:</b> <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=41" data-pages="lecture-01-04-linear-and-nonlinear-programming:41,42,43,44,45,46,47">Lec 2 pp. 41&ndash;47 (duality &amp; complementary slackness)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=48" data-pages="lecture-01-04-linear-and-nonlinear-programming:48,49,50,51,52,53,54,55,56,57,58">Lec 2 pp. 48&ndash;58 (LP sensitivity via \(S, y^T\))</a></div>
 
 <div class="chk">
-  <div class="chk-row">Using the L1/L2 LP (\[S = \tfrac{1}{5}\begin{bmatrix}-1&2\\3&-1\end{bmatrix}\], \(X_B^*=[4,3]^T\), \(y^T=[\tfrac{7}{5},\tfrac{6}{5}]\)): if \(b_2\) changes from \(15\) to \(15+\Delta\), find the <b>maximum allowable increase</b> \(\Delta_{\max}\): <input data-key="l2"> <button class="btn">check</button><span class="fb"></span></div>
+  <div style="margin-bottom:8px"><b>Self-check setup:</b> \(\max z = 5x_1+4x_2\) s.t. \(x_1+2x_2 \le 10,\ 3x_1+x_2 \le 15\) (so \(B_{\text{RHS}} = \begin{bmatrix}10\\15\end{bmatrix}\)), with optimal \(X_B^* = [4, 3]^T\), \(z^* = 32\), \(y^T = [\tfrac{7}{5}, \tfrac{6}{5}]\), and:
+  \[S = \frac{1}{5}\begin{bmatrix}-1&2\\3&-1\end{bmatrix}.\]</div>
+  <div class="chk-row">If \(b_2\) changes from \(15\) to \(15+\Delta\) (keeping \(b_1 = 10\)), find the <b>maximum allowable increase</b> \(\Delta_{\max}\): <input data-key="l2"> <button class="btn">check</button><span class="fb"></span></div>
   <div class="chk-row">Find the new optimal objective \(z^*\) when \(b_2\) increases from \(15\) to \(20\) (\(\Delta = +5\)): <input data-key="l2b"> <button class="btn">check</button><span class="fb"></span></div>
 </div>
 </div>
