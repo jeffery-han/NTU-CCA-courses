@@ -294,6 +294,11 @@ $$G_{ZAS}=\frac{(T-1+a)z+(1-a-aT)}{(z-1)(z-a)}.$$
 <li>Step \(R=\frac1{1-z^{-1}}\): the \((1-z^{-1})\) cancels, \(e=\frac1{1+K_p}\) with \(K_p=\lim CG\). No extra \((1-z^{-1})\).</li>
 <li>Ramp \(R=\frac{Tz^{-1}}{(1-z^{-1})^2}\): one \((1-z^{-1})\) is left, \(e=\lim\frac{T}{(1-z^{-1})(1+CG)}=\frac{T}{\lim(1-z^{-1})CG}\). The "1" term is multiplied by \((1-z^{-1})\to0\) too, so it drops out. So \(K_v=\frac1T\lim(1-z^{-1})CG\).</li>
 </ul>
+<details class="hint"><summary>Same answers by direct FVT (no "type" shortcut)</summary>
+<p>Clear the fractions so that \(z=1\) never gives \(\infty/\infty\): \(\frac{1}{1+G}=\frac{(z-1)(z-0.6)}{(z-1)(z-0.6)+0.4(z+0.5)}\). The denominator is the closed-loop characteristic polynomial from the Jury part. The FVT needs that loop to be stable, and \(K=1\) is inside \(0\lt K\lt2\).</p>
+<p><b>Step</b>, \((1-z^{-1})R=1\): \(e=\lim\frac{(z-1)(z-0.6)}{(z-1)(z-0.6)+0.4(z+0.5)}=\frac{0}{0.6}=0\). The plant's \((z-1)\) lands in the numerator, and that is exactly what "type 1" means.</p>
+<p><b>Ramp</b>, \(R=\frac{Tz}{(z-1)^2}\), so \((1-z^{-1})R=\frac{T}{z-1}\): \(e=\lim\frac{T(z-0.6)}{(z-1)(z-0.6)+0.4(z+0.5)}=\frac{0.1(0.4)}{0.6}=0.0667=\frac1{K_v}\) ✓.</p>
+</details>
 <div class="step" data-k="s4_pick">
   <p><b>Check 9.1.</b> \(K_p\) is
   <select data-fb='{"b":"That extra (1 − z⁻¹) belongs to K_v. For the step, R’s 1/(1 − z⁻¹) has already used it up."}'><option value="">pick</option><option value="a">lim CG(z)</option><option value="b">lim (1 − z⁻¹)CG(z)</option></select></p>
