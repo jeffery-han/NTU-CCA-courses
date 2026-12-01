@@ -398,6 +398,36 @@ y^T &= C_B^T S, \\
 z_{\text{new}}^* &= y^T B_c.
 \end{aligned}\]
 </div>
+<div class="why">
+<p style="margin-top:0"><b>Derive from scratch (from the LP question to every block of the final tableau):</b></p>
+<ol class="steps" style="margin-bottom:0">
+  <li><b>Step 1 &mdash; Read the matrices from the LP question:</b> Write the standard max LP with slack vector \(X_s\) (and subscript \(c\) for any changed parameters):
+  \[\max z = C_c^{*T} X^* \qquad \text{s.t.} \qquad A_c^* X^* + I X_s = B_c, \quad X^*, X_s \ge 0.\]
+  Pack this into the <b>initial tableau</b> (top \(m\) rows = constraints, bottom row = \(z - C_c^{*T} X^* = 0\)):
+  \[\left[\begin{array}{cc|c} A_c^* & I & B_c \\ \hline -C_c^{*T} & 0^T & 0 \end{array}\right].\]
+  Once simplex reaches the optimal basis \(X_B\) (the \(m\) basic variables), pull out two objects from the original problem:
+  <b>\(B\)</b> (\(m\times m\)) = the \(m\) columns of \([A^*\ I]\) belonging to \(X_B\), and <b>\(C_B\)</b> (\(m\times 1\)) = their objective coefficients (with \(0\) for any basic slack).</li>
+  <li><b>Step 2 &mdash; Derive the constraint rows (\(S A_c^*\), \(S\), and \(X_B^{\text{new}} = S B_c\)):</b> Every simplex pivot is an elementary row operation on the constraint rows, so the whole chain of pivots simply left-multiplies the initial constraint block by one \(m\times m\) matrix \(S\). At optimality, the basic columns \(B\) must become the identity matrix \(I\):
+  \[S B = I \implies S = B^{-1}.\]
+  Multiply every block of the initial constraint row from Step 1 on the left by \(S\):
+  \[\begin{aligned}
+  \text{Original-variable block:} &\quad S \cdot A_c^* = S A_c^*, \\
+  \text{Slack block:} &\quad S \cdot I = S \quad (\text{why } S = B^{-1} \text{ sits under the slacks}), \\
+  \text{RHS block:} &\quad S \cdot B_c = S B_c.
+  \end{aligned}\]
+  Setting all nonbasic variables to \(0\) leaves \(I X_B^{\text{new}} = S B_c\), which gives the new basic solution:
+  \[X_B^{\text{new}} = S B_c.\]</li>
+  <li><b>Step 3 &mdash; Derive the bottom \(z\)-row (\(y^T\), reduced costs, and \(z_{\text{new}}^*\)):</b> At optimality, every basic variable \(X_B\) must have coefficient \(0\) in the \(z\)-row. In the initial \(z\)-row from Step 1, the \(X_B\) entries are \(-C_B^T\), while the final constraint rows have \(I\) in those same \(X_B\) columns. Adding \(C_B^T\) times the final constraint rows zeros them out (\(-C_B^T + C_B^T I = 0^T\)). Applying that exact same row operation (\(\text{initial } z\text{-row} + C_B^T \times \text{final constraint rows}\)) to every block gives:
+  \[\begin{aligned}
+  \text{Slack block (shadow prices):} &\quad 0^T + C_B^T (S) = C_B^T S \;\equiv\; y^T, \\
+  \text{Original-variable block (reduced costs):} &\quad -C_c^{*T} + C_B^T (S A_c^*) = (C_B^T S) A_c^* - C_c^{*T} = y^T A_c^* - C_c^{*T}, \\
+  \text{Single variable } x_j\text{:} &\quad y^T A_{c,j}^* - c_{c,j}, \\
+  \text{RHS (new optimal } z_{\text{new}}^*\text{):} &\quad 0 + C_B^T (S B_c) = C_B^T X_B^{\text{new}} = (C_B^T S) B_c = y^T B_c.
+  \end{aligned}\]
+  Equivalently, substituting \(X_B^{\text{new}} = S B_c\) directly into the objective \(z^* = C_B^T X_B^*\) gives the same chain:
+  \[z_{\text{new}}^* = C_B^T X_B^{\text{new}} = C_B^T (S B_c) = (C_B^T S) B_c = y^T B_c.\]</li>
+</ol>
+</div>
 <ol class="steps">
   <li><b>Change in RHS (\(B \to B_c = B + \Delta B\)):</b> The bottom row does <em>not</em> change, so optimality holds automatically as long as <b>feasibility</b> holds: require every component of \(X_B^{\text{new}} = S B_c \ge 0\). Inside that range, \(\Delta z^* = y^T \Delta B\) (shadow price &times; change).</li>
   <li><b>Change in a nonbasic variable \(x_j\) (\(c_j\) or column \(A_j\)):</b> Neither \(S\) nor \(y^T\) changes! Simply compute its new reduced cost \(y^T A_{c,j} - c_{c,j}\). If \(\ge 0\), the old optimum stands; if \(\lt 0\), replace column \(j\) with \(S A_{c,j}\) and pivot \(x_j\) in. (This also prices a brand-new product!)</li>
