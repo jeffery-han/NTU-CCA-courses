@@ -5,7 +5,7 @@ Computer Control Systems.  Three teaching blocks: C. Wen Ch 1–4 (Weeks 1–4),
 ## Now
 
 - **Next assessment: final exam, Tue 1 Dec 2026** (date from the learner; time, venue and calculator rule not verified).  Format: 3 h, four questions × 25 marks, 60 % (Wen Weeks 1–2, Lee Week 5 transcripts).  Slots, unofficial (2022–23 walkthroughs): Q1 Wen Ch 1–3, Q2 Wen Ch 4–6, Q3 Lee Lect 1–3, Q4 Lee Lect 3–5.  Evidence and conventions: `quizzes/final/final-intel.md`.
-- Prep (`final-intel.md` protocol): primer part by part, each part closed by its exam-style exercise E1–E4 (25 marks, 45 min, graded in chat; move on at ≥ 20/25, no blank part).  E1 sat 28 Nov: 16.5/25.  R1′ 29 Nov: E1-1 closed.  E2 sat 29 Nov: 20.0/25.  E3 sat 30 Nov: 13.5/25 (`final-primer-e3-attempt-2026-11-30-marked.md`; 2×2 inverse and continuous A used for a discrete step).  E4 skipped (1 Dec).  **Next: work `quizzes/final/final-relearn-e1-e3.html` (retries R2–R7 for every open E1–E3 mistake), then Mock B cold (3 h).**
+- Prep (`final-intel.md` protocol): E1 16.5, E2 20.0, E3 13.5/25; E4 skipped.  **Mock B sat 1 Dec: 40/100** (`quizzes/final/final-mock-b-attempt-2026-12-01-marked.md`; Q4 and Q3(c)–(d) unreached, Q1(d) ZOH blank).  **Next: `quizzes/final/final-sprint.html` (Q4 via E4 first, then Q3 Φ/Θ, ZOH, deadbeat U), then the exam.**
 - Open loops:
   1. No official past paper is local: download EE6203 papers from the NTU Library into `tests/` (git-ignored) for the last protocol step.
   2. NTULearn not synced since 27 Oct (no browser on 27 Nov): check for a final-exam announcement.
@@ -43,6 +43,7 @@ Open from `index.html`.  All are unofficial practice.
 
 - `quizzes/final/final-primer.html` – light final primer, 14 cards over the four slots, 21 checks, slide pop-ups from `quizzes/final/final-pages/`, plus one answer-free exam-style exercise per part (E1–E4, key `final-primer-exercises.md`); checker `final-check.py`.
 - `quizzes/final/final-relearn-e1-e3.html` – relearn page from the marked E1–E3: one section per open mistake (E1-2…E3-4, C1), rule, retries R2–R7 with checks; checker `final-relearn-e1-e3-check.py`.
+- `quizzes/final/final-sprint.html` – exam-day sprint from the marked Mock B and the unseen E4: 10 sections ordered by marks, retries R8–R11 and E4 with checks; checker `final-sprint-check.py`.  Also published as a private artifact.
 - `quizzes/final/final-mock-b.html` / `.md` – cold 4 × 25 paper, 3 h, with key and rubric; checker `final-mock-b-check.py`.
 - Final records: `quizzes/final/final-intel.md`, `final-mistakes.md`.
 

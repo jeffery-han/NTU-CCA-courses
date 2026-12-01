@@ -46,4 +46,12 @@ E3 sat 2026-11-30: 13.5/25 (`final-primer-e3-attempt-2026-11-30-marked.md`).  Be
 
 ## Mock B
 
-Not yet sat.
+Sat 2026-12-01: 40/100 (`final-mock-b-attempt-2026-12-01-marked.md`).  Out of time: Q3(c)–(d), Q4 blank.  Retries in `final-sprint.html`.
+
+| # | Marks lost | Item | What was written | Why wrong | Rule | Retry |
+|---|---|---|---|---|---|---|
+| MB-3 | 5½ | Q3(a) (sI − A)⁻¹ for [s −1; 3 s+4] (concept) | triangular shortcut, det s(s+4) | corner 3 ≠ 0: det = s² + 4s + 3 | 1/(own entry) only when a corner is 0; companion det = plant polynomial | R8 open |
+| MB-1 | 2 | Q2(a) K_p, K_v (concept) | K_p = lim(1−z⁻¹)CG; K_v = lim(1−z⁻¹)(1+CG)/T | step uses no extra (1−z⁻¹); in K_v the 1 also vanishes | K_p = lim CG, K_v = lim(1−z⁻¹)CG/T | R11 open |
+| MB-2 | 1 | Q2(b)(ii) U without R (slip) | U = G_cl/G | U = G_cl R/G | write R = z/(z−1) in | R10 open |
+| C2 | 5 | Q1(d) ZOH blank (knowledge) | "I forgot about this part" | — | G_ZAS = (1−z⁻¹)Z{G/s} | R9 open |
+| E1-5 | ½ | Q1(c) step as z/(1−z), third time | | | z/(z−1) | sprint §10 |
