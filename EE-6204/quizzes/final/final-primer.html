@@ -248,7 +248,7 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
 <p><b>What \(C, C_0, A, B\) are here:</b>
   \(C^T = [5,\ 4,\ 0,\ 0]\) (fixed objective row for all variables);
   \(A = \begin{bmatrix}1 & 2 & 1 & 0 \\ 3 & 1 & 0 & 1\end{bmatrix}\) and \(B = \begin{bmatrix}10 \\ 15\end{bmatrix}\) (the <em>current</em> tableau's constraint matrix and RHS, updated each pivot);
-  \(C_0\) is the objective vector of the <em>current</em> basic variables \(X_0\): initially \(X_0 = [s_1, s_2]^T \implies C_0^T = [0, 0]\).</p>
+  \(C_0\) is the objective vector of the <em>current</em> basic variables \(X_0\) (the variables currently solved for, while nonbasic variables are set to \(0\)). Starting at the origin \((x_1, x_2) = (0, 0)\) leaves \(s_1 = 10,\ s_2 = 15\) as the initial basic variables, so \(X_0 = [s_1, s_2]^T\) and their \(z\)-coefficients give \(C_0^T = [0, 0]\).</p>
 
 <p><b>Initial tableau</b> (\(X_0 = [s_1, s_2]^T,\ C_0^T = [0, 0]\)): bottom row \(-C^T + C_0^T A = [-5,\ -4,\ 0,\ 0]\), RHS \(C_0^T B = 0\).</p>
 <div class="tbl-wrap"><table class="sym">
