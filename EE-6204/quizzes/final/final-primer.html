@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE6204 Final Primer &mdash; Self-Taught Study Guide</title>
-<meta name="description" content="Step 1 of the EE6204 final-prep protocol: full self-taught explanations from scratch, formula provision badges (Appendix A vs Provided in Question vs Memorize vs Derive), SVG diagrams, symbol tables, derivations, worked examples, slide pop-up citations, and exam-style bridge questions between every part.">
+<meta name="description" content="Step 1 of the EE6204 final-prep protocol: full self-taught explanations from scratch, formula provision badges (Appendix A vs Provided in Question vs Memorize vs Derive), SVG diagrams, symbol tables, derivations, worked examples, slide pop-up citations, an exam-testing question after every small part (L1–D4), and 20-mark bridge questions between slots.">
 <link rel="stylesheet" href="quiz-assets/katex/katex.min.css">
 <style>
 :root {
@@ -45,6 +45,11 @@ p { margin: .5rem 0; }
 .sub { color: var(--muted); }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin: 16px 0; }
 .card.done { border-color: var(--success); }
+.card.part-q { border: 1.5px solid var(--teal); background: var(--surface); margin: -6px 0 22px; box-shadow: 0 2px 10px rgba(11,114,133,.07); }
+.card.part-q.done { border-color: var(--success); }
+.part-q-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--teal-soft); margin: -18px -20px 12px; padding: 9px 18px; border-radius: 12px 12px 0 0; border-bottom: 1px solid var(--border); }
+.part-q-banner b { color: var(--teal); font-size: .93rem; }
+.exam-how { background: var(--surface-2); border-left: 3px solid var(--teal); border-radius: 7px; padding: 7px 12px; margin: 0 0 10px; font-size: .92rem; }
 .card.exam-q { border: 2px solid var(--purple); background: var(--surface); box-shadow: 0 2px 14px rgba(103,65,217,.08); }
 .card.exam-q.done { border-color: var(--success); }
 .exam-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--purple-soft); margin: -18px -20px 14px; padding: 11px 18px; border-radius: 12px 12px 0 0; border-bottom: 1px solid var(--border); }
@@ -55,6 +60,7 @@ p { margin: .5rem 0; }
 .badge { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: .76rem; font-weight: 700; vertical-align: middle; }
 .badge.focus { background: var(--danger-soft); color: var(--danger); }
 .badge.ref { background: var(--surface-2); color: var(--muted); }
+.badge.part { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal); }
 .badge.exam { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple); }
 /* Formula provision badges */
 .prov { display: inline-block; font-size: .71rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-radius: 999px; padding: 1px 9px; vertical-align: middle; text-decoration: none !important; line-height: 1.5; }
@@ -104,7 +110,7 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
   nav.toc #toc-links { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
   main { padding: 16px 14px 80px; }
   .card { padding: 14px 14px; }
-  .exam-banner { margin: -14px -14px 12px; padding: 10px 14px; }
+  .part-q-banner, .exam-banner { margin: -14px -14px 12px; padding: 10px 14px; }
   .tag { float: none; display: inline-block; margin-left: 0; margin-top: 2px; }
 }
 </style>
@@ -127,8 +133,8 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
 </nav>
 <main>
 <h1>EE6204 Final &mdash; Step 1: Self-Taught Primer</h1>
-<p class="sub">Complete self-taught study guide for every EE6204 exam slot (Q1 to Q5). Every part starts from the big picture and a symbol table, builds every formula step by step with explicit <b>Provided vs Memorize vs Derive</b> tags, works fresh verified examples, flags your carried-forward Quiz 1 / Quiz 2 traps, and ends with a check. Between every two parts sits a multi-step <b>exam-style bridge question</b> with a hidden full worked solution.</p>
-<p class="sub">Depth badges: <span class="badge focus">Exam focus</span> marks topics newly examined for the final or weak in earlier mocks (LP sensitivity, Branch &amp; Bound, NLP/KKT, DTMC/CTMC/Queues, all of Part 3). <span class="badge ref">Refresh</span> marks core mechanics already drilled in Quizzes 1 &amp; 2. <span class="badge exam">Exam Bridge</span> marks the 20-mark-style checkpoint between parts.</p>
+<p class="sub">Complete self-taught study guide for every EE6204 exam slot (Q1 to Q5). Every small part starts from the big picture and a symbol table, builds every formula step by step with explicit <b>Provided vs Memorize vs Derive</b> tags, works fresh verified examples, flags your carried-forward Quiz 1 / Quiz 2 traps, ends with a quick check, and is followed immediately by a multi-step <b>&ldquo;How the Exam Tests This Part&rdquo;</b> question. Each major slot also closes with a full <b>20-mark bridge question</b>.</p>
+<p class="sub">Depth badges: <span class="badge focus">Exam focus</span> marks topics newly examined for the final or weak in earlier mocks (LP sensitivity, Branch &amp; Bound, NLP/KKT, DTMC/CTMC/Queues, all of Part 3). <span class="badge ref">Refresh</span> marks core mechanics already drilled in Quizzes 1 &amp; 2. <span class="badge part">Exam Test</span> marks how the exam tests each small part (L1&ndash;D4). <span class="badge exam">Exam Bridge</span> marks the 20-mark slot synthesis.</p>
 
 <div class="notice info" id="protocol">
 <h3>Paper shape &amp; Formula Provision Legend</h3>
@@ -300,6 +306,25 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
 </div>
 </div>
 
+<!-- EQ-L1 -->
+<div class="card part-q" data-k="eq_l1">
+<div class="part-q-banner"><b>How the Exam Tests L1 &middot; Standard Form, Simplex Pivots &amp; Alternative Optima</b><span class="badge part">Exam Test &middot; L1</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Q1(a)&ndash;(b) typically gives a short production story, asks you to convert it to standard form, execute 1&ndash;2 simplex pivots (showing entering column, minimum-ratio test, and row operations), and explain what happens when an objective slope becomes parallel to an active constraint (alternative optima).</p>
+<p>A bakery makes Artisan Loaves (\(x_1\)) and Brioche Rolls (\(x_2\)) to maximize daily profit \(z = 6x_1 + 9x_2\) subject to Oven hours \(x_1 + 2x_2 \le 12\), Baker hours \(2x_1 + x_2 \le 12\), and \(x_1, x_2 \ge 0\) (add slacks \(s_1, s_2 \ge 0\)).</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Starting at \((0,0)\), \(x_2\) enters first (most negative bottom-row entry \(-9\)). Find the profit \(z\) immediately after Pivot 1: <input data-key="eq_l1_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Continue to optimality (Pivot 2 brings \(x_1\) in); find the optimal daily profit \(z^*\): <input data-key="eq_l1_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> If Brioche profit rises from \(\$9\) to \(\$12\) (\(z = 6x_1 + 12x_2\)), Pivot 1 reaches \((0,6)\) with nonbasic \(x_1\) having reduced cost \(0\). Pivoting \(x_1\) in reaches a second optimal corner \((x_1^*, x_2^*)\); find \(x_1^*\) there: <input data-key="eq_l1_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Standard form &amp; Pivot 1:</b> \(x_1 + 2x_2 + s_1 = 12\), \(2x_1 + x_2 + s_2 = 12\), max bottom row \([-6,\ -9,\ 0,\ 0 \mid 0]\). Entering: \(x_2\) (\(-9\)). Ratios: Row 1 gives \(12/2 = 6\) (min \(\implies s_1\) leaves), Row 2 gives \(12/1 = 12\). Divide Row 1 by \(2\): \(\tfrac{1}{2}x_1 + x_2 + \tfrac{1}{2}s_1 = 6\); eliminate \(x_2\) from Row 2 (\(\tfrac{3}{2}x_1 + 0x_2 - \tfrac{1}{2}s_1 + s_2 = 6\)) and \(z\)-row (\([-\tfrac{3}{2},\ 0,\ \tfrac{9}{2},\ 0 \mid \mathbf{54}]\)). So \(z = \mathbf{54}\) at \((0, 6)\).</p>
+  <p><b>(b) Pivot 2:</b> \(x_1\) still has negative reduced cost \(-\tfrac{3}{2}\), so \(x_1\) enters. Ratios: Row 1 gives \(6 / (1/2) = 12\); Row 2 gives \(6 / (3/2) = 4\) (min \(\implies s_2\) leaves). Scaling Row 2 by \(\tfrac{2}{3}\) gives \(x_1^* = 4\), then \(x_2^* = 6 - \tfrac{1}{2}(4) = 4\), and \(z^* = 6(4) + 9(4) = \mathbf{60}\).</p>
+  <p><b>(c) Alternative optima:</b> Under \(z = 6x_1 + 12x_2\), after Pivot 1 reaches \((0,6)\) with \(z^* = 72\), the new \(z\)-row is \([-6 + 12(\tfrac{1}{2}),\ 0,\ 6,\ 0 \mid 72] = [0,\ 0,\ 6,\ 0 \mid 72]\). Nonbasic \(x_1\) has reduced cost \(0\); pivoting \(x_1\) into Row 2 (ratio \(4\)) gives the second optimal extreme point \((\mathbf{4}, 4)\) with \(z^* = 6(4)+12(4) = 72\). On the exam, state the full optimal set: \(\{(4\alpha,\ 6 - 2\alpha) : 0 \le \alpha \le 1\}\).</p>
+</div>
+</details>
+</div>
+
 <!-- L2 -->
 <div class="card" data-k="l2">
 <h3>L2. Duality, Complementary Slackness &amp; LP Sensitivity \([S,\ y^T]\) <span class="badge focus">Exam focus &middot; Quiz 1 gap</span> <span class="tag">High yield</span></h3>
@@ -378,6 +403,30 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
 </div>
 </div>
 
+<!-- EQ-L2 -->
+<div class="card part-q" data-k="eq_l2">
+<div class="part-q-banner"><b>How the Exam Tests L2 &middot; Shadow Prices &amp; Basic Objective Range (with Nonbasic Trap!)</b><span class="badge part">Exam Test &middot; L2</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Q1(c)&ndash;(e) gives a 3-variable, 2-constraint LP (or its final basis \(S = B^{-1}\)) and asks for shadow prices \(y^T = C_B^T S\) and the allowable range of a <b>basic</b> objective coefficient \(c_k\) &mdash; where forgetting to test the nonbasic variable&rsquo;s reduced cost \(y_{\text{new}}^T A_j - c_j \ge 0\) gives a wrong bound!</p>
+<p>Consider \(\max z = 9x_1 + 12x_2 + 8x_3\) subject to:<br>
+Resource 1: \(x_1 + 2x_2 + x_3 \le 14\), &nbsp; Resource 2: \(2x_1 + x_2 + 2x_3 \le 16\), &nbsp; \(x_1, x_2, x_3 \ge 0\).<br>
+At optimality, the basis is \(X_B = [x_1,\ x_2]^T = [6,\ 4]^T\) (\(x_3^* = 0\)) with basis inverse:
+\[B = \begin{bmatrix}1 & 2 \\ 2 & 1\end{bmatrix}, \qquad S = B^{-1} = \frac{1}{3}\begin{bmatrix}-1 & 2 \\ 2 & -1\end{bmatrix}.\]</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Compute the shadow price \(y_1^*\) of Resource 1 from \(y^T = C_B^T S\): <input data-key="eq_l2_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> If \(c_1\) changes from \(9\) to \(9 + \delta\) (with \(c_2 = 12, c_3 = 8\) fixed), find the <b>minimum allowable value</b> \(c_{1,\min}\) keeping \([x_1, x_2]\) optimal (check \(y_{\text{new}}^T \ge 0\) AND nonbasic \(x_3\)!): <input data-key="eq_l2_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> Find the <b>maximum allowable value</b> \(c_{1,\max}\) keeping \([x_1, x_2]\) optimal: <input data-key="eq_l2_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Shadow prices:</b> \(y^T = C_B^T S = [9,\ 12]\cdot\tfrac{1}{3}\begin{bmatrix}-1&2\\2&-1\end{bmatrix} = [\mathbf{5},\ 2]\), so \(y_1^* = \mathbf{5}\) (and \(y_2^* = 2\)). Check \(x_3\) reduced cost: \(y^T[1,\ 2]^T - 8 = 5 + 4 - 8 = +1 \ge 0\).</p>
+  <p><b>(b)&ndash;(c) Allowable range of basic \(c_1 = 9 + \delta\):</b> Recompute \(y_{\text{new}}^T = [9+\delta,\ 12]\cdot\tfrac{1}{3}\begin{bmatrix}-1&2\\2&-1\end{bmatrix} = \big[5 - \tfrac{\delta}{3},\; 2 + \tfrac{2\delta}{3}\big]\).<br>
+  &bull; Slack columns \(\ge 0\): \(5 - \tfrac{\delta}{3} \ge 0 \implies \delta \le 15\); and \(2 + \tfrac{2\delta}{3} \ge 0 \implies \delta \ge -3\).<br>
+  &bull; <b>Nonbasic \(x_3\) column \(\ge 0\) (the exam trap!):</b> \(y_{\text{new}}^T\begin{bmatrix}1\\2\end{bmatrix} - 8 = (5 - \tfrac{\delta}{3}) + 2(2 + \tfrac{2\delta}{3}) - 8 = 1 + \delta \ge 0 \implies \delta \ge -1\) (tighter than \(-3\)!).<br>
+  Intersecting all three gives \(-1 \le \delta \le 15 \implies c_1 \in [\mathbf{8},\ \mathbf{24}]\).</p>
+</div>
+</details>
+</div>
+
 <!-- L3 -->
 <div class="card" data-k="l3">
 <h3>L3. Transportation Model: VAM, Potentials \((u_i, v_j)\) &amp; Closed-Loop Pivot <span class="badge focus">Exam focus</span> <span class="tag">Past Q1/Q2</span></h3>
@@ -425,6 +474,25 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
   <div class="chk-row">How many basic cells must a non-degenerate balanced \(3\times 4\) transportation tableau contain? <input data-key="l3"> <button class="btn">check</button><span class="fb"></span></div>
   <div class="chk-row">For a nonbasic cell with \(c_{23} = 11\), \(u_2 = 4\), \(v_3 = 9\), compute its reduced cost \(\bar c_{23} = c_{23} - u_2 - v_3\): <input data-key="l3b"> <button class="btn">check</button><span class="fb"></span></div>
 </div>
+</div>
+
+<!-- EQ-L3 -->
+<div class="card part-q" data-k="eq_l3">
+<div class="part-q-banner"><b>How the Exam Tests L3 &middot; Potentials \((u_i, v_j)\), Closed-Loop Pivot &amp; Route Cost Sensitivity</b><span class="badge part">Exam Test &middot; L3</span></div>
+<p class="exam-how"><b>Exam pattern:</b> When Q1 tests Transportation, it asks you to test a starting BFS with \(u_i + v_j = c_{ij}\), execute a <b>closed-loop \(+/-\) pivot</b> on the negative-\(\bar c_{ij}\) empty cell to find the minimum total cost, and state how far an unused route&rsquo;s unit cost can drop before that route enters.</p>
+<p>Two warehouses \(W_1, W_2\) (supplies \(S = [40,\ 50]\)) ship to three hubs \(R_1, R_2, R_3\) (demands \(D = [30,\ 35,\ 25]\), balanced \(= 90\)). Unit shipping costs \(c_{ij}\) (in \(\$\)) are Row 1 \(= [5,\ 4,\ 8]\) and Row 2 \(= [4,\ 6,\ 5]\). An initial BFS has \(4\) basic allocations: \(x_{11} = 30,\ x_{12} = 10,\ x_{22} = 25,\ x_{23} = 25\) (initial cost \(\$465\)).</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Using \(u_i + v_j = c_{ij}\) on the initial basic cells, compute the reduced cost \(\bar c_{21} = c_{21} - u_2 - v_1\) of empty cell \((2,1)\): <input data-key="eq_l3_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Pivot \((2,1)\) into the basis around the alternating \(+/-\) closed loop and find the new <b>optimal total shipping cost</b> (\(\$\)): <input data-key="eq_l3_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> In the optimal tableau, route \((1,3)\) is unused (current \(c_{13} = 8\)). Find the <b>minimum unit cost</b> \(c_{13,\min}\) for which the optimal shipping plan stays unchanged: <input data-key="eq_l3_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Potentials &amp; optimality test:</b> Set \(u_1 = 0 \implies v_1 = 5,\ v_2 = 4\). From basic \((2,2)\): \(u_2 = 6 - 4 = 2\); from basic \((2,3)\): \(v_3 = 5 - 2 = 3\). Nonbasic cells: \(\bar c_{13} = 8 - 0 - 3 = +5 \ge 0\), \(\bar c_{21} = 4 - 2 - 5 = \mathbf{-3 \lt 0}\) \(\implies (2,1)\) enters!</p>
+  <p><b>(b) Closed-loop pivot:</b> Loop is \((2,1)\,[+\theta] \to (2,2)\,[-\theta] \to (1,2)\,[+\theta] \to (1,1)\,[-\theta]\). Minus-corner allocations are \(x_{22}=25\) and \(x_{11}=30\), so \(\theta = \min(25, 30) = 25\). Updated basic plan: \(x_{11}=5,\ x_{12}=35,\ x_{21}=25,\ x_{23}=25\) (\(x_{22}\) leaves). New cost \(= 465 + (-3)(25) = \mathbf{\$390}\) (check: \(5(5)+35(4)+25(4)+25(5) = 390\)).</p>
+  <p><b>(c) Re-verify optimality &amp; nonbasic sensitivity:</b> New potentials with \(u_1 = 0\): \(v_1 = 5,\ v_2 = 4\); from \((2,1)\), \(u_2 = 4 - 5 = -1\); from \((2,3)\), \(v_3 = 5 - (-1) = 6\). Check empty cells: \(\bar c_{13} = 8 - 0 - 6 = +2 \ge 0\), \(\bar c_{22} = 6 - (-1) - 4 = +3 \ge 0\) (optimal!). Since \((1,3)\) is nonbasic, \(u_1, v_3\) do not change when \(c_{13}\) varies; optimality holds iff \(c_{13}^{\text{new}} - u_1 - v_3 \ge 0 \implies c_{13}^{\text{new}} \ge 0 + 6 = \mathbf{6}\).</p>
+</div>
+</details>
 </div>
 
 <!-- L4 -->
@@ -492,6 +560,30 @@ Root relaxation: \((2.25, 3.75),\ z = 41.25\). Branch \(x_2 \le 3 \implies (3,3)
     <button class="btn">check</button><span class="fb"></span>
   </div>
 </div>
+</div>
+
+<!-- EQ-L4 -->
+<div class="card part-q" data-k="eq_l4">
+<div class="part-q-banner"><b>How the Exam Tests L4 &middot; Full 2-Variable Branch-and-Bound Tree</b><span class="badge part">Exam Test &middot; L4</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Prof. Su Rong flagged Branch-and-Bound specifically for the final exam (Week 3): solve a 2-variable pure Integer LP by drawing the B&amp;B tree, solving each node&rsquo;s 2D LP relaxation (graphically via objective lines or corner equations &mdash; <b>never</b> by lattice enumeration!), updating the incumbent, and stating the exact fathoming rule at every leaf.</p>
+<p>Solve the pure Integer LP \(\max z = 4x_1 + 3x_2\) subject to:<br>
+\(2x_1 + 3x_2 \le 14\), &nbsp; \(2x_1 + x_2 \le 9\), &nbsp; \(x_1, x_2 \in \mathbb{Z}_{\ge 0}\).</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Solve the root LP relaxation (dropping integrality) and find \(z_{\text{root}}\): <input data-key="eq_l4_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Branch on \(x_1\) into Node 1 (\(x_1 \le 3\), giving \((3, 8/3), z_{\text{LP}}=20\)) and Node 2 (\(x_1 \ge 4\), giving integer \((4, 1), z_{\text{inc}}=19\)). Splitting Node 1 on \(x_2 = 8/3\) gives Node 1a (\(x_1 \le 3, x_2 \le 2\)) and Node 1b (\(x_1 \le 3, x_2 \ge 3\)); find Node 1b&rsquo;s LP relaxation value \(z_{\text{LP}}\): <input data-key="eq_l4_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> State the true optimal integer objective value \(z^*\) of the ILP: <input data-key="eq_l4_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; full B&amp;B tree (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Root LP relaxation:</b> Intersecting \(2x_1 + 3x_2 = 14\) and \(2x_1 + x_2 = 9\) gives \(2x_2 = 5 \implies (x_1, x_2) = (3.25,\ 2.5)\) with \(z_{\text{root}} = 4(3.25) + 3(2.5) = \mathbf{20.5}\).</p>
+  <p><b>(b) Level-1 &amp; Level-2 branches:</b><br>
+  &bull; <b>Node 2 (\(x_1 \ge 4\)):</b> With \(2x_1 + x_2 \le 9\), max \(4x_1 + 3x_2\) occurs at \((4, 1)\) (since \(8+3=11 \le 14\)), giving \(z = 19\) &mdash; <b>integer!</b> Set incumbent \(z_{\text{inc}} = 19\) \((4,1)\).<br>
+  &bull; <b>Node 1 (\(x_1 \le 3\)):</b> Max occurs at \(x_1 = 3,\ x_2 = (14-6)/3 = 8/3\) with \(z_{\text{LP}} = 20 \gt 19\) (cannot prune!). Branch on \(x_2 = 8/3\):<br>
+  &nbsp;&nbsp;&ndash; <b>Node 1a (\(x_1 \le 3,\ x_2 \le 2\)):</b> LP optimum is \((3, 2)\) with \(z = 18 \lt 19\) (fathomed: integer, worse than incumbent).<br>
+  &nbsp;&nbsp;&ndash; <b>Node 1b (\(x_1 \le 3,\ x_2 \ge 3\)):</b> Since \(4x_1+3x_2\) prefers \(x_1\) over \(x_2\) on \(2x_1+3x_2 \le 14\), set \(x_2 = 3 \implies x_1 = 2.5\), giving \(z_{\text{LP}} = 4(2.5) + 3(3) = \mathbf{19.0}\).</p>
+  <p><b>(c) Prune by bound &amp; conclude:</b> At Node 1b, \(z_{\text{LP}} = 19.0 \le z_{\text{inc}} = 19\), so no integer descendant of Node 1b can beat \(19\) &mdash; <b>prune by bound!</b> No open nodes remain \(\implies\) optimal integer solution is \((x_1^*, x_2^*) = (4, 1)\) with \(z^* = \mathbf{19}\).</p>
+</div>
+</details>
 </div>
 
 <!-- EX1 BRIDGE -->
@@ -570,6 +662,34 @@ Machine A: \(2x_1 + x_2 \le 20\), &nbsp; Machine B: \(x_1 + 2x_2 \le 22\).<br>
 </div>
 </div>
 
+<!-- EQ-N1 -->
+<div class="card part-q" data-k="eq_n1">
+<div class="part-q-banner"><b>How the Exam Tests N1 &middot; Multiple Stationary Points &amp; Sylvester Classification</b><span class="badge part">Exam Test &middot; N1</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Q2(a) frequently gives a cubic/quadratic multivariable function whose gradient \(\nabla f = 0\) produces <b>two or more</b> stationary points, and asks you to evaluate the Hessian \(H(X)\) and Sylvester minors \(A_1, A_2\) at <em>each</em> point to separate saddles from strict local minima/maxima.</p>
+<p>Consider the unconstrained smooth objective \(f(x_1, x_2) = x_1^3 - 12x_1 + x_2^2 - 6x_2 + 25\).</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Solving \(\nabla f = 0\) gives two stationary points: \(P_1 = (-2, 3)\) and \(P_2 = (2, 3)\). Compute the second leading principal minor \(A_2 = \det H(-2, 3)\) at \(P_1\): <input data-key="eq_n1_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Classify stationary point \(P_1 = (-2, 3)\):
+    <select data-key="eq_n1_b">
+      <option value="">&mdash; choose &mdash;</option>
+      <option value="strict local min">Strict local minimum</option>
+      <option value="strict local max">Strict local maximum</option>
+      <option value="saddle point">Saddle point (indefinite)</option>
+    </select>
+    <button class="btn">check</button><span class="fb"></span>
+  </div>
+  <div class="chk-row"><b>(c)</b> Evaluate the strict local minimum value \(f(X^*)\) achieved at \(P_2 = (2, 3)\): <input data-key="eq_n1_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a)&ndash;(b) Stationary points &amp; \(P_1\):</b> \(\nabla f = [3x_1^2 - 12,\; 2x_2 - 6]^T = 0 \implies x_1 = \pm 2,\ x_2 = 3\). Hessian is
+  \[H(x_1, x_2) = \begin{bmatrix}6x_1 & 0 \\ 0 & 2\end{bmatrix}.\]
+  At \(P_1 = (-2, 3)\): \(A_1 = -12 \lt 0\) and \(A_2 = (-12)(2) - 0 = \mathbf{-24 \lt 0}\). Because \(\det H \lt 0\) (eigenvalues \(-12\) and \(+2\) have opposite signs), \(H(-2,3)\) is indefinite \(\implies\) <b>saddle point</b> (NOT a local max, which would require \(A_2 \gt 0\)!).</p>
+  <p><b>(c) At \(P_2 = (2, 3)\):</b> \(A_1 = +12 \gt 0\) and \(A_2 = +24 \gt 0 \implies H(2,3) \succ 0 \implies\) <b>strict local minimum</b> with \(f(2,3) = 8 - 24 + 9 - 18 + 25 = \mathbf{0}\).</p>
+</div>
+</details>
+</div>
+
 <!-- N2 -->
 <div class="card" data-k="n2">
 <h3>N2. Equality Constraints: Lagrange Multipliers &amp; Tangent-Space Check \(M\) <span class="badge focus">Exam focus</span> <span class="tag">5 of 5 past Q2s</span></h3>
@@ -633,6 +753,27 @@ Tangent space: \(\nabla h = [1, 1]^T \implies y_1 + y_2 = 0 \implies y_2 = -y_1\
 </div>
 </div>
 
+<!-- EQ-N2 -->
+<div class="card part-q" data-k="eq_n2">
+<div class="part-q-banner"><b>How the Exam Tests N2 &middot; Max-to-Min Conversion &amp; Indefinite Hessian on Tangent Space \(M\)</b><span class="badge part">Exam Test &middot; N2</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Equality-constrained NLP appears in almost every Q2, and Prof. Su Rong warned (Week 4) that he may pose a <b>maximization</b> problem: convert \(\max f\) to \(\min(-f)\), solve \(\nabla_x L = 0,\ h = 0\), and prove sufficiency on \(M = \{Y : \nabla h(X^*)^T Y = 0\}\) even when \(\nabla^2_{xx} L\) itself is indefinite!</p>
+<p><b>Maximize</b> \(f(x_1, x_2) = x_1 x_2\) subject to \(h(x_1, x_2) = x_1 + 2x_2 - 12 = 0\) by minimizing \(\tilde{f}(x_1, x_2) = -x_1 x_2\) with Lagrangian \(L(x_1, x_2, \lambda) = -x_1 x_2 + \lambda(x_1 + 2x_2 - 12)\).</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Solve \(\nabla_x L = 0\) and \(h = 0\) to find the multiplier \(\lambda^*\): <input data-key="eq_n2_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> On the tangent space \(M = \{Y : y_1 + 2y_2 = 0\}\), substituting \(y_1 = -2y_2\) reduces \(Y^T \nabla^2_{xx} L\, Y\) to \(c\,y_2^2\). Find the constant \(c\): <input data-key="eq_n2_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> State the maximum value \(f(x_1^*, x_2^*)\) of the original objective: <input data-key="eq_n2_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) First-order Lagrange system:</b> \(\partial L/\partial x_1 = -x_2 + \lambda = 0 \implies \lambda = x_2\); \(\partial L/\partial x_2 = -x_1 + 2\lambda = 0 \implies x_1 = 2x_2\). Substituting into \(x_1 + 2x_2 = 12\) gives \(4x_2 = 12 \implies x_2^* = 3,\ x_1^* = 6,\ \lambda^* = \mathbf{3}\).</p>
+  <p><b>(b) Tangent-space second-order proof:</b> Here
+  \[\nabla^2_{xx} L = \begin{bmatrix}0 & -1 \\ -1 & 0\end{bmatrix},\]
+  which is indefinite on \(\mathbb{R}^2\) (\(\det = -1 \lt 0\)). On \(M\): \(\nabla h(6,3)^T Y = y_1 + 2y_2 = 0 \implies y_1 = -2y_2\). Thus \(Y^T \nabla^2_{xx} L\, Y = -2y_1 y_2 = -2(-2y_2)y_2 = \mathbf{4}\,y_2^2 \gt 0\) for all \(Y \neq 0\) in \(M\) \(\implies\) strict local min of \(-f\), hence strict local max of \(f\)!</p>
+  <p><b>(c) Optimal value:</b> \(f(6, 3) = 6 \times 3 = \mathbf{18}\).</p>
+</div>
+</details>
+</div>
+
 <!-- N3 -->
 <div class="card" data-k="n3">
 <h3>N3. Inequality Constraints: KKT Conditions, Convexity Theorem &amp; NLP Sensitivity <span class="badge focus">Exam focus</span> <span class="tag">Wk 4 + Past Q2</span></h3>
@@ -674,6 +815,35 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 <div class="chk">
   <div class="chk-row">In the slide convention (\(\min f\) s.t. \(g_1(X) = x_1 + 2x_2 - 8 \le 0\)), an active constraint has \(\mu_1^* = 3\). If the RHS increases from \(8\) to \(8.5\) (\(\Delta \beta_1 = +0.5\)), estimate \(\Delta f^*\): <input data-key="n3"> <button class="btn">check</button><span class="fb"></span></div>
 </div>
+</div>
+
+<!-- EQ-N3 -->
+<div class="card part-q" data-k="eq_n3">
+<div class="part-q-banner"><b>How the Exam Tests N3 &middot; Candidate KKT Verification, \(\ge\)-Flip, Convexity &amp; \(\Delta f^*\)</b><span class="badge part">Exam Test &middot; N3</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Covers both styles noted in <code>final-intel.md</code>: (1) Prof. Su Rong&rsquo;s Week 4 emphasis &mdash; testing whether a candidate point satisfies all 4 KKT conditions after flipping \(\ge\) into \(g_j(X) \le 0\) and certifying global optimality via convexity &mdash; and (2) estimating \(\Delta f^*\) when a bound shifts.</p>
+<p>Minimize \(f(x_1, x_2) = (x_1 - 1)^2 + (x_2 - 1)^2\) subject to \(x_1 + 2x_2 \ge 8\) and \(x_1 \le 3\).<br>
+<em>First rewrite in slide standard form \(g_j(X) \le 0\): \(g_1(X) = 8 - x_1 - 2x_2 \le 0\) and \(g_2(X) = x_1 - 3 \le 0\).</em></p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> At candidate corner \((3,\ 2.5)\) where \(g_1 = g_2 = 0\), solving \(\nabla_x L = 0\) gives \(\mu_1 = 1.5\) and \(\mu_2 = -2.5\). Which KKT condition fails?
+    <select data-key="eq_n3_a">
+      <option value="">&mdash; choose &mdash;</option>
+      <option value="stationarity">Stationarity</option>
+      <option value="primal feasibility">Primal feasibility</option>
+      <option value="complementary slackness">Complementary slackness</option>
+      <option value="dual feasibility">Dual feasibility (&mu;_j &ge; 0)</option>
+    </select>
+    <button class="btn">check</button><span class="fb"></span>
+  </div>
+  <div class="chk-row"><b>(b)</b> At the true KKT point \((x_1^*, x_2^*) = (2, 3)\) (\(g_1 = 0,\ g_2 = -1 \lt 0,\ \mu_2^* = 0\)), find \(\mu_1^*\): <input data-key="eq_n3_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> If the requirement \(x_1 + 2x_2 \ge 8\) tightens to \(x_1 + 2x_2 \ge 8.3\), estimate the change \(\Delta f^* = f_{\text{new}}^* - f^*\) (include sign!): <input data-key="eq_n3_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Rejecting \((3, 2.5)\):</b> \(L = (x_1-1)^2 + (x_2-1)^2 + \mu_1(8 - x_1 - 2x_2) + \mu_2(x_1 - 3)\). At \((3, 2.5)\): \(2(2) - \mu_1 + \mu_2 = 0\) and \(2(1.5) - 2\mu_1 = 0 \implies \mu_1 = 1.5,\ \mu_2 = -2.5 \lt 0\), violating <b>dual feasibility (\(\mu_2 \ge 0\))</b>.</p>
+  <p><b>(b) True KKT optimum &amp; global certificate:</b> With \(g_1 = 0,\ \mu_2^* = 0\): \(2(x_1-1) - \mu_1 = 0\) and \(2(x_2-1) - 2\mu_1 = 0 \implies x_1 = 1 + \tfrac{\mu_1}{2},\ x_2 = 1 + \mu_1\). Plugging into \(x_1 + 2x_2 = 8\) gives \(3 + \tfrac{5}{2}\mu_1 = 8 \implies \mu_1^* = \mathbf{2} \gt 0\), \((x_1^*, x_2^*) = (2, 3),\ f^* = 5\). Since \(\nabla^2 f = 2I \succ 0\) (convex) and \(g_1, g_2\) are linear (convex), the K-T Sufficient Theorem certifies \((2,3)\) as the <b>global minimum</b>.</p>
+  <p><b>(c) Sensitivity sign check:</b> Write \(g_1\) in \(g_1'(X) - \beta_1 \le 0\) form: \(-x_1 - 2x_2 - (-8) \le 0\), so \(\beta_1 = -8\). Tightening to \(-x_1 - 2x_2 \le -8.3\) changes \(\beta_1\) by \(\Delta \beta_1 = -8.3 - (-8) = -0.3\). Hence \(\Delta f^* \approx -\mu_1^* \Delta \beta_1 = -2(-0.3) = \mathbf{+0.6}\) (sanity check: tightening a constraint can only <em>increase</em> \(\min f^*\)).</p>
+</div>
+</details>
 </div>
 
 <!-- EX2 BRIDGE -->
@@ -739,6 +909,25 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 <div class="chk">
   <div class="chk-row">Packets arrive as a Poisson process at rate \(\lambda = 2/\text{min}\). Compute \(P(\text{exactly } 1 \text{ arrival in } 0.5\text{ min})\) (4 d.p.): <input data-key="r1"> <button class="btn">check</button><span class="fb"></span></div>
 </div>
+</div>
+
+<!-- EQ-R1 -->
+<div class="card part-q" data-k="eq_r1">
+<div class="part-q-banner"><b>How the Exam Tests R1 &middot; Poisson Superposition/Thinning &amp; Memoryless Traps</b><span class="badge part">Exam Test &middot; R1</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Part 2 opening sub-questions test merging/splitting Poisson streams, converting time units before evaluating Poisson tails \(1 - \sum P(N=k)\), and recognizing when conditional past history disappears by Exponential or Geometric memorylessness (no formulas on Appendix A!).</p>
+<p>A warehouse hub receives Type-A orders as \(\mathrm{Poisson}(3/\text{hr})\) and independent Type-B orders as \(\mathrm{Poisson}(2/\text{hr})\). Each arriving order is independently marked <b>Express</b> with probability \(0.4\).</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Find the probability that <b>at least \(2\)</b> Express orders arrive in a \(1\text{-hour}\) window (4 d.p.): <input data-key="eq_r1_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Given that <b>no</b> Express order arrived in the first \(15\text{ minutes}\) (\(0.25\text{ hr}\)), find the probability that the <b>next \(45\text{ minutes}\)</b> (\(0.75\text{ hr}\)) also has no Express order (4 d.p.): <input data-key="eq_r1_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> At packaging, each box passes a discrete end-of-minute scan independently with prob \(p = 0.25\). Given a box just failed \(4\) consecutive scans, find the expected <b>additional</b> minutes until it passes: <input data-key="eq_r1_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Superposition + thinning + tail:</b> Total arrivals are \(\mathrm{Poisson}(3+2=5/\text{hr})\); thinning by \(0.4\) gives Express stream \(\mathrm{Poisson}(\lambda_E = 2/\text{hr})\). Over \(t = 1\text{ hr}\), \(\lambda_E t = 2\): \(P(N \ge 2) = 1 - P(0) - P(1) = 1 - e^{-2}(1 + 2) = 1 - 3e^{-2} \approx \mathbf{0.5940}\).</p>
+  <p><b>(b) Exponential memorylessness:</b> Interarrival time \(T \sim \mathrm{EXP}(2/\text{hr})\), so \(P(T \gt 1.0 \mid T \gt 0.25) = P(T \gt 0.75) = e^{-2(0.75)} = e^{-1.5} \approx \mathbf{0.2231}\) (the first \(15\text{ min}\) is forgotten!).</p>
+  <p><b>(c) Geometric memorylessness:</b> Remaining trials follow \(\mathrm{Geom}(p = 0.25)\) regardless of the \(4\) prior failures, so expected additional minutes \(= 1 / 0.25 = \mathbf{4}\).</p>
+</div>
+</details>
 </div>
 
 <!-- R2 -->
@@ -815,6 +1004,26 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 </div>
 </div>
 
+<!-- EQ-R2 -->
+<div class="card part-q" data-k="eq_r2">
+<div class="part-q-banner"><b>How the Exam Tests R2 &middot; \(2\)-Step Probabilities, Mean Sojourn &amp; \(3\times 3\) Steady State</b><span class="badge part">Exam Test &middot; R2</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Every Q3 DTMC problem asks for a chain of three calculations from \(P\): (1) a \(2\)- or \(3\)-step state probability \(\pi(n) = \pi(0) P^n\) (compute \(\pi(1) = \pi(0)P\) then \(\pi(2) = \pi(1)P\) instead of squaring all of \(P\)!), (2) mean sojourn time \(E(T_i) = 1/(1-p_{ii})\), and (3) solving \(Y = YP,\ \sum y_j = 1\).</p>
+<p>A wireless channel inspected every slot has states <b>Good (0)</b>, <b>Fair (1)</b>, and <b>Poor (2)</b> with one-step TPM:
+\[P = \begin{bmatrix}0.6 & 0.4 & 0 \\ 0.2 & 0.5 & 0.3 \\ 0 & 0.4 & 0.6\end{bmatrix}.\]</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Starting in <b>Good</b> at slot \(0\) (\(\pi(0) = [1, 0, 0]\)), find \(P(X_2 = 0)\) at slot \(2\): <input data-key="eq_r2_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Find the mean sojourn time \(E(T_0)\) in the <b>Good</b> state (in slots): <input data-key="eq_r2_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> Solve \(Y = YP,\ \sum y_j = 1\) for the long-run probability \(y_2\) that the channel is <b>Poor</b> (fraction or 4 d.p.): <input data-key="eq_r2_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Fast 2-step vector step:</b> \(\pi(1) = \pi(0)P = [0.6,\ 0.4,\ 0]\). Then \(P(X_2 = 0) = [\pi(1)P]_0 = 0.6(0.6) + 0.4(0.2) + 0(0) = \mathbf{0.44}\).</p>
+  <p><b>(b) Mean sojourn:</b> Probability of leaving state \(0\) on any slot is \(1 - p_{00} = 0.4\), so \(E(T_0) = 1 / 0.4 = \mathbf{2.5\text{ slots}}\).</p>
+  <p><b>(c) Steady state:</b> Col 0 of \(Y = YP\): \(y_0 = 0.6y_0 + 0.2y_1 \implies y_0 = 0.5y_1\). Col 2: \(y_2 = 0.3y_1 + 0.6y_2 \implies y_2 = 0.75y_1\). Drop Col 1 and normalize: \((0.5 + 1 + 0.75)y_1 = 2.25y_1 = 1 \implies y_1 = \tfrac{4}{9},\ y_0 = \tfrac{2}{9},\ y_2 = \tfrac{3}{9} = \mathbf{1/3 \approx 0.3333}\).</p>
+</div>
+</details>
+</div>
+
 <!-- R3 -->
 <div class="card" data-k="r3">
 <h3>R3. Inventory DTMC &amp; 2-Step State Augmentation <span class="badge focus">Exam focus &middot; Quiz 2 gap</span> <span class="tag">Classic Q3 trap</span></h3>
@@ -848,6 +1057,35 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 <div class="chk">
   <div class="chk-row">A shop holds at most \(2\) units (restocks to \(2\) when stock hits \(0\)), with weekly demand \(D \sim \mathrm{Poisson}(1)\). Compute \(p_{20} = P(D \ge 2)\) (4 d.p.): <input data-key="r3"> <button class="btn">check</button><span class="fb"></span></div>
 </div>
+</div>
+
+<!-- EQ-R3 -->
+<div class="card part-q" data-k="eq_r3">
+<div class="part-q-banner"><b>How the Exam Tests R3 &middot; \((s, S)\) Reorder Threshold, Tail Column \(0\) &amp; \(1\)-Week Delivery Lag</b><span class="badge part">Exam Test &middot; R3</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Inventory Q3 papers test three exact checkpoints: (1) reading whether restocking triggers at \(X_n \le 1\) vs \(X_n = 0\), (2) using the tail \(P(D \ge I_{\text{start}})\) in column \(0\) so every row sums to \(1\), and (3) explaining whether \(\{B_n\}\) is Markov when restock orders take 1 full week to arrive.</p>
+<p>A boutique camera shop holds at most \(S = 3\) cameras. Let \(X_n \in \{0,1,2,3\}\) be unsold cameras at the end of week \(n\). Whenever \(X_n \le 1\) (threshold \(s = 1\): either \(0\) or \(1\) left!), an overnight supplier restores stock to \(3\) before week \(n+1\) opens; if \(X_n \in \{2,3\}\), no order is placed. Weekly demand \(D \sim \mathrm{Poisson}(1.2)\).</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Compute transition probability \(p_{10} = P(X_{n+1} = 0 \mid X_n = 1)\) (4 d.p. &mdash; watch \(s = 1\)!): <input data-key="eq_r3_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Compute transition probability \(p_{20} = P(X_{n+1} = 0 \mid X_n = 2)\) (4 d.p.): <input data-key="eq_r3_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> If supplier delivery instead takes <b>\(1\) full week</b> (an order placed at end of week \(n\) arrives at start of week \(n+2\)), how must the process be modelled?
+    <select data-key="eq_r3_c">
+      <option value="">&mdash; choose &mdash;</option>
+      <option value="Bn alone is DTMC">B_n alone is still a 4-state DTMC</option>
+      <option value="augment to pair">Not Markov alone; augment state to (B_{n-1}, B_n)</option>
+      <option value="switch to CTMC">Model as a continuous-time Markov chain</option>
+    </select>
+    <button class="btn">check</button><span class="fb"></span>
+  </div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) State \(1\) triggers restock (\(X_n = 1 \le s = 1 \implies I_{\text{start}} = 3\)):</b> Ending week \(n+1\) with \(0\) cameras happens iff \(D \ge 3\):
+  \(p_{10} = P(D \ge 3) = 1 - e^{-1.2}(1 + 1.2 + \tfrac{1.2^2}{2}) = 1 - 2.92\,e^{-1.2} \approx \mathbf{0.1205}\) (full Row 1 is \([0.1205,\ 0.2169,\ 0.3614,\ 0.3012]\), sum \(= 1\)).</p>
+  <p><b>(b) State \(2\) does NOT restock (\(X_n = 2 \gt 1 \implies I_{\text{start}} = 2\)):</b>
+  \(p_{20} = P(D \ge 2) = 1 - e^{-1.2}(1 + 1.2) = 1 - 2.2\,e^{-1.2} \approx \mathbf{0.3374}\) (full Row 2 is \([0.3374,\ 0.3614,\ 0.3012,\ 0]\), sum \(= 1\)).</p>
+  <p><b>(c) \(1\)-week delivery lag:</b> Knowing \(B_n = 0\) alone does NOT tell you whether an order was already placed at week \(n-1\) (arriving at start of week \(n+1\)) or just placed now (arriving at week \(n+2\)). So \(\{B_n\}\) violates the Markov property; <b>augment the state to \(X_n = (B_{n-1}, B_n)\)</b>!</p>
+</div>
+</details>
 </div>
 
 <!-- EX3 BRIDGE -->
@@ -956,12 +1194,32 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 </div>
 </div>
 
+<!-- EQ-Q1 -->
+<div class="card part-q" data-k="eq_q1">
+<div class="part-q-banner"><b>How the Exam Tests Q1 &middot; Generator \(Q\), Discard vs Resume Rate Balance &amp; \(R = p\pi_1\)</b><span class="badge part">Exam Test &middot; Q1</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Machine-breakdown CTMCs appear in most Q4 papers: draw the transition-rate diagram, write generator \(Q\) (negative diagonal \(= -\text{total exit rate}\)!), solve \(\pi Q = 0\) by reading outflow \(=\) inflow off each node, and compare production rate \(R = p\pi_1\) under <b>discard</b> vs <b>resume</b>.</p>
+<p>A CNC cell has states <b>Setup (0)</b>, <b>Machining (1)</b>, and <b>Repair (2)</b> with setup rate \(s = 5/\text{hr}\), machining completion rate \(p = 3/\text{hr}\), breakdown rate during machining \(f = 2/\text{hr}\), and repair rate \(r = 4/\text{hr}\). Under the <b>discard policy</b>, a repaired cell returns to <b>Setup (0)</b>.</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> State the diagonal entry \(q_{11}\) of the generator matrix \(Q\) (include sign!): <input data-key="eq_q1_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Find the long-run production rate \(R = p\pi_1\) under the <b>discard</b> policy (parts/hr): <input data-key="eq_q1_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> If upgraded to the <b>resume</b> policy (repair returns to Machining \(1\)), find the new production rate \(R_{\text{resume}}\) (fraction or 4 d.p.): <input data-key="eq_q1_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Generator \(Q\) under discard (\(2 \to 0\)):</b> State \(1\) exits to \(0\) (rate \(3\)) and to \(2\) (rate \(2\)), so \(q_{11} = -(3 + 2) = \mathbf{-5}\):
+  \[Q_{\text{discard}} = \begin{bmatrix}-5 & 5 & 0 \\ 3 & -5 & 2 \\ 4 & 0 & -4\end{bmatrix}.\]</p>
+  <p><b>(b) Discard steady state &amp; \(R\):</b> Rate balance at State \(1\): \(5\pi_1 = 5\pi_0 \implies \pi_0 = \pi_1\). At State \(2\): \(4\pi_2 = 2\pi_1 \implies \pi_2 = 0.5\pi_1\). Normalize: \((1 + 1 + 0.5)\pi_1 = 1 \implies \pi_1 = 0.4,\ \pi_0 = 0.4,\ \pi_2 = 0.2\). Thus \(R_{\text{discard}} = p\pi_1 = 3(0.4) = \mathbf{1.2\text{ parts/hr}}\).</p>
+  <p><b>(c) Upgrade to resume (\(2 \to 1\)):</b> Now State \(0\) balance is \(5\pi_0 = 3\pi_1 \implies \pi_0 = 0.6\pi_1\), while \(\pi_2 = 0.5\pi_1\) still holds. Normalize: \((0.6 + 1 + 0.5)\pi_1 = 2.1\pi_1 = 1 \implies \pi_1^{\text{res}} = \tfrac{10}{21}\), giving \(R_{\text{resume}} = 3(\tfrac{10}{21}) = \mathbf{10/7 \approx 1.4286\text{ parts/hr}}\).</p>
+</div>
+</details>
+</div>
+
 <!-- Q2 -->
 <div class="card" data-k="q2">
 <h3>Q2. Queueing Models: Appendix A (Provided!) vs What You Must Memorize <span class="badge focus">Exam focus &middot; Quiz 2 gap</span> <span class="tag">Appendix A given!</span></h3>
 
 <h4>1. The big picture</h4>
-<p>Good news: <b>ALL closed-form formulas for all four queueing models (`M/M/1`, `M/M/1/N`, `M/M/m`, and `M^b/M/1`) are PRINTED on Appendix A</b>, which is handed to you in the exam! Your real exam job is (1) recognizing which of the 4 models fits the story, (2) checking stability (\(\rho \lt 1\) for infinite queues) and units, (3) plugging cleanly into Appendix A, and (4) knowing the <b>five things Appendix A leaves out</b>: Little&rsquo;s Law, server idle proportion, pooling comparison, M/M/1/N at \(\rho=1\), and the <b>M/M/1 waiting-time CDFs \(F_d(t), F_w(t)\)</b>!</p>
+<p>Good news: <b>ALL closed-form formulas for all four queueing models (<code>M/M/1</code>, <code>M/M/1/N</code>, <code>M/M/m</code>, and \(M^b\text{/M/1}\)) are PRINTED on Appendix A</b>, which is handed to you in the exam! Your real exam job is (1) recognizing which of the 4 models fits the story, (2) checking stability (\(\rho \lt 1\) for infinite queues) and units, (3) plugging cleanly into Appendix A, and (4) knowing the <b>five things Appendix A leaves out</b>: Little&rsquo;s Law, server idle proportion, pooling comparison, M/M/1/N at \(\rho=1\), and the <b>M/M/1 waiting-time CDFs \(F_d(t), F_w(t)\)</b>!</p>
 
 <h4>2. Symbol table</h4>
 <div class="tbl-wrap"><table class="sym">
@@ -1009,6 +1267,25 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
   <div class="chk-row">For an M/M/1 queue with \(\lambda = 3/\text{hr}\) and \(\mu = 5/\text{hr}\), compute \(P(w \gt 0.5\text{ hr})\) (total system time exceeds 0.5 hr; 4 d.p.): <input data-key="q2"> <button class="btn">check</button><span class="fb"></span></div>
   <div class="chk-row">For an \(M^b\)/M/1 queue with batch size \(b = 2\), batch arrival rate \(\lambda = 2/\text{hr}\), service rate \(\mu = 8/\text{hr}\), use <a class="cite" href="../../resources/part-2/exam-appendix.pdf#page=2" data-pages="exam-appendix:2">Appendix A (p.2)</a> to find \(L\): <input data-key="q2b"> <button class="btn">check</button><span class="fb"></span></div>
 </div>
+</div>
+
+<!-- EQ-Q2 -->
+<div class="card part-q" data-k="eq_q2">
+<div class="part-q-banner"><b>How the Exam Tests Q2 &middot; M/M/1/N Capacity \(N\), \(\rho = 1\) Trap, Net Profit &amp; Wait Tail</b><span class="badge part">Exam Test &middot; Q2</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Queueing exam problems test what Appendix A <em>cannot</em> do for you automatically: setting \(N = \text{servers} + \text{waiting spots}\), handling \(\rho = 1\) in M/M/1/N without dividing by zero, turning effective throughput \(\lambda(1-\pi_N)\) into hourly profit, and using the memorized M/M/1 delay tail \(P(d \gt t) = \rho e^{-(\mu-\lambda)t}\).</p>
+<p>A drive-thru car wash has <b>\(1\) wash bay</b> (\(\mu = 6\text{ cars/hr}\), exponential) and <b>\(1\) waiting spot</b> (cars arriving when both are full balk and leave). Cars arrive as \(\mathrm{Poisson}(\lambda = 6\text{ cars/hr})\). Each served car pays \(\$15\), and running the bay costs \(\$20/\text{hr}\).</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Identify \(N\) and find the steady-state rejection probability \(\pi_N\) (fraction or 4 d.p. &mdash; watch \(\rho = 1\)!): <input data-key="eq_q2_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Compute the car wash&rsquo;s expected <b>hourly net profit</b> (\(\$/\text{hr}\)): <input data-key="eq_q2_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> If the lot expands to unlimited waiting space (M/M/1) and the bay is sped up to \(\mu_{\text{new}} = 8/\text{hr}\) (still \(\lambda = 6/\text{hr}\)), find \(P(\text{queue delay } d \gt 0.25\text{ hr})\) (4 d.p.): <input data-key="eq_q2_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Capacity \(N = 1 + 1 = 2\) &amp; \(\rho = 1\):</b> Here \(\rho = \lambda/\mu = 6/6 = 1\) (Appendix A&rsquo;s \(\tfrac{1-\rho}{1-\rho^{N+1}}\) is \(0/0\)!). By rate balance \(6\pi_0 = 6\pi_1 = 6\pi_2\), all \(N+1 = 3\) states are equally likely: \(\pi_0 = \pi_1 = \pi_2 = \mathbf{1/3 \approx 0.3333}\).</p>
+  <p><b>(b) Expected hourly net profit:</b> Effective served rate is \(\lambda_{\text{eff}} = \lambda(1 - \pi_2) = 6(1 - \tfrac{1}{3}) = 4\text{ cars/hr}\) (equivalently \(\mu(1 - \pi_0) = 6(\tfrac{2}{3}) = 4\)). Net profit \(= 4(\$15) - \$20 = \mathbf{\$40/\text{hr}}\).</p>
+  <p><b>(c) Upgraded M/M/1 queue-delay tail (memorized!):</b> With \(\lambda = 6,\ \mu_{\text{new}} = 8\), \(\rho = 0.75 \lt 1\). Probability queue wait exceeds \(0.25\text{ hr}\) is \(P(d \gt 0.25) = \rho\,e^{-(\mu_{\text{new}}-\lambda)t} = 0.75\,e^{-(8-6)(0.25)} = 0.75\,e^{-0.5} \approx \mathbf{0.4549}\).</p>
+</div>
+</details>
 </div>
 
 <!-- EX4 BRIDGE -->
@@ -1119,6 +1396,27 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 </div>
 </div>
 
+<!-- EQ-D1 -->
+<div class="card part-q" data-k="eq_d1">
+<div class="part-q-banner"><b>How the Exam Tests D1 &middot; Full AHP Workflow (\(3\times 3\) Synthesis + \(2\times 2\) Shortcuts + Composite Score)</b><span class="badge part">Exam Test &middot; D1</span></div>
+<p class="exam-how"><b>Exam pattern:</b> AHP Q5 questions ask you to (1) sketch the 3-level hierarchy, (2) synthesize the criteria matrix \(A\) and verify \(CR \le 0.10\) with the <b>provided \(RI\)</b>, (3) extract \(2\times 2\) alternative priorities under each criterion, and (4) multiply \((\text{Level 3})\times(\text{Level 2})\) to rank the alternatives.</p>
+<p>A team compares two cloud platforms <b>Alpha</b> and <b>Beta</b> across <b>Security (\(S\))</b>, <b>Cost (\(C\))</b>, and <b>Latency (\(L\))</b> with criteria pairwise matrix
+\[A = \begin{bmatrix}1 & 2 & 5 \\ 1/2 & 1 & 3 \\ 1/5 & 1/3 & 1\end{bmatrix} \quad (\text{Provided: } RI = 0.58).\]
+Pairwise preference of <b>Alpha over Beta</b> on each criterion is \(a_{\text{Alpha,Beta}}^{(S)} = 3\) on Security, \(a_{\text{Alpha,Beta}}^{(C)} = 1/4\) on Cost, and \(a_{\text{Alpha,Beta}}^{(L)} = 1\) on Latency.</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Synthesize \(A\) (column-normalize, then row-average) to find Security&rsquo;s weight \(w_S\) (4 d.p.): <input data-key="eq_d1_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Find the local priority of <b>Alpha</b> under the <b>Cost</b> criterion (exact): <input data-key="eq_d1_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> Compute the overall composite priority of <b>Alpha</b> (4 d.p.): <input data-key="eq_d1_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; consistency check (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Criteria synthesis &amp; \(CR\):</b> Col sums of \(A\) are \([1.7000,\ 3.3333,\ 9.0000]\). Normalized rows average to \(w = [\mathbf{0.5813},\ 0.3091,\ 0.1096]^T\). Consistency check: \(Aw = [1.7465,\ 0.9285,\ 0.3289]^T \implies \lambda_{\max} = 3.0032,\ CI = 0.0016,\ CR = 0.0016/0.58 = 0.0028 \le 0.10\) (consistent!).</p>
+  <p><b>(b) \(2\times 2\) local priorities:</b> Using \([a/(a+1),\ 1/(a+1)]^T\): Security (\(a=3\)) gives \([0.75,\ 0.25]^T\); Cost (\(a=1/4\)) gives \([\mathbf{0.20},\ 0.80]^T\); Latency (\(a=1\)) gives \([0.50,\ 0.50]^T\).</p>
+  <p><b>(c) Composite ranking:</b> \(\text{Alpha} = 0.75(0.5813) + 0.20(0.3091) + 0.50(0.1096) = \mathbf{0.5526}\) vs \(\text{Beta} = 0.4474 \implies\) <b>Recommend Alpha</b>.</p>
+</div>
+</details>
+</div>
+
 <!-- D2 -->
 <div class="card" data-k="d2">
 <h3>D2. Risk: Decision Trees, Backward Induction &amp; Value of Information (EVSI) <span class="badge focus">Exam focus</span> <span class="tag">High yield Q5</span></h3>
@@ -1186,13 +1484,37 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 Remove the \(\$20\text{k}\) test cost (if the optimal choices after Pos/Neg stay unchanged, add back \(\$20\text{k}\) to every Test leaf): \(EVWSI = 125 + 20 = \$145\text{k}\). Thus \(EVSI = 145 - 120 = \mathbf{\$25\text{k}}\) (NOT \(125 - 120 = \$5\text{k}\)!). Always double-check whether removing the test cost flips any inner decision node!</p>
 </div>
 
-<div class="pit"><b>Pitfalls:</b> (1) <b>Sunk costs in tips:</b> Every terminal leaf MUST subtract ALL costs incurred along the path from root to that leaf (e.g., agent fee even when negotiation fails, like in `three-questions` Q1!). (2) <b>EVWSI requires a COSTLESS test:</b> Do not subtract the test fee when computing EVWSI, or you will underestimate EVSI by the test fee!</div>
+<div class="pit"><b>Pitfalls:</b> (1) <b>Sunk costs in tips:</b> Every terminal leaf MUST subtract ALL costs incurred along the path from root to that leaf (e.g., agent fee even when negotiation fails, like in <a class="cite" href="../../resources/part-3/three-questions.pdf#page=1" data-pages="three-questions:1,2,3">Sample Q1 (JJ Ambassador)</a>!). (2) <b>EVWSI requires a COSTLESS test:</b> Do not subtract the test fee when computing EVWSI, or you will underestimate EVSI by the test fee!</div>
 
 <div class="refs"><b>References:</b> <a class="cite" href="../../resources/part-3/decision-analysis-decision-tree.pdf#page=7" data-pages="decision-analysis-decision-tree:7,8,9,10,11,12,13,14,15,16">Decision Tree pp. 7&ndash;16 (conventions &amp; fold-back)</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-decision-tree.pdf#page=21" data-pages="decision-analysis-decision-tree:21,22,23,24,25,26,27,28,29,30,31">Chocola Multi-Stage Tree pp. 21&ndash;31</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-decision-tree.pdf#page=72" data-pages="decision-analysis-decision-tree:72,73,74,75,76,77">Value of Information (EVSI) pp. 72&ndash;77</a> &middot; <a class="cite" href="../../resources/part-3/three-questions.pdf#page=1" data-pages="three-questions:1,2,3">Q1 (JJ Ambassador) pp. 1&ndash;3</a> &middot; <a class="cite" href="../../resources/part-3/three-questions-solutions.pdf#page=1" data-pages="three-questions-solutions:1,2,3,4">Q1 Solution pp. 1&ndash;4</a></div>
 
 <div class="chk">
   <div class="chk-row">If optimal expected profit with a <b>costless</b> market study is \(\$145\text{k}\) and optimal expected profit without the study is \(\$120\text{k}\), find the maximum amount (EVSI, in \(\$ \text{k}\)) the firm should pay for the study: <input data-key="d2"> <button class="btn">check</button><span class="fb"></span></div>
 </div>
+</div>
+
+<!-- EQ-D2 -->
+<div class="card part-q" data-k="eq_d2">
+<div class="part-q-banner"><b>How the Exam Tests D2 &middot; Sunk Path Fees, Possible Actual Payoffs &amp; EVSI</b><span class="badge part">Exam Test &middot; D2</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Directly mirrors <a class="cite" href="../../resources/part-3/three-questions.pdf#page=1" data-pages="three-questions:1,2,3">Lecturer Sample Q1 (JJ Ambassador)</a>: deduct <em>every</em> fee incurred along each root-to-leaf path, fold back right-to-left, list the <b>actual</b> net profits/losses reachable under your chosen strategy, and compute <b>EVSI</b> with the advisor fee set to zero.</p>
+<p>A contractor can <b>Bid Directly</b> (bid prep costs \(\$30\text{k}\); wins \(\$150\text{k}\) contract with prob \(0.40\) or \(\$0\) with prob \(0.60\)), <b>Walk Away</b> (\(\$0\)), OR first hire an <b>Advisor for \(\$5\text{k}\)</b> (non-refundable). The Advisor reports <b>Favorable</b> (prob \(0.50\)) or <b>Unfavorable</b> (prob \(0.50\)): if Favorable, bidding (still \(\$30\text{k}\) prep!) wins with prob \(0.75\); if Unfavorable, bidding wins with prob \(0.05\).</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Fold back the full decision tree to find the maximum expected net profit (in \(\$ \text{k}\), 2 d.p.): <input data-key="eq_d2_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Under your optimal strategy, state the <b>worst possible actual net outcome</b> (in \(\$ \text{k}\), include minus sign!): <input data-key="eq_d2_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> Compute <b>EVSI</b> &mdash; the maximum fee (in \(\$ \text{k}\), 2 d.p.) worth paying the Advisor: <input data-key="eq_d2_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Fold-back:</b><br>
+  &bull; <em>No Advisor:</em> Bid Directly \(= 0.40(150-30) + 0.60(-30) = 48 - 18 = \$30\text{k}\) vs Walk Away \(\$0 \implies EVWOI = \$30\text{k}\).<br>
+  &bull; <em>Hire Advisor (\(\$5\text{k}\) sunk):</em><br>
+  &nbsp;&nbsp;&ndash; After <b>Favorable</b>: Bid leaves are \(150 - 30 - 5 = +\$115\text{k}\) (\(0.75\)) and \(-30 - 5 = -\$35\text{k}\) (\(0.25\)), giving \(EV = 0.75(115) + 0.25(-35) = \$77.5\text{k} \gt -\$5\text{k}\) (Walk Away) \(\implies\) <b>Bid</b>.<br>
+  &nbsp;&nbsp;&ndash; After <b>Unfavorable</b>: Bid gives \(0.05(115) + 0.95(-35) = -\$27.5\text{k} \lt -\$5\text{k}\) \(\implies\) <b>Walk Away (\(-\$5\text{k}\))</b>.<br>
+  &nbsp;&nbsp;&ndash; Advisor EV \(= 0.50(77.5) + 0.50(-5) = \mathbf{\$36.25\text{k}} \gt \$30\text{k}\) \(\implies\) <b>Hire Advisor; Bid iff Favorable!</b></p>
+  <p><b>(b) Possible actual net payoffs along optimal branches:</b> \(+\$115\text{k}\) (Fav &amp; Win), \(\mathbf{-\$35\text{k}}\) (Fav &amp; Lose &mdash; worst actual outcome!), or \(-\$5\text{k}\) (Unfav &amp; Walk Away).</p>
+  <p><b>(c) EVSI (costless Advisor, fee \(= 0\)):</b> Fav \(\to 0.75(120)+0.25(-30) = \$82.5\text{k}\); Unfav \(\to\) Walk Away \(\$0\). Thus \(EVWSI = 0.50(82.5) + 0.50(0) = \$41.25\text{k}\), giving \(EVSI = 41.25 - 30 = \mathbf{\$11.25\text{k}}\).</p>
+</div>
+</details>
 </div>
 
 <!-- D3 -->
@@ -1261,6 +1583,35 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
 </div>
 </div>
 
+<!-- EQ-D3 -->
+<div class="card part-q" data-k="eq_d3">
+<div class="part-q-banner"><b>How the Exam Tests D3 &middot; When Expected Utility \(E[u]\) Reverses the \(EV\) Choice</b><span class="badge part">Exam Test &middot; D3</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Utility sub-questions pit a high-\(EV\) risky gamble against a safer gamble, asking you to replace payoffs with \(u(x)\), show how \(E[u]\) flips the optimal decision, and compute Certainty Equivalent \(CE\), Risk Premium \(RP = EV - CE\), and risk attitude.</p>
+<p>For payoffs \(x \in [\$0,\ \$100\text{k}]\) (measured in \(\$ \text{k}\)), an executive&rsquo;s VNM utility is \(u(x) = \sqrt{x / 100}\). Compare:<br>
+&bull; <b>Venture A:</b> \(\$100\text{k}\) (prob \(0.5\)) or \(\$0\text{k}\) (prob \(0.5\)) &mdash; note \(EV(A) = \$50\text{k},\ E[u(A)] = 0.50\).<br>
+&bull; <b>Venture B:</b> \(\$64\text{k}\) (prob \(0.5\)) or \(\$16\text{k}\) (prob \(0.5\)) &mdash; note \(EV(B) = \$40\text{k}\).</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> Compute the expected utility \(E[u(\text{Venture B})]\): <input data-key="eq_d3_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Solve \(u(CE_B) = E[u(B)]\) for the Certainty Equivalent \(CE(\text{Venture B})\) (in \(\$ \text{k}\)): <input data-key="eq_d3_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> Which venture should the executive select, and what is her risk attitude?
+    <select data-key="eq_d3_c">
+      <option value="">&mdash; choose &mdash;</option>
+      <option value="Venture A higher EV">Venture A (higher EV = $50k &gt; $40k)</option>
+      <option value="Venture B risk-averse">Venture B (higher E[u] = 0.60 &gt; 0.50; risk-averse since RP &gt; 0)</option>
+      <option value="Venture B risk-seeking">Venture B (risk-seeking since CE &gt; EV)</option>
+    </select>
+    <button class="btn">check</button><span class="fb"></span>
+  </div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; marking checkpoints (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Expected utility:</b> \(u(64) = \sqrt{0.64} = 0.80\) and \(u(16) = \sqrt{0.16} = 0.40\), so \(E[u(B)] = 0.5(0.80) + 0.5(0.40) = \mathbf{0.60}\).</p>
+  <p><b>(b) Certainty Equivalent &amp; Risk Premium:</b> \(\sqrt{CE_B / 100} = 0.60 \implies CE_B = 100(0.36) = \mathbf{\$36\text{k}}\) (vs \(CE_A = 100(0.50^2) = \$25\text{k}\)). Risk premium of B is \(RP(B) = EV(B) - CE_B = 40 - 36 = +\$4\text{k} \gt 0\).</p>
+  <p><b>(c) Decision &amp; attitude:</b> Because \(E[u(B)] = 0.60 \gt 0.50 = E[u(A)]\) (equivalently \(CE_B = \$36\text{k} \gt \$25\text{k} = CE_A\)), choose <b>Venture B</b>; concave \(u\) and \(RP \gt 0\) confirm she is <b>risk-averse</b>.</p>
+</div>
+</details>
+</div>
+
 <!-- D4 -->
 <div class="card" data-k="d4">
 <h3>D4. Uncertainty: All Five Decision Criteria (Payoff vs Cost Tables!) <span class="badge focus">Exam focus</span> <span class="tag">Fast Q5 marks</span></h3>
@@ -1302,6 +1653,26 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
 </div>
 </div>
 
+<!-- EQ-D4 -->
+<div class="card part-q" data-k="eq_d4">
+<div class="part-q-banner"><b>How the Exam Tests D4 &middot; COST-Table Polarity Trap, Calibrating \(C_{\text{opt}}\) &amp; Savage Regret</b><span class="badge part">Exam Test &middot; D4</span></div>
+<p class="exam-how"><b>Exam pattern:</b> Uncertainty sub-questions love giving a <b>COST</b> matrix instead of a profit matrix (flipping Pessimism to Minimax, Hurwicz to \(C_{\text{opt}}\cdot\min + (1-C_{\text{opt}})\cdot\max\), and column-best \(g_j^*\) to \(\min_i g_{ij}\), while Savage Regret <em>still</em> finishes with Minimax!) and calibrating \(C_{\text{opt}}\) from an indifference statement.</p>
+<p>Three backup-power contracts have <b>annual COSTS (in \(\$ \text{k}\), lower is better!)</b> across three outage states \(S_1, S_2, S_3\):<br>
+\(D_1 = [20,\ 50,\ 90]\), &nbsp; \(D_2 = [35,\ 45,\ 65]\), &nbsp; \(D_3 = [50,\ 52,\ 58]\).</p>
+<div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
+  <div class="chk-row"><b>(a)</b> The plant manager is indifferent between contract \(D_1\) (best cost \(20\), worst cost \(90\)) and a guaranteed cost of \(\$62\text{k}\). Find her optimism index \(C_{\text{opt}}\): <input data-key="eq_d4_a"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> Using that \(C_{\text{opt}}\), find the winning (minimum) Hurwicz expected cost \(\min_i H_i\) across \(D_1, D_2, D_3\) (in \(\$ \text{k}\)): <input data-key="eq_d4_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(c)</b> Build the <b>cost regret matrix</b> \(r_{ij} = g_{ij} - \min_k g_{kj}\) and find the <b>Savage minimax regret</b> value (in \(\$ \text{k}\)): <input data-key="eq_d4_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Worked exam solution &amp; all 5 cost criteria (attempt all 3 first)</summary>
+<div class="sol-body">
+  <p><b>(a) Calibrating \(C_{\text{opt}}\) on costs:</b> Best cost in \(D_1\) is \(20\); worst is \(90\). Equating \(20\,C_{\text{opt}} + 90(1 - C_{\text{opt}}) = 62 \implies 70\,C_{\text{opt}} = 28 \implies C_{\text{opt}} = \mathbf{0.4}\).</p>
+  <p><b>(b) Hurwicz on costs (minimize!):</b> \(H(D_1) = 62\); \(H(D_2) = 0.4(35) + 0.6(65) = 14 + 39 = \mathbf{53}\); \(H(D_3) = 0.4(50) + 0.6(58) = 54.8 \implies\) choose <b>\(D_2\)</b> (\(\$53\text{k}\)). (Also: Pessimism Minimax \(= \min(90,65,58) = 58 \to D_3\); Optimism Minimin \(= \min(20,35,50) = 20 \to D_1\); Laplace averages \(= [53.33,\ 48.33,\ 53.33] \to D_2\).)</p>
+  <p><b>(c) Savage Regret on costs:</b> Column <b>minimum</b> costs are \(g_j^* = [20,\ 45,\ 58]\). Regret rows \(r_{ij} = g_{ij} - g_j^*\): \(D_1 = [0,\ 5,\ 32]\) (max \(32\)), \(D_2 = [15,\ 0,\ 7]\) (max \(\mathbf{15}\)), \(D_3 = [30,\ 7,\ 0]\) (max \(30\)). Minimax regret \(= \min(32, 15, 30) = \mathbf{15}\) (choose <b>\(D_2\)</b>).</p>
+</div>
+</details>
+</div>
+
 <!-- EX5 CAPSTONE BRIDGE -->
 <div class="card exam-q" data-k="ex5">
 <div class="exam-banner"><b>Exam-Style Capstone Q5 &middot; Full Part 3 Decision Analysis (AHP + Decision Tree / EVSI + Savage Regret)</b><span class="badge exam">20-mark style</span></div>
@@ -1337,7 +1708,7 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
 
 <dialog id="srcDlg"><div class="row" style="justify-content:space-between;position:sticky;top:-14px;background:var(--surface);padding:6px 0;z-index:2;border-bottom:1px solid var(--border)"><b id="srcTitle"></b><span><a id="srcOpen" target="_blank">Open PDF</a> <button class="btn" id="srcClose">Close</button></span></div><div id="srcImgs"></div></dialog>
 
-<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l3": 6.0, "l3b": -2.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "q1": 0.5, "q1b": 1.0, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0}</script>
+<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l3": 6.0, "l3b": -2.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "q1": 0.5, "q1b": 1.0, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "eq_l1_a": 54.0, "eq_l1_b": 60.0, "eq_l1_c": 4.0, "eq_l2_a": 5.0, "eq_l2_b": 8.0, "eq_l2_c": 24.0, "eq_l3_a": -3.0, "eq_l3_b": 390.0, "eq_l3_c": 6.0, "eq_l4_a": 20.5, "eq_l4_b": 19.0, "eq_l4_c": 19.0, "eq_n1_a": -24.0, "eq_n1_b": "saddle point", "eq_n1_c": 0.0, "eq_n2_a": 3.0, "eq_n2_b": 4.0, "eq_n2_c": 18.0, "eq_n3_a": "dual feasibility", "eq_n3_b": 2.0, "eq_n3_c": 0.6, "eq_r1_a": 0.594, "eq_r1_b": 0.2231, "eq_r1_c": 4.0, "eq_r2_a": 0.44, "eq_r2_b": 2.5, "eq_r2_c": 0.3333, "eq_r3_a": 0.1205, "eq_r3_b": 0.3374, "eq_r3_c": "augment to pair", "eq_q1_a": -5.0, "eq_q1_b": 1.2, "eq_q1_c": 1.4286, "eq_q2_a": 0.3333, "eq_q2_b": 40.0, "eq_q2_c": 0.4549, "eq_d1_a": 0.5813, "eq_d1_b": 0.2, "eq_d1_c": 0.5526, "eq_d2_a": 36.25, "eq_d2_b": -35.0, "eq_d2_c": 11.25, "eq_d3_a": 0.6, "eq_d3_b": 36.0, "eq_d3_c": "Venture B risk-averse", "eq_d4_a": 0.4, "eq_d4_b": 53.0, "eq_d4_c": 15.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0}</script>
 <script>
 (function () {
   var KEY = 'ee6204-final-primer-v1';
@@ -1349,7 +1720,16 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
     'l4:branch further': 'Since LP relaxation 19.8 <= incumbent 20, no integer descendant can ever beat 20.',
     'l4:round down': 'Rounding fractional solutions is never valid in B&B; prune because 19.8 <= 20.',
     'n1b:strict local min': 'Positive definite needs A1 > 0 AND A2 > 0; here A1 = -4 < 0.',
-    'n1b:saddle point': 'A 2x2 saddle has det(H) = A2 < 0; here A1 = -4 < 0 and A2 = +8 > 0 (alternating -> negative definite).'
+    'n1b:saddle point': 'A 2x2 saddle has det(H) = A2 < 0; here A1 = -4 < 0 and A2 = +8 > 0 (alternating -> negative definite).',
+    'eq_n1_b:strict local min': 'At P1 = (-2,3), A1 = -12 < 0 and A2 = -24 < 0, not both positive.',
+    'eq_n1_b:strict local max': 'Negative definite needs A1 < 0 AND A2 > 0! Here A2 = -24 < 0 (opposite-sign eigenvalues -> saddle).',
+    'eq_n3_a:stationarity': 'Stationarity holds by construction because mu1=1.5, mu2=-2.5 were solved from grad_x L = 0.',
+    'eq_n3_a:primal feasibility': 'At (3, 2.5), g1 = 0 <= 0 and g2 = 0 <= 0, so primal feasibility holds.',
+    'eq_n3_a:complementary slackness': 'Both g1 = 0 and g2 = 0 at (3, 2.5), so mu_j * g_j = 0 holds; it is mu2 = -2.5 < 0 that fails!',
+    'eq_r3_c:Bn alone is DTMC': 'Knowing Bn = 0 alone does not tell you whether Bn-1 = 0 already triggered an order arriving next week.',
+    'eq_r3_c:switch to CTMC': 'Inspections and deliveries still happen on discrete weekly ticks; augment the discrete state to (Bn-1, Bn).',
+    'eq_d3_c:Venture A higher EV': 'Under VNM utility, maximize expected utility E[u] (0.60 > 0.50), not raw dollar EV!',
+    'eq_d3_c:Venture B risk-seeking': 'Here CE(B) = $36k < EV(B) = $40k (RP = +$4k > 0 and concave sqrt utility), which means risk-averse.'
   };
   var st = {};
   try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}

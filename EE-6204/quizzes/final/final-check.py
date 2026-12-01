@@ -129,6 +129,167 @@ P["d2"] = r4(145 - 120)                                              # 25.0
 P["d3"] = r4(rp_d3)                                                  # 100.0
 P["d4"] = r4(0.3 * 40 + 0.7 * 100)                                   # 82.0
 
+# ---------------- Part-level "How the Exam Tests" questions (EQ-L1..EQ-D4) ----------------
+# EQ-L1: max 6x1 + 9x2 s.t. x1 + 2x2 <= 12, 2x1 + x2 <= 12
+# Pivot 1: x2 enters, s1 leaves (ratio 12/2=6 vs 12/1=12) -> (0, 6), z = 54
+# Pivot 2: x1 enters, s2 leaves -> x1+2x2=12 & 2x1+x2=12 => (4, 4), z* = 6*4 + 9*4 = 60
+# Alt optima when z = 6x1 + 12x2: (0,6) gives 72, second corner (4,4) also gives 6*4+12*4 = 72
+assert 6 * 0 + 9 * 6 == 54
+assert 6 * 4 + 9 * 4 == 60
+assert 6 * 0 + 12 * 6 == 72 and 6 * 4 + 12 * 4 == 72
+P["eq_l1_a"] = r4(9 * 6)                                             # 54.0
+P["eq_l1_b"] = r4(6 * 4 + 9 * 4)                                     # 60.0
+P["eq_l1_c"] = r4(4)                                                 # 4.0
+
+# EQ-L2: max 9x1 + 12x2 + 8x3 s.t. x1+2x2+x3<=14, 2x1+x2+2x3<=16; XB=[x1,x2], S=1/3[[-1,2],[2,-1]]
+S_eql2 = [[F(-1, 3), F(2, 3)], [F(2, 3), F(-1, 3)]]
+xB_eql2 = matvec(S_eql2, [F(14), F(16)])
+assert xB_eql2 == [F(6), F(4)]
+y_eql2 = [9 * S_eql2[0][0] + 12 * S_eql2[1][0], 9 * S_eql2[0][1] + 12 * S_eql2[1][1]]
+assert y_eql2 == [F(5), F(2)]
+assert y_eql2[0] * 1 + y_eql2[1] * 2 - 8 == 1  # rc(x3) = +1 >= 0
+# c1 = 9 + d => y_new = [5 - d/3, 2 + 2d/3]; slack >= 0 => -3 <= d <= 15; rc(x3) = 1 + d >= 0 => d >= -1
+P["eq_l2_a"] = r4(y_eql2[0])                                         # 5.0
+P["eq_l2_b"] = r4(9 - 1)                                             # 8.0
+P["eq_l2_c"] = r4(9 + 15)                                            # 24.0
+
+# EQ-L3: Transportation S=[40,50], D=[30,35,25], C=[[5,4,8],[4,6,5]]
+# Initial BFS: x11=30, x12=10, x22=25, x23=25 (cost 465); u=[0,2], v=[5,4,3] -> rc21 = 4-2-5 = -3
+assert 30 * 5 + 10 * 4 + 25 * 6 + 25 * 5 == 465
+rc21_l3 = 4 - 2 - 5
+theta_l3 = min(25, 30)
+opt_cost_l3 = 465 + rc21_l3 * theta_l3
+assert 5 * 5 + 35 * 4 + 25 * 4 + 25 * 5 == opt_cost_l3
+# Optimal potentials u=[0,-1], v=[5,4,6] -> rc13 = c13 - 0 - 6 >= 0 => c13 >= 6
+assert 8 - 0 - 6 == 2 and 6 - (-1) - 4 == 3
+P["eq_l3_a"] = r4(rc21_l3)                                           # -3.0
+P["eq_l3_b"] = r4(opt_cost_l3)                                       # 390.0
+P["eq_l3_c"] = r4(0 + 6)                                             # 6.0
+
+# EQ-L4: ILP max 4x1 + 3x2 s.t. 2x1 + 3x2 <= 14, 2x1 + x2 <= 9, integer
+# Root: (13/4, 5/2) -> z = 4*(13/4) + 3*(5/2) = 20.5
+z_root_l4 = 4 * F(13, 4) + 3 * F(5, 2)
+assert z_root_l4 == F(41, 2)
+# Node 1b (x1 <= 3, x2 >= 3): x2 = 3 => x1 = (14-9)/2 = 2.5 -> z = 4*2.5 + 3*3 = 19.0
+z_1b_l4 = 4 * F(5, 2) + 3 * F(3)
+best_int_l4 = max(
+    4 * x1 + 3 * x2
+    for x1 in range(6) for x2 in range(6)
+    if 2 * x1 + 3 * x2 <= 14 and 2 * x1 + x2 <= 9
+)
+assert best_int_l4 == 19
+P["eq_l4_a"] = r4(z_root_l4)                                         # 20.5
+P["eq_l4_b"] = r4(z_1b_l4)                                           # 19.0
+P["eq_l4_c"] = r4(best_int_l4)                                       # 19.0
+
+# EQ-N1: f(x1,x2) = x1^3 - 12x1 + x2^2 - 6x2 + 25 -> stationary (-2,3) and (2,3)
+det_P1_n1 = (6 * (-2)) * 2 - 0
+f_P2_n1 = 2 ** 3 - 12 * 2 + 3 ** 2 - 6 * 3 + 25
+assert (6 * 2) > 0 and (6 * 2) * 2 > 0
+P["eq_n1_a"] = r4(det_P1_n1)                                         # -24.0
+P["eq_n1_b"] = "saddle point"
+P["eq_n1_c"] = r4(f_P2_n1)                                           # 0.0
+
+# EQ-N2: max x1*x2 s.t. x1 + 2x2 - 12 = 0 => min -x1*x2 + lam*(x1 + 2x2 - 12)
+# -x2 + lam = 0, -x1 + 2lam = 0 => x1=6, x2=3, lam=3; on M (y1 = -2y2): -2*y1*y2 = 4*y2^2
+lam_eqn2 = F(3); x1_eqn2 = 2 * lam_eqn2; x2_eqn2 = lam_eqn2
+assert x1_eqn2 + 2 * x2_eqn2 == 12
+c_eqn2 = -2 * (-2) * 1
+P["eq_n2_a"] = r4(lam_eqn2)                                          # 3.0
+P["eq_n2_b"] = r4(c_eqn2)                                            # 4.0
+P["eq_n2_c"] = r4(x1_eqn2 * x2_eqn2)                                 # 18.0
+
+# EQ-N3: min (x1-1)^2 + (x2-1)^2 s.t. g1 = 8 - x1 - 2x2 <= 0, g2 = x1 - 3 <= 0
+# At (3, 2.5): 2*(3-1) - mu1 + mu2 = 0, 2*(2.5-1) - 2*mu1 = 0 => mu1=1.5, mu2=-2.5 < 0 (dual feas fails)
+# True KKT: (2, 3), mu1* = 2, mu2* = 0; tighten x1+2x2 >= 8.3 => -x1-2x2 <= -8.3 => d_beta1 = -0.3 => df = -2*(-0.3) = +0.6
+mu1_eqn3 = F(2)
+assert 2 * (2 - 1) - mu1_eqn3 == 0 and 2 * (3 - 1) - 2 * mu1_eqn3 == 0
+P["eq_n3_a"] = "dual feasibility"
+P["eq_n3_b"] = r4(mu1_eqn3)                                          # 2.0
+P["eq_n3_c"] = r4(-float(mu1_eqn3) * (-0.3))                         # 0.6
+
+# EQ-R1: Type A (3/hr) + Type B (2/hr), Express prob 0.4 => lam_E = 2/hr
+lam_E = 0.4 * (3 + 2)
+P["eq_r1_a"] = r4(1 - poisson_pmf(lam_E * 1.0, 0) - poisson_pmf(lam_E * 1.0, 1))  # 0.594
+P["eq_r1_b"] = r4(math.exp(-lam_E * 0.75))                                        # 0.2231
+P["eq_r1_c"] = r4(1 / 0.25)                                                       # 4.0
+
+# EQ-R2: P = [[0.6,0.4,0],[0.2,0.5,0.3],[0,0.4,0.6]]
+P_eqr2 = [[F(3, 5), F(2, 5), F(0)], [F(1, 5), F(1, 2), F(3, 10)], [F(0), F(2, 5), F(3, 5)]]
+p2_00 = sum(P_eqr2[0][k] * P_eqr2[k][0] for k in range(3))
+t0_eqr2 = F(1, 1 - P_eqr2[0][0])
+y_eqr2 = [F(2, 9), F(4, 9), F(3, 9)]
+for j in range(3):
+    assert sum(y_eqr2[i] * P_eqr2[i][j] for i in range(3)) == y_eqr2[j]
+assert sum(y_eqr2) == 1
+P["eq_r2_a"] = r4(p2_00)                                             # 0.44
+P["eq_r2_b"] = r4(t0_eqr2)                                           # 2.5
+P["eq_r2_c"] = r4(y_eqr2[2])                                         # 0.3333
+
+# EQ-R3: Camera shop S=3, s=1 (restock to 3 if Xn <= 1), D ~ Poisson(1.2)
+p10_eqr3 = 1 - sum(poisson_pmf(1.2, k) for k in range(3))
+p20_eqr3 = 1 - sum(poisson_pmf(1.2, k) for k in range(2))
+P["eq_r3_a"] = r4(p10_eqr3)                                          # 0.1205
+P["eq_r3_b"] = r4(p20_eqr3)                                          # 0.3374
+P["eq_r3_c"] = "augment to pair"
+
+# EQ-Q1: CNC CTMC s=5, p=3, f=2, r=4; discard (2->0) vs resume (2->1)
+q11_eqq1 = -(3 + 2)
+pi1_disc = F(1, 1 + F(3 + 2, 5) + F(2, 4))  # (5/5 + 1 + 2/4)^-1 = 1 / 2.5 = 0.4
+R_disc = 3 * pi1_disc
+pi1_res = F(1, F(3, 5) + 1 + F(2, 4))       # (0.6 + 1 + 0.5)^-1 = 10/21
+R_res = 3 * pi1_res
+P["eq_q1_a"] = r4(q11_eqq1)                                          # -5.0
+P["eq_q1_b"] = r4(R_disc)                                            # 1.2
+P["eq_q1_c"] = r4(R_res)                                             # 1.4286
+
+# EQ-Q2: Car wash 1 bay (mu=6) + 1 wait spot => N=2, lam=6 => rho=1 => pi_k = 1/3
+pi2_eqq2 = F(1, 2 + 1)
+net_prof_eqq2 = 6 * (1 - pi2_eqq2) * 15 - 20
+pd_eqq2 = (6 / 8) * math.exp(-(8 - 6) * 0.25)
+P["eq_q2_a"] = r4(pi2_eqq2)                                          # 0.3333
+P["eq_q2_b"] = r4(net_prof_eqq2)                                     # 40.0
+P["eq_q2_c"] = r4(pd_eqq2)                                           # 0.4549
+
+# EQ-D1: AHP A=[[1,2,5],[1/2,1,3],[1/5,1/3,1]], RI=0.58; 2x2 prefs S:3, C:1/4, L:1
+w_eqd1, _, _, cr_eqd1 = ahp_eval([[1, 2, 5], [1 / 2, 1, 3], [1 / 5, 1 / 3, 1]], 0.58)
+assert cr_eqd1 <= 0.10
+loc_S = 3 / (3 + 1); loc_C = (1 / 4) / (1 / 4 + 1); loc_L = 1 / (1 + 1)
+comp_alpha = loc_S * w_eqd1[0] + loc_C * w_eqd1[1] + loc_L * w_eqd1[2]
+P["eq_d1_a"] = r4(w_eqd1[0])                                         # 0.5813
+P["eq_d1_b"] = r4(loc_C)                                             # 0.2
+P["eq_d1_c"] = r4(comp_alpha)                                        # 0.5526
+
+# EQ-D2: Decision tree Bid prep=30, Win=150 (p=0.40), Advisor fee=5, Fav(0.5)->0.75, Unfav(0.5)->0.05
+assert 0.5 * 0.75 + 0.5 * 0.05 == 0.40
+evwoi_d2 = max(0.40 * (150 - 30) + 0.60 * (-30), 0.0)                # 30.0
+ev_fav_bid = 0.75 * (150 - 30 - 5) + 0.25 * (-30 - 5)                # 77.5 > -5
+ev_unfav_bid = 0.05 * (150 - 30 - 5) + 0.95 * (-30 - 5)              # -27.5 < -5
+ev_adv_d2 = 0.50 * max(ev_fav_bid, -5.0) + 0.50 * max(ev_unfav_bid, -5.0)  # 36.25
+evwsi_d2 = 0.50 * max(0.75 * 120 + 0.25 * (-30), 0.0) + 0.50 * max(0.05 * 120 + 0.95 * (-30), 0.0)  # 41.25
+P["eq_d2_a"] = r4(max(evwoi_d2, ev_adv_d2))                          # 36.25
+P["eq_d2_b"] = r4(-30 - 5)                                           # -35.0
+P["eq_d2_c"] = r4(evwsi_d2 - evwoi_d2)                               # 11.25
+
+# EQ-D3: u(x) = sqrt(x/100); Venture A: (100, 0.5; 0, 0.5), Venture B: (64, 0.5; 16, 0.5)
+eu_A = 0.5 * math.sqrt(100 / 100) + 0.5 * 0.0
+eu_B = 0.5 * math.sqrt(64 / 100) + 0.5 * math.sqrt(16 / 100)
+ce_B = 100 * (eu_B ** 2)
+assert eu_B > eu_A and (0.5 * 64 + 0.5 * 16) - ce_B > 0
+P["eq_d3_a"] = r4(eu_B)                                              # 0.6
+P["eq_d3_b"] = r4(ce_B)                                              # 36.0
+P["eq_d3_c"] = "Venture B risk-averse"
+
+# EQ-D4: COST table D1=[20,50,90], D2=[35,45,65], D3=[50,52,58]; D1 indifferent to sure cost 62
+C_eqd4 = [[20, 50, 90], [35, 45, 65], [50, 52, 58]]
+copt_d4 = F(90 - 62, 90 - 20)                                        # 28/70 = 0.4
+H_d4 = [copt_d4 * min(r) + (1 - copt_d4) * max(r) for r in C_eqd4]
+cmin_d4 = [min(C_eqd4[i][j] for i in range(3)) for j in range(3)]
+max_reg_d4 = [max(C_eqd4[i][j] - cmin_d4[j] for j in range(3)) for i in range(3)]
+P["eq_d4_a"] = r4(copt_d4)                                           # 0.4
+P["eq_d4_b"] = r4(min(H_d4))                                         # 53.0
+P["eq_d4_c"] = r4(min(max_reg_d4))                                   # 15.0
+
 # ---------------- Exam-style bridge questions (EX1..EX5) ----------------
 # EX1: max 8x1 + 6x2 s.t. 2x1 + x2 <= 20, x1 + 2x2 <= 22
 S_ex1 = [[F(2, 3), F(-1, 3)], [F(-1, 3), F(2, 3)]]
@@ -222,6 +383,12 @@ def page_checks(f):
     dup = {i for i in ids if ids.count(i) > 1}
     if dup:
         bad += 1; print("DUPLICATE progress keys", f.name, dup)
+    dkeys = re.findall(r'data-key="([^"]+)"', txt)
+    dup_dk = {i for i in dkeys if dkeys.count(i) > 1}
+    if dup_dk:
+        bad += 1; print("DUPLICATE data-key", f.name, dup_dk)
+    if set(dkeys) != set(P):
+        bad += 1; print("DATA-KEY MISMATCH", f.name, "missing_in_P=", set(dkeys) - set(P), "missing_in_HTML=", set(P) - set(dkeys))
     # Check that every numeric input does NOT use inputmode="decimal" (iOS / key)
     if 'inputmode="decimal"' in txt:
         bad += 1; print("FORBIDDEN inputmode=decimal in", f.name)
