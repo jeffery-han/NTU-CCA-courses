@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE6203 Formula Sheet</title>
+<meta name="description" content="Phone formula sheet for the EE6203 final: base and derived formulas for all four questions.">
+<link rel="stylesheet" href="quiz-assets/katex/katex.min.css">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9; --surface: #fff; --surface-2: #eef1f5; --text: #14181f; --muted: #5b6472; --border: #d8dee7;
+  --accent: #1f6feb; --accent-soft: #e5efff; --success: #17794b; --success-soft: #e2f5ec;
+  --warning: #9a6200; --warning-soft: #fdf1dc; --danger: #b32130; --danger-soft: #fdeaec;
+  --radius: 14px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1117; --surface: #161b23; --surface-2: #1d232d; --text: #e7ecf3; --muted: #99a3b3; --border: #2a323e;
+  --accent: #6ea8ff; --accent-soft: #17233a; --success: #56d39b; --success-soft: #10281f;
+  --warning: #e5b567; --warning-soft: #2b2113; --danger: #ff8189; --danger-soft: #2e1519; } }
+:root[data-theme="dark"] {
+  --bg: #0e1117; --surface: #161b23; --surface-2: #1d232d; --text: #e7ecf3; --muted: #99a3b3; --border: #2a323e;
+  --accent: #6ea8ff; --accent-soft: #17233a; --success: #56d39b; --success-soft: #10281f;
+  --warning: #e5b567; --warning-soft: #2b2113; --danger: #ff8189; --danger-soft: #2e1519; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.app { display: grid; grid-template-columns: 270px minmax(0, 1fr); }
+nav.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 18px 14px; border-right: 1px solid var(--border); background: var(--surface); font-size: .9rem; }
+nav.toc b { display: block; margin-bottom: 8px; }
+nav.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 3px 6px; border-radius: 7px; text-decoration: none; color: var(--text); }
+nav.toc a:hover { background: var(--surface-2); }
+nav.toc .sc { color: var(--muted); font-family: var(--mono); font-size: .8rem; }
+nav.toc .sc.ok { color: var(--success); font-weight: 700; }
+nav.toc .tools { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+main { min-width: 0; max-width: 900px; padding: 24px 22px 120px; }
+h1 { font-size: 1.65rem; margin: 0 0 .4rem; }
+h2 { font-size: 1.25rem; margin: 2.2rem 0 .4rem; padding-top: .6rem; border-top: 2px solid var(--border); }
+h3 { font-size: 1.04rem; margin: 1.2rem 0 .3rem; }
+.sub { color: var(--muted); }
+.notice { background: var(--warning-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px; margin: 14px 0; }
+.notice.info { background: var(--accent-soft); }
+.btn { font: inherit; font-size: .92rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.fb { font-weight: 600; margin-left: 6px; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+a.cite { font-size: .85rem; }
+dialog { max-width: min(900px, 94vw); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 14px; }
+dialog img { width: 100%; display: block; margin: 8px 0; border: 1px solid var(--border); background: #fff; }
+dialog::backdrop { background: rgba(0, 0, 0, .5); }
+.row { display: flex; gap: 10px; align-items: center; }
+figure { margin: 10px 0; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+figure img, figure svg { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; }
+figcaption { color: #5b6472; font-size: .85rem; text-align: center; }
+.stem { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 8px 0 12px; }
+.step { border-left: 3px solid var(--border); padding: 4px 0 4px 12px; margin: 10px 0; }
+.step.done { border-left-color: var(--success); }
+.step p { margin: 4px 0; }
+.step input:not([type=checkbox]), .step select { font: inherit; font-size: .9rem; font-family: var(--mono); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 3px 7px; margin: 2px 4px 2px 0; }
+.step input.good, .step select.good { border-color: var(--success); }
+.step input.bad, .step select.bad { border-color: var(--danger); }
+details { margin: 4px 0; font-size: .94rem; }
+details summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+details.work[open] { background: var(--success-soft); border-radius: 8px; padding: 6px 10px; }
+details.hint[open] { background: var(--accent-soft); border-radius: 8px; padding: 6px 10px; }
+label.self { display: block; font-size: .92rem; margin-top: 6px; }
+.badge { display: inline-block; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0 9px; font-size: .75rem; font-weight: 700; vertical-align: middle; }
+h2 .badge { float: right; }
+table.sym { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 8px 0; display: block; overflow-x: auto; }
+table.sym th, table.sym td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; vertical-align: top; }
+table.sym th { background: var(--surface-2); }
+.pit { background: var(--danger-soft); border: 1px solid var(--border); border-left: 4px solid var(--danger); border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+.ex { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--success); border-radius: 10px; padding: 8px 14px; margin: 10px 0; }
+.rule { background: var(--warning-soft); border: 1px solid var(--border); border-left: 4px solid var(--warning); border-radius: 10px; padding: 8px 12px; margin: 10px 0; font-weight: 600; }
+.mock { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; margin: 8px 0 12px; }
+.mock > b { display: block; color: var(--accent); }
+.mock p { margin: 6px 0; }
+details.ans[open] { background: var(--surface); border-radius: 8px; padding: 6px 10px; }
+.badge.der { background: var(--success-soft); color: var(--success); }
+h3 .badge { vertical-align: middle; }
+.why { color: var(--danger); font-size: .9rem; margin: 3px 0; }
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  nav.toc #toc-links { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+  main { padding: 16px 16px 80px; }
+}
+</style>
+<body>
+<div class="app">
+<nav class="toc" aria-label="Contents">
+  <b>EE6203 &mdash; Formula sheet</b>
+  <div id="toc-links"></div>
+  <div class="tools">
+    <div hidden><b id="score">0</b><span id="total">0</span></div>
+    <p><button class="btn" id="theme">Theme</button><button class="btn" id="reset" hidden>Reset</button></p>
+  </div>
+</nav>
+<main>
+<h1>EE6203 formula sheet</h1>
+<p class="sub">Everything for the four exam questions on one page. <span class="badge">base</span> marks a formula worth memorising; <span class="badge der">derived</span> marks one you can rebuild from a base formula in a line or two, and the line is shown. Conventions follow the slides (Wen: \(e=r-y\); Lee: \(u=-Kx\), LQR cost with a \(\tfrac12\)). Unofficial.</p>
+
+<!-- ============ Q1 ============ -->
+<h2 id="f1" data-t="Q1 · Signals, z-transform">Q1 &middot; Signals and z-transform <span class="badge">Wen Ch 1&ndash;3</span></h2>
+<h3>Signal types (Wen pp. 12&ndash;15)</h3>
+<table class="sym">
+<tr><th>Signal</th><th>Time</th><th>Amplitude</th></tr>
+<tr><td>Continuous-time (analog)</td><td>continuous</td><td>continuous (a jump does not change this)</td></tr>
+<tr><td>Sampled-data</td><td>discrete</td><td>continuous</td></tr>
+<tr><td>Digital</td><td>discrete</td><td><b>quantised</b></td></tr>
+</table>
+
+<h3>Definition and table <span class="badge">base</span></h3>
+$$X(z)=\sum_{k=0}^{\infty}x(kT)\,z^{-k},\qquad z=e^{sT}$$
+<table class="sym">
+<tr><th>\(x(kT)\)</th><th>\(X(z)\)</th><th>from \(X(s)\)</th></tr>
+<tr><td>\(\delta(k)\)</td><td>\(1\)</td><td>&mdash;</td></tr>
+<tr><td>\(1\) (step)</td><td>\(\frac{z}{z-1}=\frac{1}{1-z^{-1}}\)</td><td>\(\frac1s\)</td></tr>
+<tr><td>\(kT\)</td><td>\(\frac{Tz}{(z-1)^2}\)</td><td>\(\frac1{s^2}\)</td></tr>
+<tr><td>\(a^k\)</td><td>\(\frac{z}{z-a}\)</td><td>&mdash;</td></tr>
+<tr><td>\(e^{-akT}\)</td><td>\(\frac{z}{z-e^{-aT}}\)</td><td>\(\frac1{s+a}\)</td></tr>
+<tr><td>\(a^{k-1}\), \(k\ge1\) (0 at \(k=0\))</td><td>\(\frac{1}{z-a}\)</td><td>&mdash;</td></tr>
+<tr><td>\(k\,a^{k-1}\)</td><td>\(\frac{z}{(z-a)^2}\)</td><td>&mdash;</td></tr>
+<tr><td>\(\sin\omega kT\)</td><td>\(\frac{z\sin\omega T}{z^2-2z\cos\omega T+1}\)</td><td>\(\frac{\omega}{s^2+\omega^2}\)</td></tr>
+<tr><td>\(\cos\omega kT\)</td><td>\(\frac{z(z-\cos\omega T)}{z^2-2z\cos\omega T+1}\)</td><td>\(\frac{s}{s^2+\omega^2}\)</td></tr>
+</table>
+<div class="pit">The step is \(\frac{z}{z-1}\). Multiplying \(\frac1{1-z^{-1}}\) by \(\frac zz\) gives \(z-1\) underneath, never \(1-z\).</div>
+
+<h3>Tails and delays <span class="badge der">derived</span></h3>
+<p>Geometric series: \(\sum_{k\ge n}r^kz^{-k}=\frac{r^nz^{-n}}{1-rz^{-1}}\). The step tail from \(k=n\) is \(\frac{z^{-n}}{1-z^{-1}}=\frac{z^{-(n-1)}}{z-1}\). After factoring out \(z^{-n}\), the first term inside must equal \(x(nT)\).</p>
+
+<h3>Shift theorems <span class="badge">base</span></h3>
+$$\mathcal Z\{x(k-n)\}=z^{-n}X(z)\quad(x=0\text{ for }k\lt0)$$
+$$\mathcal Z\{x(k+1)\}=zX-zx(0),\qquad \mathcal Z\{x(k+2)\}=z^2X-z^2x(0)-zx(1)$$
+<p><b>Difference equation at rest</b> (<span class="badge der">derived</span>): if \(y=x=0\) for \(k\lt0\), work out \(y(0),y(1)\) from the recursion. The initial-condition terms then cancel, leaving \(Y=\frac{b(z)}{a(z)}X\). Otherwise subtract initial conditions on <b>both</b> sides.</p>
+
+<h3>Initial and final value <span class="badge">base</span></h3>
+$$x(0)=\lim_{z\to\infty}X(z),\qquad x(\infty)=\lim_{z\to1}(1-z^{-1})X(z)$$
+<p>The FVT is valid only if every pole of \((1-z^{-1})X(z)\) is <b>strictly</b> inside the unit circle. A double pole at 1 is a ramp, which grows without bound. A pole at \(-1\) gives a lasting \(\pm\) oscillation. A pole with \(|z|\gt1\) grows. None of these has a limit.</p>
+
+<h3>Inverse z-transform</h3>
+<p>Do partial fractions on \(X(z)/z\), multiply back by \(z\), and read the rows \(\frac{z}{z-a}\to a^k\). Check \(k=0,1,2\) against the recursion.</p>
+
+<h3>ZOH pulse transfer function (Wen pp. 111&ndash;115)</h3>
+<p><span class="badge">base</span> \(\text{ZOH}(s)=\frac{1-e^{-sT}}{s}\) &rArr; <span class="badge der">derived</span> \(G_{ZAS}(z)=(1-z^{-1})\,\mathcal Z\!\left\{\frac{G(s)}{s}\right\}\).</p>
+<p>Ready-made results (<span class="badge der">derived</span> by partial fractions, \(a_T=e^{-aT}\)):</p>
+$$\frac{a}{s+a}\to\frac{1-a_T}{z-a_T},\qquad \frac{1}{s(s+1)}\to\frac{(T-1+e^{-T})z+(1-e^{-T}-Te^{-T})}{(z-1)(z-e^{-T})}$$
+<p>Checks: the leading numerator coefficient equals the step response at \(t=T\). With no integrator, \(G_{ZAS}(1)=G(0)\). With an integrator, \(\lim\frac{(z-1)G_{ZAS}}{Tz}=\lim sG(s)\).</p>
+
+<!-- ============ Q2 ============ -->
+<h2 id="f2" data-t="Q2 · Stability, error, design">Q2 &middot; Stability, error, design <span class="badge">Wen Ch 4&ndash;6</span></h2>
+<h3>Closed loop (unity feedback, \(e=r-y\)) <span class="badge">base</span></h3>
+$$G_{cl}=\frac{Y}{R}=\frac{CG}{1+CG},\qquad \frac ER=\frac{1}{1+CG},\qquad \text{CE: }1+CG=0$$
+<p>Stable means every closed-loop pole has \(|z|\lt1\). A pole on the circle counts as unstable.</p>
+
+<h3>Jury test (Wen pp. 164&ndash;175) <span class="badge">base</span></h3>
+<p>\(P(z)=a_0z^n+a_1z^{n-1}+\dots+a_n\) with \(a_0\gt0\):</p>
+<ol>
+<li>\(|a_n|\lt a_0\)</li>
+<li>\(P(1)\gt0\)</li>
+<li>\((-1)^nP(-1)\gt0\)</li>
+<li>For \(n\ge3\): \(b_k=\begin{vmatrix}a_n&a_{n-1-k}\\a_0&a_{k+1}\end{vmatrix}\) and \(|b_{n-1}|\gt|b_0|\).</li>
+</ol>
+<p>Write the K range with strict inequalities: \((0,2)\), not \([0,2]\).</p>
+<p><b>Frequency at the limit</b> (<span class="badge der">derived</span>): for \(n=2\), at \(|a_2|=a_0\) the roots are \(e^{\pm j\theta}\), so \(z^2-2\cos\theta\,z+1\). Then \(2\cos\theta=-a_1/a_0\) and \(\omega=\theta/T\) rad/s.</p>
+
+<h3>Steady-state error (Wen pp. 183&ndash;191)</h3>
+<p><span class="badge">base</span> \(e_{ss}=\lim_{z\to1}(1-z^{-1})\frac{R(z)}{1+CG}\), valid only for a stable loop. <span class="badge der">derived</span>, by putting in each \(R\):</p>
+<table class="sym">
+<tr><th>Input</th><th>\(R(z)\)</th><th>Constant</th><th>\(e_{ss}\)</th></tr>
+<tr><td>step</td><td>\(\frac{z}{z-1}\)</td><td>\(K_p=\lim CG\)</td><td>\(\frac1{1+K_p}\)</td></tr>
+<tr><td>ramp \(t\)</td><td>\(\frac{Tz}{(z-1)^2}\)</td><td>\(K_v=\lim\frac{(z-1)CG}{Tz}\)</td><td>\(\frac1{K_v}\)</td></tr>
+<tr><td>\(t^2/2\)</td><td>\(\frac{T^2z(z+1)}{2(z-1)^3}\)</td><td>\(K_a=\lim\frac{(z-1)^2CG}{T^2z^2}\)</td><td>\(\frac1{K_a}\)</td></tr>
+</table>
+<p>Type is the number of open-loop poles at \(z=1\). Type 0 gives finite \(K_p\); type 1 gives \(K_p=\infty\) (zero step error) with finite \(K_v\). In the ramp case, the "1" in \(1+CG\) is multiplied by \((z-1)\to0\) and drops out. To avoid limits like \(\frac{\infty}{\infty}\), clear the fractions first: \(\frac{1}{1+G}=\frac{\text{den}}{\text{den}+\text{num}}\).</p>
+
+<h3>Direct (deadbeat) design (Wen Ch 5 pp. 49&ndash;82)</h3>
+<p><span class="badge">base</span> \(Y=G_{cl}R=GU\) &rArr; <span class="badge der">derived</span>:</p>
+$$C=\frac{G_{cl}}{G\,(1-G_{cl})},\qquad U=\frac{G_{cl}}{G}\,R\quad(R\text{ written in!})$$
+<p>Conditions on \(G_{cl}\):</p>
+<ol>
+<li>Realisable: the denominator degree minus the numerator degree is at least the plant's delay, so at least \(z^{-1}\).</li>
+<li>\(G_{cl}\) contains the plant zeros you must not cancel (all of them for ripple-free; those on or outside the circle at minimum).</li>
+<li>\(1-G_{cl}\) contains the plant's unstable or marginal poles.</li>
+<li>\(G_{cl}(1)=1\) for zero step error.</li>
+</ol>
+<table class="sym">
+<tr><th>Design</th><th>\(G_{cl}\)</th><th>Result</th></tr>
+<tr><td>Minimal time</td><td>\(z^{-1}\)</td><td>\(C=\frac{1}{G(z-1)}\); cancels the plant zero, so \(u\) rings and \(y(t)\) ripples between samples</td></tr>
+<tr><td>Ripple-free (zero \(-b\))</td><td>\(K\frac{z+b}{z^2}\), \(K=\frac1{1+b}\)</td><td>\(1-G_{cl}=\frac{(z-1)(z+Kb)}{z^2}\); \(u\) settles (to 0 if the plant has an integrator); one extra sample</td></tr>
+</table>
+
+<h3>Discretising a controller (Wen Ch 5 pp. 4&ndash;20, Ch 6 pp. 104&ndash;110)</h3>
+<table class="sym">
+<tr><th>Method</th><th>Rule</th></tr>
+<tr><td>Pole-zero matching</td><td>\((s+a)\to(z-e^{-aT})\) for every pole and zero; add a \((z+1)\) for each zero short of the pole count; gain from \(D(z{=}1)=D(s{=}0)\)</td></tr>
+<tr><td>Bilinear (Tustin)</td><td>\(s=\frac2T\cdot\frac{z-1}{z+1}\); then divide by the leading \(z\) coefficient</td></tr>
+<tr><td>Standard programming</td><td>\(D=\alpha\frac{1-bz^{-1}}{1-az^{-1}}\): \(h(k)=e(k)+a\,h(k-1)\), \(u(k)=\alpha h(k)-\alpha b\,h(k-1)\); <b>\(n\) delays</b></td></tr>
+<tr><td>Direct programming</td><td>one difference equation in \(e\) and \(u\) directly; <b>\(n+m\) delays</b></td></tr>
+</table>
+
+<!-- ============ Q3 ============ -->
+<h2 id="f3" data-t="Q3 · State space">Q3 &middot; Discrete state space <span class="badge">Lee Lect 1&ndash;3</span></h2>
+<h3>2&times;2 inverse <span class="badge">base</span></h3>
+$$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$$
+<p>The shortcut "diagonal \(=1/\)own entry" holds only when \(c=0\). For a companion matrix \(\begin{bmatrix}0&1\\-a_0&-a_1\end{bmatrix}\): \(\det(sI-A)=s^2+a_1s+a_0\) and \((sI-A)^{-1}=\frac{1}{\det}\begin{bmatrix}s+a_1&1\\-a_0&s\end{bmatrix}\).</p>
+
+<h3>ZOH discretisation (Lect 1 pp. 16&ndash;20) <span class="badge">base</span></h3>
+$$\Phi=e^{AT}=\mathcal L^{-1}\{(sI-A)^{-1}\}\big|_{t=T},\qquad \Theta=\int_0^T e^{A\sigma}B\,d\sigma$$
+<p><span class="badge der">derived</span>: if \(A\) is invertible, \(\Theta=A^{-1}(\Phi-I)B\). Checks: \(e^{At}\) at \(t=0\) is \(I\) and its slope there is \(A\); the eigenvalues of \(\Phi\) are \(e^{\lambda_iT}\); for small \(T\), \(\Theta\approx TB\) (double integrator \(\approx[T^2/2;\,T]\)). Evaluate both limits of every integral.</p>
+
+<h3>Transfer function, solution (Lect 1 pp. 21&ndash;28)</h3>
+$$G(z)=C(zI-\Phi)^{-1}\Theta+D \quad\text{(derived: z-transform of }x(k{+}1)=\Phi x+\Theta u\text{ with }x(0)=0)$$
+<p>For \(C=[1\ 0]\): \(G=\dfrac{\Theta_1z+(\Phi_{12}\Theta_2-\Phi_{22}\Theta_1)}{z^2-(\operatorname{tr}\Phi)z+\det\Phi}\). The poles are the eigenvalues of \(\Phi\).</p>
+$$x(k)=\Phi^kx(0)+\sum_{j=0}^{k-1}\Phi^{k-1-j}\Theta\,u(j)$$
+<p>After discretising, every discrete question uses \(\Phi,\Theta\), never \(A\).</p>
+
+<h3>Canonical forms (Lect 2) for \(G=\frac{b_1z+b_0}{z^2+a_1z+a_0}\)</h3>
+<p>Controllable: \(\Phi=\begin{bmatrix}0&1\\-a_0&-a_1\end{bmatrix}\), \(\Theta=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[b_0\ \ b_1]\). Observable: the transpose, \(\Phi^T\), \(C^T\leftrightarrow\Theta\).</p>
+
+<h3>Controllability, observability (Lect 2 pp. 13&ndash;18, Lect 3 pp. 1&ndash;5) <span class="badge">base</span></h3>
+$$W_C=[\Theta\ \ \Phi\Theta\ \cdots\ \Phi^{n-1}\Theta],\qquad W_O=\begin{bmatrix}C\\C\Phi\\\vdots\\C\Phi^{n-1}\end{bmatrix}$$
+<p>Full rank (\(\det\neq0\) for square matrices). <span class="badge der">derived</span>: to reach \(x(n)=0\), solve \(\Phi^nx(0)+[\Phi^{n-1}\Theta\cdots\Theta]\,[u(0);\dots;u(n-1)]=0\); this is possible iff \(W_C\) is invertible. To find \(x(0)\) from \(y(0),\dots,y(n-1)\) with \(u=0\): \(W_Ox(0)=[y(0);\dots]\).</p>
+
+<!-- ============ Q4 ============ -->
+<h2 id="f4" data-t="Q4 · Feedback, observers, LQR">Q4 &middot; Feedback, observers, LQR <span class="badge">Lee Lect 3&ndash;5</span></h2>
+<h3>Pole placement, Ackermann (Lect 3 pp. 21&ndash;30) <span class="badge">base</span></h3>
+$$u=-Kx,\qquad K=[0\ \cdots\ 0\ 1]\,W_C^{-1}\,\alpha_c(A),\quad W_C=[B\ \ AB\ \cdots]$$
+<p>\(\alpha_c(z)\) comes from the wanted poles; \(r\pm j\,i\) gives \((z-r)^2+i^2\). \(\alpha_c(A)=A^2+\alpha_1A+\alpha_0I\). Verify: \(\operatorname{tr}(A-BK)=-\alpha_1\), \(\det(A-BK)=\alpha_0\). Deadbeat control: \(\alpha_c=z^n\).</p>
+<p><i>Why</i> (\(n=2\)): Cayley&ndash;Hamilton gives \(\alpha_c(A-BK)=0\). Expanding, \(\alpha_c(A)=W_C[\,\cdot\,;K]\), and the last row of \(W_C^{-1}\alpha_c(A)\) is \(K\).</p>
+
+<h3>Observers (Lect 4) <span class="badge">base</span></h3>
+<table class="sym">
+<tr><th>Type</th><th>Equation</th><th>Gain</th><th>Error matrix</th></tr>
+<tr><td>Prediction</td><td>\(\hat x(k{+}1)=A\hat x+Bu+L_O[y-C\hat x]\)</td><td>\(L_O=\alpha_O(A)W_O^{-1}\begin{bmatrix}0\\1\end{bmatrix}\)</td><td>\(A-L_OC\)</td></tr>
+<tr><td>Current</td><td>\(\bar x(k{+}1)=A\hat x+Bu\); \(\hat x=\bar x+L_C[y-C\bar x]\)</td><td>\(L_C=\alpha_O(A)\begin{bmatrix}CA\\CA^2\end{bmatrix}^{-1}\begin{bmatrix}0\\1\end{bmatrix}\)</td><td>\(A-L_CCA\)</td></tr>
+<tr><td>Reduced (\(x_a=y\))</td><td>\(\hat x_b(k{+}1)=(A_{bb}-L_rA_{ab})\hat x_b+L_ry(k{+}1)+(A_{ba}-L_rA_{aa})y+(B_b-L_rB_a)u\)</td><td>pole \(=A_{bb}-L_rA_{ab}\)</td><td>scalar</td></tr>
+</table>
+<p>Deadbeat observer: \(\alpha_O(A)=A^2\). Show the error matrix squared is 0 (trace 0, det 0). Lee said the long observer equations are given in the exam; Ackermann's formula is not.</p>
+
+<h3>Combined loop and reference <span class="badge der">derived</span></h3>
+<p><b>Separation principle:</b> in coordinates \((x,e)\) the matrix is \(\begin{bmatrix}A-BK&BK\\0&A-L_OC\end{bmatrix}\), so the characteristic polynomial is \(\alpha_c(z)\,\alpha_O(z)\).</p>
+<p><b>Reference gain:</b> \(u=-Kx+k_rr\). The steady state is \(x=(I-A+BK)^{-1}Bk_rr\); setting \(y=r\) gives</p>
+$$k_r=\frac{1}{C(I-A+BK)^{-1}B}$$
+<p><b>Integral control</b> (Lect 4 p. 30; Lee's sign is \(e=y-r\)): \(x_I(k{+}1)=x_I(k)+Cx(k)-r(k)\), \(u=-[K\ \ K_I]\begin{bmatrix}x\\x_I\end{bmatrix}\). Place the poles of the augmented system \(\begin{bmatrix}A&0\\C&1\end{bmatrix},\begin{bmatrix}B\\0\end{bmatrix}\).</p>
+
+<h3>LQR (Lect 5 pp. 10&ndash;26) <span class="badge">base</span></h3>
+$$J=\tfrac12x^T(N)S_Nx(N)+\tfrac12\sum_{k}\left(x^TQx+u^TRu\right)$$
+<div class="pit">Watch the \(\tfrac12\): a cost written \(J=\sum(x^2+u^2)\) means \(Q=R=2\). The gains do not change, but \(S\) and \(J^*\) do.</div>
+<table class="sym">
+<tr><th>Horizon</th><th>Matrix form</th><th>Scalar \(x(k{+}1)=ax+bu\)</th></tr>
+<tr><td>Finite: start \(S(N)\), go backwards</td><td>\(K(k)=[B^TS(k{+}1)B+R]^{-1}B^TS(k{+}1)A\)<br>\(S(k)=(A-BK)^TS(k{+}1)(A-BK)+K^TRK+Q\)</td><td>\(K=\frac{abS'}{b^2S'+R}\)<br>\(S=(a-bK)^2S'+RK^2+Q\)</td></tr>
+<tr><td>Infinite (ARE)</td><td>\(S=A^TSA-A^TSB(B^TSB+R)^{-1}B^TSA+Q\)</td><td>\(S=a^2S-\frac{(abS)^2}{b^2S+R}+Q\); positive root</td></tr>
+<tr><td>Both</td><td colspan="2">\(u^*=-Kx\), \(J^*=\tfrac12x(0)^TS(0)x(0)\). The closed-loop pole \(a-bK\) must be inside the circle; the negative root gives an unstable loop.</td></tr>
+</table>
+<p>With no terminal cost, \(S(N)=0\), so \(K(N{-}1)=0\) and \(S(N{-}1)=Q\).</p>
+<p><i>Why</i> (<span class="badge der">derived</span>): guess \(V_k=\tfrac12S(k)x^2\). Bellman gives \(V_k=\min_u[\tfrac12(Qx^2+Ru^2)+V_{k+1}(ax+bu)]\). Setting \(\partial/\partial u=0\) gives \(Ru+bS'(ax+bu)=0\), so \(u=-\frac{abS'}{b^2S'+R}x\). Substituting back gives \(S\).</p>
+
+<!-- ============ checks ============ -->
+<h2 id="f5" data-t="One-minute checks">One-minute checks</h2>
+<table class="sym">
+<tr><th>After computing</th><th>Check</th></tr>
+<tr><td>\(y(k)\) of a difference equation</td><td>formula at \(k=0,1,2\) = recursion</td></tr>
+<tr><td>\(X(z)\)</td><td>the FVT gives the final level; long division gives the first samples</td></tr>
+<tr><td>\(G_{ZAS}\), \(G(z)\) from state space</td><td>poles \(=e^{p_iT}\); DC gain; leading coefficient = step response at \(T\)</td></tr>
+<tr><td>\(\Phi,\Theta\)</td><td>diagonal behaviour \(e^{\lambda T}\); \(\Theta\approx TB\); \(A^{-1}(\Phi-I)B\)</td></tr>
+<tr><td>\(C(z)\) deadbeat</td><td>\(G_{cl}(1)=1\); \(u(k)\) settles (ripple-free) or rings (minimal time)</td></tr>
+<tr><td>\(K\), \(L\)</td><td>trace and det of \(A-BK\), \(A-LC\)</td></tr>
+<tr><td>LQR</td><td>\(S\gt0\); closed-loop pole inside; the \(\tfrac12\) in \(J^*\)</td></tr>
+</table>
+<div class="rule">A check that disagrees means stop and trace backwards. A one-step lag means a missing z. The right size with the wrong sign points to the input transform.</div>
+</main>
+</div>
+<script type="application/json" id="keys">{}</script>
+<dialog id="srcDlg"><div class="row" style="justify-content:space-between"><b id="srcTitle"></b><span><a id="srcOpen" target="_blank">Open PDF</a> <button class="btn" id="srcClose">Close</button></span></div><div id="srcImgs"></div></dialog>
+
+<script>
+(function () {
+  var KEY = 'ee6203-formula-sheet-v1', KEYS = JSON.parse(document.getElementById('keys').textContent);
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function num(s) { s = String(s).trim(); var m = s.match(/^(-?[\d.]+)\s*\/\s*(-?[\d.]+)$/); return m ? m[1] / m[2] : parseFloat(s); }
+  function same(ans, val) {
+    if (typeof ans === 'number') { var v = num(val), a = Math.abs(ans); return isFinite(v) && Math.abs(v - ans) <= (a >= 0.01 ? Math.max(0.0015, a * 0.002) : Math.max(a * 0.01, 1e-9)); }
+    return val !== '' && String(val) === String(ans);
+  }
+  var steps = [];
+  document.querySelectorAll('.step').forEach(function (s) {
+    var id = s.dataset.k || s.dataset.id, fields = s.querySelectorAll('input:not([type=checkbox]), select'), work = s.querySelector('details.work');
+    var rec = { id: id, el: s, sec: null };
+    steps.push(rec);
+    if (s.classList.contains('written')) {
+      var cb = s.querySelector('.self input'); cb.checked = !!(st[id] && st[id].ok); s.classList.toggle('done', cb.checked);
+      cb.addEventListener('change', function () { st[id] = { ok: cb.checked }; save(); s.classList.toggle('done', cb.checked); refresh(); });
+      return;
+    }
+    var p = s.querySelector('p'), btn = document.createElement('button'), fb = document.createElement('span');
+    btn.className = 'btn'; btn.textContent = 'check'; fb.className = 'fb'; p.appendChild(document.createTextNode(' ')); p.appendChild(btn); p.appendChild(fb); var why = document.createElement('div'); why.className = 'why'; p.parentNode.insertBefore(why, p.nextSibling);
+    function show(r) {
+      if (!r) return; fields.forEach(function (f, i) { f.classList.toggle('bad', !r.f[i]); f.classList.toggle('good', !!r.f[i]); });
+      fb.textContent = r.ok ? '✓ correct' : '✗ ' + r.f.filter(Boolean).length + '/' + fields.length + ' right — try the hint';
+      fb.style.color = r.ok ? 'var(--success)' : 'var(--danger)'; s.classList.toggle('done', r.ok); if (work) work.dataset.open = '1';
+      why.textContent = ''; if (!r.ok) fields.forEach(function (f, i) { if (r.f[i] || why.textContent || f.tagName !== 'SELECT' || !f.dataset.fb) return; try { var m = JSON.parse(f.dataset.fb); if (m[f.value]) why.textContent = m[f.value]; } catch (e) {} });
+    }
+    if (st[id]) { fields.forEach(function (f, i) { f.value = st[id].v[i] || ''; }); show(st[id]); }
+    btn.addEventListener('click', function () {
+      var v = [], f = [], key = KEYS[id];
+      fields.forEach(function (fl, i) { v.push(fl.value); f.push(same(Array.isArray(key) ? key[fl.dataset.p !== undefined ? +fl.dataset.p : i] : key, fl.value)); });
+      st[id] = { v: v, f: f, ok: f.every(Boolean) }; save(); show(st[id]); refresh();
+    });
+    if (work) work.addEventListener('toggle', function () {
+      if (work.open && !work.dataset.open) { work.open = false; fb.textContent = 'Check once first — then the worked line unlocks.'; fb.style.color = 'var(--warning)'; }
+    });
+  });
+  var toc = document.getElementById('toc-links');
+  var secs = Array.prototype.map.call(document.querySelectorAll('main h2[id]'), function (h) {
+    var a = document.createElement('a'); a.href = '#' + h.id; a.innerHTML = '<span>' + (h.dataset.t || h.firstChild.textContent) + '</span><span class="sc"></span>'; toc.appendChild(a);
+    return { h: h, a: a };
+  });
+  steps.forEach(function (r) { secs.forEach(function (s) { if (s.h.compareDocumentPosition(r.el) & Node.DOCUMENT_POSITION_FOLLOWING) r.sec = s; }); });
+  function refresh() {
+    var tot = 0, ok = 0;
+    secs.forEach(function (s) {
+      var mine = steps.filter(function (r) { return r.sec === s; }), o = mine.filter(function (r) { return st[r.id] && st[r.id].ok; }).length;
+      var sc = s.a.querySelector('.sc'); sc.textContent = o + '/' + mine.length; sc.classList.toggle('ok', o === mine.length); tot += mine.length; ok += o;
+    });
+    document.getElementById('score').textContent = ok; document.getElementById('total').textContent = tot;
+  }
+  refresh();
+  document.getElementById('reset').onclick = function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+  var root = document.documentElement; try { var th = localStorage.getItem('ee6203-theme'); if (th) root.dataset.theme = th; } catch (e) {}
+  document.getElementById('theme').onclick = function () { var n = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = n; try { localStorage.setItem('ee6203-theme', n); } catch (e) {} };
+  var dlg = document.getElementById('srcDlg');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-pages]'); if (!a) return; e.preventDefault();
+    var parts = a.dataset.pages.split(':'), box = document.getElementById('srcImgs'); box.innerHTML = '';
+    var pl = []; parts[1].split(',').forEach(function (r) { var ab = r.split('-'), a = +ab[0], b = +(ab[1] || ab[0]); for (var q = a; q <= b; q++) pl.push(q); }); pl.forEach(function (p) { var img = document.createElement('img'); img.loading = 'lazy'; img.alt = parts[0] + ' page ' + p; img.src = 'final-pages/' + parts[0] + '-p' + ('00' + p).slice(-3) + '.jpg'; box.appendChild(img); });
+    var t = a.cloneNode(true); t.querySelectorAll('.katex-mathml').forEach(function (m) { m.remove(); }); document.getElementById('srcTitle').textContent = t.textContent; document.getElementById('srcOpen').href = a.getAttribute('href'); dlg.showModal();
+  });
+  document.getElementById('srcClose').onclick = function () { dlg.close(); };
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>
