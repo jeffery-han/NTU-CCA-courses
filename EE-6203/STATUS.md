@@ -43,7 +43,7 @@ Open from `index.html`.  All are unofficial practice.
 
 - `quizzes/final/final-primer.html` – light final primer, 14 cards over the four slots, 21 checks, slide pop-ups from `quizzes/final/final-pages/`, plus one answer-free exam-style exercise per part (E1–E4, key `final-primer-exercises.md`); checker `final-check.py`.
 - `quizzes/final/final-relearn-e1-e3.html` – relearn page from the marked E1–E3: one section per open mistake (E1-2…E3-4, C1), rule, retries R2–R7 with checks; checker `final-relearn-e1-e3-check.py`.
-- `quizzes/final/final-sprint.html` – exam-day sprint from the marked Mock B and the unseen E4: 10 sections ordered by marks, retries R8–R11 and E4 with checks; checker `final-sprint-check.py`.  Also published as a private artifact.
+- `quizzes/final/final-sprint.html` – exam-day sprint from the marked Mock B and the unseen E4: 11 sections ordered by marks (blurry black-ink parts tagged), retries R8–R12 and E4 with checks; checker `final-sprint-check.py`.  Also published as a private artifact.
 - `quizzes/final/final-mock-b.html` / `.md` – cold 4 × 25 paper, 3 h, with key and rubric; checker `final-mock-b-check.py`.
 - Final records: `quizzes/final/final-intel.md`, `final-mistakes.md`.
 

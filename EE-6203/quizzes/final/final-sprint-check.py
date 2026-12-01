@@ -91,6 +91,11 @@ K["s9_fin"] = [f(K0), f(S0), f(S0/2)]
 # s10: quick fixes
 K["s10_fix"] = ["b", f(R(34871, 10000)*exp(-R(1, 5)), 3), "a"]
 
+# s11: pole-zero matching D(s) = 4(s+2)/(s+8), T = 0.1
+zz, pp = exp(-R(1, 5)), exp(-R(4, 5)); al = (1 - pp) / (1 - zz)
+assert abs(float(al * (1 - zz) / (1 - pp)) - 1) < 1e-12
+K["s11_pzm"] = [f(zz), f(pp), f(al), f(al * zz)]
+
 if "--print" in sys.argv:
     print(json.dumps(K)); sys.exit()
 
