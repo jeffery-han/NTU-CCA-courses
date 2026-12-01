@@ -360,15 +360,25 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
 <div class="cap"><b>The one picture for all LP sensitivity:</b> Keep the old basis optimal iff (1) every RHS entry \(S B_c \ge 0\) (primal feasible) AND (2) every bottom-row entry \(y^T A^*_c - C^{*T}_c \ge 0\) and \(y^T \ge 0\) (dual feasible).</div>
 </div>
 
-<h4>2. Symbol table</h4>
+<h4>2. Symbol table (and why \(B\) appears twice!)</h4>
+<p style="margin-bottom:6px">Two slide conventions cause most of the confusion here: (1) <b>\(B\) is overloaded</b> for both the square <em>basis matrix</em> and the <em>RHS budget vector</em>, and (2) superscript <b>\(*\)</b> means &ldquo;original variables (no slacks)&rdquo; (not optimal), while subscript <b>\(c\)</b> means &ldquo;changed&rdquo;.</p>
 <div class="tbl-wrap"><table class="sym">
-<thead><tr><th>Symbol</th><th>Meaning</th><th>Where to read it in the final max tableau</th></tr></thead>
+<thead><tr><th>Symbol</th><th>Size</th><th>Meaning</th><th>Link to L1 &amp; where to read it</th></tr></thead>
 <tbody>
-<tr><td>\(S = B^{-1}\)</td><td>Basis inverse matrix</td><td>Block of rows under the original <b>slack columns</b>.</td></tr>
-<tr><td>\(y^T = C_B^T S\)</td><td>Dual optimal vector (shadow prices)</td><td>Bottom \(z\)-row entries under the <b>slack columns</b>.</td></tr>
-<tr><td>\(A^*_c,\ B_c,\ C^*_c\)</td><td>Changed constraint matrix, RHS, or objective vector</td><td>New numbers replacing original \(A^*, B, C^*\).</td></tr>
+<tr><td>\(B\) (basis)</td><td>\(m \times m\)</td><td><b>Basis matrix</b>: columns of the original constraints for the current basic variables \(X_B\)</td><td>Pick the \(X_B\) columns from the original problem (e.g. \(x_1, x_2\) cols).</td></tr>
+<tr><td>\(S = B^{-1}\)</td><td>\(m \times m\)</td><td>Inverse of the basis matrix \(B\)</td><td>Read directly from the <b>S</b>lack columns in the final tableau.</td></tr>
+<tr><td>\(B\) / \(B_c\) (RHS)</td><td>\(m \times 1\)</td><td>Original / <b>c</b>hanged RHS budget vector (written \(b\) in the Primal&ndash;Dual box)</td><td>Same \(B\) as in L1 (initial resource limits); \(S B_c\) gives the new RHS.</td></tr>
+<tr><td>\(A^*,\ A^*_c,\ A^*_{c,j}\)</td><td>\(m \times n\)</td><td>Original / <b>c</b>hanged constraint matrix <b>without slacks</b> (and its \(j\)-th column)</td><td>In L1, \(A\) included slacks; \(A^*\) drops the slack columns.</td></tr>
+<tr><td>\(C_B\)</td><td>\(m \times 1\)</td><td>Objective coefficients of the current basic variables \(X_B\)</td><td>Same vector as <b>\(C_0\)</b> in L1.</td></tr>
+<tr><td>\(C^*,\ C^*_c\)</td><td>\(n \times 1\)</td><td>Original / <b>c</b>hanged objective vector <b>without slacks</b></td><td>In L1, \(C\) included slacks; \(C^*\) drops the slack zeros.</td></tr>
+<tr><td>\(y^T = C_B^T S\)</td><td>\(1 \times m\)</td><td>Dual optimal vector (shadow prices; written \(w\) in the Primal&ndash;Dual box)</td><td>Bottom \(z\)-row entries under the <b>slack columns</b>.</td></tr>
 </tbody>
 </table></div>
+
+<div class="ex" style="margin-top:8px">
+<p><b>Matrix symbols on Exam Test L1 (the bakery):</b> \(\max 6x_1+9x_2\) s.t. \(x_1+2x_2 \le 12,\ 2x_1+x_2 \le 12\). In L1, \(A\) and \(C\) included slacks; in L2, drop slacks to get \(A^* = \begin{bmatrix}1&2\\2&1\end{bmatrix}\), \(C^* = \begin{bmatrix}6\\9\end{bmatrix}\), and RHS \(B_{\text{RHS}} = \begin{bmatrix}12\\12\end{bmatrix}\). At optimality \(X_B = [x_1, x_2]^T\), the basis matrix is \(B = \begin{bmatrix}1&2\\2&1\end{bmatrix}\) (the \(x_1, x_2\) columns), so \(S = B^{-1} = \tfrac{1}{3}\begin{bmatrix}-1&2\\2&-1\end{bmatrix}\) and \(C_B^T = [6, 9]\).</p>
+<p style="margin-bottom:0"><b>Why the formulas work:</b> Because \(B X_B = B_{\text{RHS}}\), multiplying by \(S = B^{-1}\) gives \(X_B = S B_{\text{RHS}} = \begin{bmatrix}4\\4\end{bmatrix}\), and \(z^* = C_B^T X_B = (C_B^T S) B_{\text{RHS}} = y^T B_{\text{RHS}}\) with \(y^T = [6,9]S = [4, 1]\) and \(z^* = 4(12)+1(12) = 60\).</p>
+</div>
 
 <h4>3. Base equations &amp; three sensitivity tests</h4>
 <div class="formula is-base">
