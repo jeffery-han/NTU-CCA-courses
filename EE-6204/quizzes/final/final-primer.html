@@ -244,9 +244,42 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
 </ol>
 
 <div class="ex">
-<p><b>Worked example:</b> \(\max z = 5x_1 + 4x_2\) s.t. \(x_1 + 2x_2 \le 10,\ 3x_1 + x_2 \le 15,\ x_1,x_2 \ge 0\). Add slacks \(s_1, s_2\): initial bottom row is \([-5,\ -4,\ 0,\ 0 \mid 0]\).</p>
-<p><b>Pivot 1:</b> \(x_1\) enters (\(-5\)). Ratios: \(10/1=10\), \(15/3=5 \implies s_2\) leaves. New BFS: \((5, 0), z = 25\). Bottom row becomes \([0,\ -\tfrac{7}{3},\ 0,\ \tfrac{5}{3} \mid 25]\).</p>
-<p><b>Pivot 2:</b> \(x_2\) enters (\(-\tfrac{7}{3}\)). Ratios: \(5/(5/3)=3\), \(5/(1/3)=15 \implies s_1\) leaves. Final bottom row: \([0,\ 0,\ \tfrac{7}{5},\ \tfrac{6}{5} \mid 32]\). All \(\ge 0\) \(\implies\) <b>optimal \((x_1^*, x_2^*) = (4, 3),\ z^* = 32\)</b>.</p>
+<p><b>Worked example:</b> \(\max z = 5x_1 + 4x_2\) s.t. \(x_1 + 2x_2 \le 10,\ 3x_1 + x_2 \le 15,\ x_1,x_2 \ge 0\). Add slacks \(s_1, s_2 \ge 0\) so \(X = [x_1, x_2, s_1, s_2]^T\):</p>
+<p><b>What \(C, C_0, A, B\) are here:</b>
+  \(C^T = [5,\ 4,\ 0,\ 0]\) (fixed objective row for all variables);
+  \(A = \begin{bmatrix}1 & 2 & 1 & 0 \\ 3 & 1 & 0 & 1\end{bmatrix}\) and \(B = \begin{bmatrix}10 \\ 15\end{bmatrix}\) (the <em>current</em> tableau's constraint matrix and RHS, updated each pivot);
+  \(C_0\) is the objective vector of the <em>current</em> basic variables \(X_0\): initially \(X_0 = [s_1, s_2]^T \implies C_0^T = [0, 0]\).</p>
+
+<p><b>Initial tableau</b> (\(X_0 = [s_1, s_2]^T,\ C_0^T = [0, 0]\)): bottom row \(-C^T + C_0^T A = [-5,\ -4,\ 0,\ 0]\), RHS \(C_0^T B = 0\).</p>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>\(X_0\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(s_1\)</th><th>\(s_2\)</th><th>RHS</th><th>Ratio</th></tr></thead>
+<tbody>
+<tr><td>\(s_1\)</td><td>\(1\)</td><td>\(2\)</td><td>\(1\)</td><td>\(0\)</td><td>\(10\)</td><td>\(10/1 = 10\)</td></tr>
+<tr><td>\(s_2\)</td><td><b>\(3\)</b></td><td>\(1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(15\)</td><td>\(15/3 = 5\) &larr; min</td></tr>
+<tr><td>\(z\)-row</td><td>\(-5\)</td><td>\(-4\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td></td></tr>
+</tbody>
+</table></div>
+
+<p><b>Pivot 1:</b> \(x_1\) enters (most negative \(-5\)); \(s_2\) leaves (min ratio \(5\), pivot \(3\)). Row ops: \(R_2' = \tfrac{1}{3}R_2\), \(R_1' = R_1 - R_2'\), \(z' = z + 5R_2'\). Now \(X_0 = [s_1, x_1]^T,\ C_0^T = [0, 5]\), BFS \((5, 0),\ z = 25\):</p>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>\(X_0\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(s_1\)</th><th>\(s_2\)</th><th>RHS</th><th>Ratio</th></tr></thead>
+<tbody>
+<tr><td>\(s_1\)</td><td>\(0\)</td><td><b>\(\tfrac{5}{3}\)</b></td><td>\(1\)</td><td>\(-\tfrac{1}{3}\)</td><td>\(5\)</td><td>\(5/(5/3) = 3\) &larr; min</td></tr>
+<tr><td>\(x_1\)</td><td>\(1\)</td><td>\(\tfrac{1}{3}\)</td><td>\(0\)</td><td>\(\tfrac{1}{3}\)</td><td>\(5\)</td><td>\(5/(1/3) = 15\)</td></tr>
+<tr><td>\(z\)-row</td><td>\(0\)</td><td>\(-\tfrac{7}{3}\)</td><td>\(0\)</td><td>\(\tfrac{5}{3}\)</td><td>\(25\)</td><td></td></tr>
+</tbody>
+</table></div>
+
+<p><b>Pivot 2:</b> \(x_2\) enters (\(-\tfrac{7}{3}\)); \(s_1\) leaves (min ratio \(3\), pivot \(\tfrac{5}{3}\)). Row ops: \(R_1'' = \tfrac{3}{5}R_1'\), \(R_2'' = R_2' - \tfrac{1}{3}R_1''\), \(z'' = z' + \tfrac{7}{3}R_1''\). Now \(X_0 = [x_2, x_1]^T,\ C_0^T = [4, 5]\):</p>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>\(X_0\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(s_1\)</th><th>\(s_2\)</th><th>RHS</th></tr></thead>
+<tbody>
+<tr><td>\(x_2\)</td><td>\(0\)</td><td>\(1\)</td><td>\(\tfrac{3}{5}\)</td><td>\(-\tfrac{1}{5}\)</td><td>\(3\)</td></tr>
+<tr><td>\(x_1\)</td><td>\(1\)</td><td>\(0\)</td><td>\(-\tfrac{1}{5}\)</td><td>\(\tfrac{2}{5}\)</td><td>\(4\)</td></tr>
+<tr><td>\(z\)-row</td><td>\(0\)</td><td>\(0\)</td><td>\(\tfrac{7}{5}\)</td><td>\(\tfrac{6}{5}\)</td><td>\(32\)</td></tr>
+</tbody>
+</table></div>
+<p>All bottom-row entries are \(\ge 0\) \(\implies\) <b>optimal \((x_1^*, x_2^*) = (4, 3),\ z^* = +32\)</b> (check: \(-C^T + C_0^T A = [0, 0, \tfrac{7}{5}, \tfrac{6}{5}]\), \(C_0^T B = 4(3)+5(4) = 32\)).</p>
 </div>
 
 <div class="pit"><b>Pitfalls (from Quiz 1 Mock 2 misses):</b> (1) <b>Unbounded region \(\neq\) unbounded objective</b>: a \(\ge\)-minimization has an infinite feasible region, yet still has a finite minimum corner. (2) Do <b>not</b> swap degeneracy (a <em>basic</em> variable has RHS \(= 0\)) with alternative optima (optimal tableau has a <em>nonbasic</em> reduced cost \(= 0\)). (3) Never run the ratio test on zero or negative column entries!</div>
