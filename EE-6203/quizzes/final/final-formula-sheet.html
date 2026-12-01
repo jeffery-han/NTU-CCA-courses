@@ -148,6 +148,12 @@ $$x(0)=\lim_{z\to\infty}X(z),\qquad x(\infty)=\lim_{z\to1}(1-z^{-1})X(z)$$
 
 <h3>ZOH pulse transfer function (Wen pp. 111&ndash;115)</h3>
 <p><span class="badge">base</span> \(\text{ZOH}(s)=\frac{1-e^{-sT}}{s}\) &rArr; <span class="badge der">derived</span> \(G_{ZAS}(z)=(1-z^{-1})\,\mathcal Z\!\left\{\frac{G(s)}{s}\right\}\).</p>
+<details class="hint"><summary>Why it looks like this</summary>
+<p><b>1.</b> The hold turns one unit sample into a rectangle of width \(T\): a step minus a step delayed by \(T\), so \(h(t)=1(t)-1(t-T)\) and \(G_h(s)=\frac{1-e^{-sT}}{s}\).</p>
+<p><b>2.</b> No sampler sits between the hold and the plant, so treat them as one block, \((1-e^{-sT})\frac{G(s)}{s}\). Writing \(\mathcal Z\{G_h\}\cdot\mathcal Z\{G\}\) is wrong.</p>
+<p><b>3.</b> \(e^{-sT}\) is a delay of exactly one sample, which is \(z^{-1}\), so it factors out: \(\mathcal Z\{(1-e^{-sT})G/s\}=(1-z^{-1})\mathcal Z\{G/s\}\).</p>
+<p><b>Intuition:</b> \(\mathcal Z\{G/s\}\) is the sampled step response. One held pulse gives the step response minus the same response one sample later, and \((1-z^{-1})\) takes that difference.</p>
+</details>
 <p>Ready-made results (<span class="badge der">derived</span> by partial fractions, \(a_T=e^{-aT}\)):</p>
 $$\frac{a}{s+a}\to\frac{1-a_T}{z-a_T},\qquad \frac{1}{s(s+1)}\to\frac{(T-1+e^{-T})z+(1-e^{-T}-Te^{-T})}{(z-1)(z-e^{-T})}$$
 <p>Checks: the leading numerator coefficient equals the step response at \(t=T\). With no integrator, \(G_{ZAS}(1)=G(0)\). With an integrator, \(\lim\frac{(z-1)G_{ZAS}}{Tz}=\lim sG(s)\).</p>
