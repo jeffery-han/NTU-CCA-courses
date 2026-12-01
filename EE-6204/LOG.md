@@ -140,3 +140,8 @@ History only: file moves, update records and settled assessment details.  Do not
 
 - Copied (original preserved): `/Users/jefferyhan/Library/Group Containers/group.com.apple.printtool/TemporaryItems/printing.23213.5/View Assignment.pdf` -> `assignments/decision-analysis-ahp-assignment.pdf`. Byte-for-byte copy verified.
 - Pending: incorporate the assignment’s AHP topics into both canonical notes for final preparation; no note coverage claimed.
+
+### 2026-12-02 — Final primer L2 matrix map
+
+- `quizzes/final/final-primer.html` L2 §2 rewritten as a colour-coded "matrix map": one 2-constraint, 3-variable LP traced from question text → initial tableau (A*, I, B, −C*ᵀ) → basis (C_B, A_B, S) → final tableau (SA*, S, SB, yᵀA*−C*ᵀ, yᵀ, yᵀB), plus a two-rule summary, a question-wording → symbol table and 3 new checks (`l2m_a`–`l2m_c`, keys recomputed in `final-check.py`).
+- Basis matrix renamed `B` → `A_B` throughout L2, EQ-L2 and EX1 so `B` means only the RHS vector, as on Lec 2 p. 48.  All 354 L2 formulas parsed with the vendored KaTeX; checkers pass.

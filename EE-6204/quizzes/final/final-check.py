@@ -108,6 +108,25 @@ P = {}
 P["l1"] = "alternative optima"
 P["l2"] = r4(dmax_b2)                                                # 15.0
 P["l2b"] = r4(z_b2_plus5)                                            # 38.0
+
+# L2 matrix map: max 6x1+5x2+7x3 s.t. 2x1+3x2+x3<=16, 3x1+4x2+4x3<=18; basis [x1, s1]
+A_map = [[F(2), F(3), F(1)], [F(3), F(4), F(4)]]
+B_map, C_map = [F(16), F(18)], [F(6), F(5), F(7)]
+AB_map = [[F(2), F(1)], [F(3), F(0)]]                       # x1 column, s1 column
+det_m = AB_map[0][0] * AB_map[1][1] - AB_map[0][1] * AB_map[1][0]
+S_map = [[AB_map[1][1] / det_m, -AB_map[0][1] / det_m], [-AB_map[1][0] / det_m, AB_map[0][0] / det_m]]
+assert S_map == [[0, F(1, 3)], [1, F(-2, 3)]]
+assert matvec(S_map, B_map) == [6, 4]
+y_map = [6 * S_map[0][k] + 0 * S_map[1][k] for k in range(2)]
+assert y_map == [0, 2]
+SA_map = [[sum(S_map[i][k] * A_map[k][j] for k in range(2)) for j in range(3)] for i in range(2)]
+assert SA_map == [[1, F(4, 3), F(4, 3)], [0, F(1, 3), F(-5, 3)]]
+rc_map = [y_map[0] * A_map[0][j] + y_map[1] * A_map[1][j] - C_map[j] for j in range(3)]
+assert rc_map == [0, 3, 1] and y_map[0] * 16 + y_map[1] * 18 == 36 == 6 * 6
+assert matvec(S_map, [F(16), F(21)]) == [7, 2]
+P["l2m_a"] = "B (RHS vector)"
+P["l2m_b"] = r4(y_map[0] * 16 + y_map[1] * 21)                        # 42.0
+P["l2m_c"] = r4(y_map[0] * 1 + y_map[1] * 2 - 3)                      # 1.0
 P["l3"] = r4(3 + 4 - 1)                                              # 6.0
 P["l3b"] = r4(11 - 4 - 9)                                            # -2.0
 P["l4"] = "prune by bound"

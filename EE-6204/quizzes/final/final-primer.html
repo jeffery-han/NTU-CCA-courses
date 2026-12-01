@@ -77,6 +77,18 @@ p { margin: .5rem 0; }
 .fig svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 .fig .cap { font-size: .86rem; color: var(--muted); margin-top: 6px; text-align: left; }
 .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+table.mx { border-collapse: collapse; margin: 6px auto; font-size: .95rem; }
+table.mx th, table.mx td { padding: 5px 11px; text-align: center; border: 1px solid var(--border); }
+table.mx th { background: var(--surface-2); color: var(--muted); font-weight: 600; }
+table.mx td.rl { background: var(--surface-2); font-weight: 600; text-align: left; white-space: nowrap; }
+table.mx tr.lab td { border: none; font-size: .8rem; font-weight: 700; padding: 1px 6px 7px; }
+table.mx tr.zrow td { border-top: 2px solid var(--text); }
+.k-a { background: var(--accent-soft); } .k-a-t { color: var(--accent); }
+.k-s { background: var(--warning-soft); } .k-s-t { color: var(--warning); }
+.k-b { background: var(--success-soft); } .k-b-t { color: var(--success); }
+.k-c { background: var(--danger-soft); } .k-c-t { color: var(--danger); }
+table.mx td.basic { outline: 2px dashed var(--text); outline-offset: -3px; }
+.mapstep { font-weight: 700; margin: 14px 0 4px; }
 table.sym { width: 100%; border-collapse: collapse; font-size: .91rem; }
 table.sym th, table.sym td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
 table.sym th { background: var(--surface-2); font-weight: 600; color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .03em; }
@@ -330,7 +342,7 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
 <h3>L2. Duality, Complementary Slackness &amp; LP Sensitivity \([S,\ y^T]\) <span class="badge focus">Exam focus &middot; Quiz 1 gap</span> <span class="tag">High yield</span></h3>
 
 <h4>1. The big picture</h4>
-<p>Every LP has a twin called its <b>dual</b>: each primal resource constraint becomes a dual variable \(y_i\) (its <b>shadow price</b> &mdash; the extra profit per extra unit of resource \(i\)). Better yet, the final simplex tableau already stores the exact inverse basis matrix \(S = B^{-1}\) under the slack columns and the shadow prices \(y^T\) in the bottom row under the slack columns! So when a problem asks <em>&ldquo;what if budget \(B\), profit \(C^*\), or column \(A^*\) changes?&rdquo;</em>, you do <b>not</b> re-solve from scratch &mdash; you plug directly into four matrix products.</p>
+<p>Every LP has a twin called its <b>dual</b>: each primal resource constraint becomes a dual variable \(y_i\) (its <b>shadow price</b> &mdash; the extra profit per extra unit of resource \(i\)). Better yet, the final simplex tableau already stores the exact inverse basis matrix \(S = A_B^{-1}\) under the slack columns and the shadow prices \(y^T\) in the bottom row under the slack columns! So when a problem asks <em>&ldquo;what if budget \(B\), profit \(C^*\), or column \(A^*\) changes?&rdquo;</em>, you do <b>not</b> re-solve from scratch &mdash; you plug directly into four matrix products.</p>
 
 <div class="fig">
 <svg viewBox="0 0 680 155" width="680" height="155" role="img" aria-label="Anatomy of the final maximization simplex tableau for sensitivity analysis">
@@ -360,25 +372,111 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
 <div class="cap"><b>The one picture for all LP sensitivity:</b> Keep the old basis optimal iff (1) every RHS entry \(S B_c \ge 0\) (primal feasible) AND (2) every bottom-row entry \(y^T A^*_c - C^{*T}_c \ge 0\) and \(y^T \ge 0\) (dual feasible).</div>
 </div>
 
-<h4>2. Symbol table (start here: rows = constraints, cols = variables)</h4>
-<p style="margin-bottom:6px"><b>How to read every matrix in L2:</b> in the constraints, <b>rows = constraints</b> and <b>columns = variables</b>. At <b>optimality</b> (when simplex stops), you set nonbasic variables to \(0\) and solve for the \(m\) active <b>basic variables \(X_B\)</b>. Keep ONLY the \(X_B\) <b>columns</b> from the original constraints to form the square \(m \times m\) <b>basis matrix \(B\)</b>. By contrast, <b>\(A^*\)</b> keeps <em>all</em> \(n\) original (non-slack) columns, and <b>\(B_c\)</b> is the changed <b>RHS budget vector</b> (watch out: \(B\) is overloaded for both, superscript \(*\) means &ldquo;no slacks&rdquo;, and subscript \(c\) means &ldquo;changed&rdquo;).</p>
+<h4>2. Matrix map: what every symbol is, and where it sits</h4>
+<div class="pit" style="margin-top:4px"><b>Name clash to clear up first:</b> in this course \(B\) is the <b>right-hand-side vector</b> (the lecture writes the LP as \(AX = B\), <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=48" data-pages="lecture-01-04-linear-and-nonlinear-programming:48,49,50">Lec 2 pp. 48&ndash;50 (initial and final tableau blocks)</a>). Many textbooks use \(B\) for the &ldquo;basis matrix&rdquo; instead; on this page that matrix is called \(A_B\) (&ldquo;the <b>B</b>asic columns of \(A\)&rdquo;, same subscript as \(X_B\) and \(C_B\)). So: \(B\) = budgets, \(A_B\) = basic columns, \(S = A_B^{-1}\).</div>
+
+<p>Follow one LP from the question to the final tableau. It has \(m = 2\) constraints and \(n = 3\) variables, so every matrix has a different shape and you can tell them apart by size alone. <em>(Example built for this page.)</em></p>
+
+<p class="mapstep">&#9312; The question gives you three objects</p>
+<div class="ex">
+<p>\(\max z = \) <b class="k-c-t">6</b>\(x_1 +\) <b class="k-c-t">5</b>\(x_2 +\) <b class="k-c-t">7</b>\(x_3\) &nbsp;subject to</p>
+<p>Resource 1: <b class="k-a-t">2</b>\(x_1 +\) <b class="k-a-t">3</b>\(x_2 +\) <b class="k-a-t">1</b>\(x_3 \le\) <b class="k-b-t">16</b>, &nbsp; Resource 2: <b class="k-a-t">3</b>\(x_1 +\) <b class="k-a-t">4</b>\(x_2 +\) <b class="k-a-t">4</b>\(x_3 \le\) <b class="k-b-t">18</b>, &nbsp; \(x_1, x_2, x_3 \ge 0\).</p>
+<p>Read the colours straight into matrices. Rows of \(A^*\) and \(B\) are <b>constraints</b> (resources); columns of \(A^*\) and entries of \(C^*\) are <b>variables</b> (products):</p>
+\[C^* = \begin{bmatrix}6\\5\\7\end{bmatrix}\ (n\times 1 = 3\times 1), \qquad A^* = \begin{bmatrix}2&3&1\\3&4&4\end{bmatrix}\ (m\times n = 2\times 3), \qquad B = \begin{bmatrix}16\\18\end{bmatrix}\ (m\times 1 = 2\times 1).\]
+<p style="margin-bottom:0">Column \(j\) of \(A^*\) is &ldquo;what one unit of product \(j\) uses&rdquo;; e.g. \(A^*_{\cdot 3} = [1, 4]^T\). Row \(i\) is &ldquo;how resource \(i\) is spent&rdquo;.</p>
+</div>
+
+<p class="mapstep">&#9313; Add one slack per constraint and write the initial tableau (Slide 48)</p>
+<p>Each \(\le\) gets a slack \(s_i\) (unused amount of resource \(i\)), so the slack columns form an identity \(I\). The bottom row is \(z - C^{*T}X^* = 0\).</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>basic</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(s_1\)</th><th>\(s_2\)</th><th>RHS</th></tr>
+<tr><td class="rl">\(s_1\)</td><td class="k-a basic">2</td><td class="k-a">3</td><td class="k-a">1</td><td class="k-s basic">1</td><td class="k-s">0</td><td class="k-b">16</td></tr>
+<tr><td class="rl">\(s_2\)</td><td class="k-a basic">3</td><td class="k-a">4</td><td class="k-a">4</td><td class="k-s basic">0</td><td class="k-s">1</td><td class="k-b">18</td></tr>
+<tr class="lab"><td></td><td colspan="3" class="k-a-t">&uarr; \(A^*\) (2&times;3)</td><td colspan="2" class="k-s-t">&uarr; \(I\) (2&times;2)</td><td class="k-b-t">&uarr; \(B\)</td></tr>
+<tr class="zrow"><td class="rl">\(z\)</td><td class="k-c">&minus;6</td><td class="k-c">&minus;5</td><td class="k-c">&minus;7</td><td>0</td><td>0</td><td>0</td></tr>
+<tr class="lab"><td></td><td colspan="3" class="k-c-t">&uarr; \(-C^{*T}\)</td><td colspan="2">&uarr; \(0^T\)</td><td>&uarr; 0</td></tr>
+</table></div>
+<p>The dashed cells are the columns of the variables that will be basic at the end (\(x_1\) and \(s_1\), see &#9314;). Keep them in mind: they are \(A_B\).</p>
+
+<p class="mapstep">&#9314; Simplex stops: name the basis, then build \(C_B\), \(A_B\), \(S\)</p>
+<p><b>Optimal</b> means every entry of the final \(z\)-row is \(\ge 0\) (nothing left that raises \(z\)). The <b>basic variables</b> \(X_B\) are the ones listed down the left of the final tableau, one per constraint row, so \(X_B\) always has \(m\) entries. Here \(X_B = [x_1,\ s_1]^T\); the nonbasic ones \(x_2 = x_3 = s_2 = 0\).</p>
+\[\begin{aligned}
+C_B &= \text{costs of } X_B \text{ in row order} = [6,\ 0]^T \quad (\text{a basic slack costs } 0,\ \text{Slide 49}), \\
+A_B &= \text{the } X_B \text{ columns of the INITIAL tableau} = \begin{bmatrix}2&1\\3&0\end{bmatrix} \quad (x_1 \text{ column},\ s_1 \text{ column}), \\
+S &= A_B^{-1} = \frac{1}{-3}\begin{bmatrix}0&-1\\-3&2\end{bmatrix} = \begin{bmatrix}0&\tfrac13\\1&-\tfrac23\end{bmatrix}, \\
+y^T &= C_B^T S = [6,\ 0]\,S = [0,\ 2].
+\end{aligned}\]
+<p>Notice \(A_B\) is <em>not</em> two columns of \(A^*\): one of its columns is a slack column. That is why \(A^*\) (2&times;3) and \(A_B\) (2&times;2) must never be confused.</p>
+
+<p class="mapstep">&#9315; The final tableau, block by block (Slide 49)</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>\(X_B\)</th><th>\(C_B\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(s_1\)</th><th>\(s_2\)</th><th>RHS</th></tr>
+<tr><td class="rl">\(x_1\)</td><td class="rl">6</td><td class="k-a">1</td><td class="k-a">\(\tfrac43\)</td><td class="k-a">\(\tfrac43\)</td><td class="k-s">0</td><td class="k-s">\(\tfrac13\)</td><td class="k-b">6</td></tr>
+<tr><td class="rl">\(s_1\)</td><td class="rl">0</td><td class="k-a">0</td><td class="k-a">\(\tfrac13\)</td><td class="k-a">\(-\tfrac53\)</td><td class="k-s">1</td><td class="k-s">\(-\tfrac23\)</td><td class="k-b">4</td></tr>
+<tr class="lab"><td></td><td></td><td colspan="3" class="k-a-t">&uarr; \(SA^*\)</td><td colspan="2" class="k-s-t">&uarr; \(S\) itself</td><td class="k-b-t">&uarr; \(SB = X_B\)</td></tr>
+<tr class="zrow"><td class="rl">\(z\)</td><td></td><td class="k-c">0</td><td class="k-c">3</td><td class="k-c">1</td><td class="k-s">0</td><td class="k-s">2</td><td class="k-b">36</td></tr>
+<tr class="lab"><td></td><td></td><td colspan="3" class="k-c-t">&uarr; \(y^TA^* - C^{*T}\) (reduced costs)</td><td colspan="2" class="k-s-t">&uarr; \(y^T\) (shadow prices)</td><td class="k-b-t">&uarr; \(y^TB = z^*\)</td></tr>
+</table></div>
+<p>How to read it: the RHS says \(x_1 = 6,\ s_1 = 4\) (4 units of resource 1 left over) and \(z^* = 36\). The slack columns hold \(S\). The bottom row under the slacks holds the shadow prices \(y^T = [0, 2]\).</p>
+
+<div class="formula is-derived">
+<div class="fhead"><span>Two rules make all six blocks</span><span class="prov derived">Derived in &sect;3 Steps 2&ndash;3</span></div>
+\[\begin{aligned}
+\text{final constraint rows} &= S \times \text{initial constraint rows}: & S\,[\,A^* \mid I \mid B\,] &= [\,SA^* \mid S \mid SB\,], \\
+\text{final } z\text{-row} &= \text{initial } z\text{-row} + y^T \times \text{initial constraint rows}: & [\,-C^{*T} \mid 0^T \mid 0\,] + y^T[\,A^* \mid I \mid B\,] &= [\,y^TA^* - C^{*T} \mid y^T \mid y^TB\,].
+\end{aligned}\]
+</div>
+<div class="why">
+<p style="margin-top:0"><b>Check one number from each block with the two rules</b> (use \(S\) and \(y^T = [0, 2]\) from &#9314;):</p>
+<ul style="margin-bottom:0">
+<li>\(SB\), top entry: row 1 of \(S\) times \(B\) gives \(0(16) + \tfrac13(18) = 6 = x_1\).</li>
+<li>\(SA^*\), row 2 under \(x_3\): row 2 of \(S\) times column 3 of \(A^*\) gives \(1(1) - \tfrac23(4) = -\tfrac53\).</li>
+<li>Reduced cost of \(x_2\): \(y^T\) times column 2 of \(A^*\), minus \(c_2\), gives \(0(3) + 2(4) - 5 = 3\).</li>
+<li>\(z^* = y^TB = 0(16) + 2(18) = 36\), the same as \(C_B^T X_B = 6(6) + 0(4) = 36\).</li>
+<li><b>Why \(y_1 = 0\):</b> resource 1 is not used up (\(s_1 = 4 \gt 0\) is basic), so one more unit of it is worth nothing. This is complementary slackness: \(y_i \cdot s_i = 0\).</li>
+</ul>
+</div>
+
+<p class="mapstep">&#9316; Question wording &rarr; which symbol changes &rarr; which test</p>
 <div class="tbl-wrap"><table class="sym">
-<thead><tr><th>Symbol</th><th>Size</th><th>Meaning</th><th>Link to L1 &amp; where to read it</th></tr></thead>
+<thead><tr><th>The question says&hellip;</th><th>Symbol</th><th>What you compute</th></tr></thead>
 <tbody>
-<tr><td>\(B\) (basis)</td><td>\(m \times m\)</td><td><b>Basis matrix</b>: columns of the original constraints for the current basic variables \(X_B\)</td><td>Pick the \(X_B\) columns from the original problem (e.g. \(x_1, x_2\) cols).</td></tr>
-<tr><td>\(S = B^{-1}\)</td><td>\(m \times m\)</td><td>Inverse of the basis matrix \(B\)</td><td>Read directly from the <b>S</b>lack columns in the final tableau.</td></tr>
-<tr><td>\(B\) / \(B_c\) (RHS)</td><td>\(m \times 1\)</td><td>Original / <b>c</b>hanged RHS budget vector (written \(b\) in the Primal&ndash;Dual box)</td><td>Same \(B\) as in L1 (initial resource limits); \(S B_c\) gives the new RHS.</td></tr>
-<tr><td>\(A^*,\ A^*_c,\ A^*_{c,j}\)</td><td>\(m \times n\)</td><td>Original / <b>c</b>hanged constraint matrix <b>without slacks</b> (and its \(j\)-th column)</td><td>In L1, \(A\) included slacks; \(A^*\) drops the slack columns.</td></tr>
-<tr><td>\(C_B\)</td><td>\(m \times 1\)</td><td>Objective coefficients of the current basic variables \(X_B\)</td><td>Same vector as <b>\(C_0\)</b> in L1.</td></tr>
-<tr><td>\(C^*,\ C^*_c\)</td><td>\(n \times 1\)</td><td>Original / <b>c</b>hanged objective vector <b>without slacks</b></td><td>In L1, \(C\) included slacks; \(C^*\) drops the slack zeros.</td></tr>
-<tr><td>\(y^T = C_B^T S\)</td><td>\(1 \times m\)</td><td>Dual optimal vector (shadow prices; written \(w\) in the Primal&ndash;Dual box)</td><td>Bottom \(z\)-row entries under the <b>slack columns</b>.</td></tr>
+<tr><td>&ldquo;shadow price&rdquo;, &ldquo;dual price&rdquo;, &ldquo;worth of one more unit of resource \(i\)&rdquo;</td><td>\(y_i\)</td><td>\(y^T = C_B^T S\) (or read the \(z\)-row under \(s_i\))</td></tr>
+<tr><td>&ldquo;availability / capacity / budget of resource \(i\) becomes&hellip;&rdquo;</td><td>\(B \to B_c\)</td><td>New \(X_B = SB_c \ge 0\)? Then \(z^* = y^TB_c\)</td></tr>
+<tr><td>&ldquo;profit of product \(j\) becomes&hellip;&rdquo;, \(x_j\) <b>nonbasic</b></td><td>one entry of \(C^*\)</td><td>Reduced cost \(y^TA^*_{\cdot j} - c_j \ge 0\)? (\(y^T\) unchanged)</td></tr>
+<tr><td>&ldquo;profit of product \(j\) becomes&hellip;&rdquo;, \(x_j\) <b>basic</b></td><td>one entry of \(C_B\)</td><td>New \(y^T = C_{B}^T S\); all reduced costs and \(y^T \ge 0\)?</td></tr>
+<tr><td>&ldquo;product \(j\) now uses&hellip;&rdquo; or &ldquo;a new product needs \(a\) units of&hellip;&rdquo;</td><td>a column \(A^*_{\cdot j}\)</td><td>Reduced cost \(y^TA^*_{\cdot j} - c_j\); if \(\lt 0\) it enters</td></tr>
+<tr><td>&ldquo;optimal plan&rdquo;, &ldquo;how much of each product&rdquo;</td><td>\(X_B\)</td><td>\(X_B = SB\) (RHS column)</td></tr>
 </tbody>
 </table></div>
 
-<div class="ex" style="margin-top:8px">
-<p><b>Why \(A^*\) and \(B\) are different (3-variable EQ-L2 below):</b> \(\max 9x_1+12x_2+8x_3\) s.t. \(x_1+2x_2+x_3 \le 14,\ 2x_1+x_2+2x_3 \le 16\). Here \(A^* = \begin{bmatrix}1&2&1\\2&1&2\end{bmatrix}\) is \(2\times 3\) (all 3 variables), \(C^* = [9, 12, 8]^T\), and \(B_{\text{RHS}} = [14, 16]^T\). At optimality \(X_B = [x_1, x_2]^T\) (\(x_3 = 0\) nonbasic), \(B = \begin{bmatrix}1&2\\2&1\end{bmatrix}\) takes only the \(x_1, x_2\) <b>columns</b> (\(2\times 2\)), giving \(S = B^{-1} = \tfrac{1}{3}\begin{bmatrix}-1&2\\2&-1\end{bmatrix}\) and \(C_B^T = [9, 12]\). <em>(In Exam Test L1&rsquo;s 2-variable bakery, \(A^*\) and \(B\) only look identical because both \(x_1, x_2\) are basic.)</em></p>
-<p><b>Why the formulas work (on Exam Test L1):</b> With \(B = \begin{bmatrix}1&2\\2&1\end{bmatrix}\), \(B_{\text{RHS}} = \begin{bmatrix}12\\12\end{bmatrix}\), and \(C_B^T = [6, 9]\), \(B X_B = B_{\text{RHS}} \implies X_B = S B_{\text{RHS}} = \begin{bmatrix}4\\4\end{bmatrix}\), and \(z^* = C_B^T X_B = (C_B^T S) B_{\text{RHS}} = y^T B_{\text{RHS}}\) with \(y^T = [6,9]S = [4, 1]\) and \(z^* = 4(12)+1(12) = 60\).</p>
-<p style="margin-bottom:0"><b>What subscript \(c\) (&ldquo;changed&rdquo;) means here:</b> If Oven hours rise from \(12\) to \(15\), the changed budget vector is \(B_c = \begin{bmatrix}15\\12\end{bmatrix}\), so the new tableau RHS is \(X_B^{\text{new}} = S B_c = \begin{bmatrix}3\\6\end{bmatrix} \ge 0\) and \(z_{\text{new}}^* = y^T B_c = 4(15)+1(12) = 72\). (Likewise, \(A^*_c\) and \(C^*_c\) mean the changed \(A^*\) and \(C^*\) if constraint or profit numbers change.)</p>
+<div class="tbl-wrap"><table class="sym">
+<thead><tr><th>Symbol</th><th>Size</th><th>Meaning</th><th>Where you find it</th></tr></thead>
+<tbody>
+<tr><td>\(C^*\)</td><td>\(n \times 1\)</td><td>Profit per unit of each original variable (no slacks)</td><td>Objective of the question; \(-C^{*T}\) in the initial \(z\)-row</td></tr>
+<tr><td>\(A^*\)</td><td>\(m \times n\)</td><td>Constraint coefficients, no slack columns</td><td>Left side of the constraints; initial tableau left block</td></tr>
+<tr><td>\(B\)</td><td>\(m \times 1\)</td><td>Right-hand sides (resource budgets)</td><td>Right side of the constraints; initial RHS column</td></tr>
+<tr><td>\(X_B\)</td><td>\(m \times 1\)</td><td>Basic variables at the optimum, one per row</td><td>Left label column of the final tableau; values = final RHS</td></tr>
+<tr><td>\(C_B\)</td><td>\(m \times 1\)</td><td>Profits of the basic variables (0 for a basic slack)</td><td>Look up each \(X_B\) entry in \(C^*\)</td></tr>
+<tr><td>\(A_B\)</td><td>\(m \times m\)</td><td>The \(X_B\) columns of \([A^* \mid I]\)</td><td>Initial tableau, basic columns only</td></tr>
+<tr><td>\(S = A_B^{-1}\)</td><td>\(m \times m\)</td><td>Records every row operation simplex did</td><td>Final tableau, slack columns</td></tr>
+<tr><td>\(y^T = C_B^TS\)</td><td>\(1 \times m\)</td><td>Shadow prices, one per constraint (written \(w\) in the Primal&ndash;Dual box)</td><td>Final \(z\)-row, slack columns</td></tr>
+<tr><td>subscript \(c\)</td><td>&mdash;</td><td>&ldquo;changed&rdquo;: \(B_c,\ A^*_c,\ C^*_c\) are the new values in a what-if question</td><td>The what-if sentence of the question</td></tr>
+</tbody>
+</table></div>
+
+<div class="chk">
+  <div style="margin-bottom:8px"><b>Map check (all data repeated):</b> \(\max z = 6x_1+5x_2+7x_3\) s.t. \(2x_1+3x_2+x_3 \le 16,\ 3x_1+4x_2+4x_3 \le 18\). Final basis \(X_B = [x_1, s_1]^T\) with \(y^T = [0, 2]\) and:
+  \[S = \begin{bmatrix}0&\tfrac13\\1&-\tfrac23\end{bmatrix}.\]</div>
+  <div class="chk-row">&ldquo;Resource 2 availability rises from 18 to 21.&rdquo; Which symbol changes?
+    <select data-key="l2m_a"><option value="">choose&hellip;</option><option>C* (objective)</option><option>A* (one column)</option><option>B (RHS vector)</option><option>S (slack columns)</option></select> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">For that change, the basis stays feasible (\(SB_c = [7, 2]^T \ge 0\)). Find the new \(z^*\): <input data-key="l2m_b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">A new product \(x_4\) uses 1 unit of resource 1 and 2 units of resource 2 and earns 3 per unit. Its reduced cost \(y^TA^*_{\cdot 4} - c_4\) is: <input data-key="l2m_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+
+<div class="ex" style="margin-top:12px">
+<p><b>Why the formulas work (on Exam Test L1):</b> With basic columns \(A_B = \begin{bmatrix}1&2\\2&1\end{bmatrix}\), \(B = \begin{bmatrix}12\\12\end{bmatrix}\), and \(C_B^T = [6, 9]\): \(A_B X_B = B \implies X_B = SB = \begin{bmatrix}4\\4\end{bmatrix}\), and \(z^* = C_B^T X_B = (C_B^T S) B = y^T B\) with \(y^T = [6,9]S = [4, 1]\) and \(z^* = 4(12)+1(12) = 60\).</p>
+<p style="margin-bottom:0"><b>What subscript \(c\) (&ldquo;changed&rdquo;) means here:</b> If Oven hours rise from \(12\) to \(15\), the changed budget vector is \(B_c = \begin{bmatrix}15\\12\end{bmatrix}\), so the new tableau RHS is \(X_B^{\text{new}} = S B_c = \begin{bmatrix}3\\6\end{bmatrix} \ge 0\) and \(z_{\text{new}}^* = y^T B_c = 4(15)+1(12) = 72\).</p>
 </div>
 
 <h4>3. Base equations &amp; three sensitivity tests</h4>
@@ -392,7 +490,7 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
 <div class="formula is-derived">
 <div class="fhead"><span>Revised Final Max-Tableau (Slide pp. 49&ndash;50)</span><span class="prov derived">Derive from S = B&minus;&sup1;</span></div>
 \[\begin{aligned}
-\text{RHS} = X_B^{\text{new}} &= S B_c \qquad\qquad\qquad (\text{from } B X_B = B_c \text{ and } S = B^{-1}), \\
+\text{RHS} = X_B^{\text{new}} &= S B_c \qquad\qquad\qquad (\text{from } A_B X_B = B_c \text{ and } S = A_B^{-1}), \\
 y^T &= C_B^T S, \\
 \text{Reduced cost of } x_j &= y^T A^*_{c,j} - c_{c,j}, \\
 z_{\text{new}}^* &= y^T B_c.
@@ -406,9 +504,9 @@ z_{\text{new}}^* &= y^T B_c.
   Pack this into the <b>initial tableau</b> (top \(m\) rows = constraints, bottom row = \(z - C_c^{*T} X^* = 0\)):
   \[\left[\begin{array}{cc|c} A_c^* & I & B_c \\ \hline -C_c^{*T} & 0^T & 0 \end{array}\right].\]
   Once simplex reaches the optimal basis \(X_B\) (the \(m\) basic variables), pull out two objects from the original problem:
-  <b>\(B\)</b> (\(m\times m\)) = the \(m\) columns of \([A^*\ I]\) belonging to \(X_B\), and <b>\(C_B\)</b> (\(m\times 1\)) = their objective coefficients (with \(0\) for any basic slack).</li>
-  <li><b>Step 2 &mdash; Derive the constraint rows (\(S A_c^*\), \(S\), and \(X_B^{\text{new}} = S B_c\)):</b> Every simplex pivot is an elementary row operation on the constraint rows, so the whole chain of pivots simply left-multiplies the initial constraint block by one \(m\times m\) matrix \(S\). At optimality, the basic columns \(B\) must become the identity matrix \(I\):
-  \[S B = I \implies S = B^{-1}.\]
+  <b>\(A_B\)</b> (\(m\times m\)) = the \(m\) columns of \([A^*\ I]\) belonging to \(X_B\), and <b>\(C_B\)</b> (\(m\times 1\)) = their objective coefficients (with \(0\) for any basic slack).</li>
+  <li><b>Step 2 &mdash; Derive the constraint rows (\(S A_c^*\), \(S\), and \(X_B^{\text{new}} = S B_c\)):</b> Every simplex pivot is an elementary row operation on the constraint rows, so the whole chain of pivots simply left-multiplies the initial constraint block by one \(m\times m\) matrix \(S\). At optimality, the basic columns \(A_B\) must become the identity matrix \(I\):
+  \[S A_B = I \implies S = A_B^{-1}.\]
   Multiply every block of the initial constraint row from Step 1 on the left by \(S\):
   \[\begin{aligned}
   \text{Original-variable block:} &\quad S \cdot A_c^* = S A_c^*, \\
@@ -437,8 +535,8 @@ z_{\text{new}}^* &= y^T B_c.
 <div class="ex">
 <p><b>Worked example (continuing L1):</b> \(\max z = 5x_1+4x_2\) s.t. \(x_1+2x_2 \le 10,\ 3x_1+x_2 \le 15,\ x_1,x_2 \ge 0\), with optimal basis \(X_B = [x_1, x_2]^T\).<br>
 <b>Question:</b> (a) Find the shadow prices \(y^T\). (b) Find the allowable range for the first constraint&rsquo;s RHS \(b_1\) (currently \(10\)) so that \(X_B = [x_1, x_2]^T\) remains optimal, and state the rate of change of \(z^*\) per unit increase in \(b_1\).</p>
-<p><b>Solution:</b> From \(X_B = [x_1, x_2]^T\), read the \(x_1, x_2\) columns for \(B\) and their objective coefficients for \(C_B^T = [5, 4]\):</p>
-\[B = \begin{bmatrix}1&2\\3&1\end{bmatrix}, \qquad S = B^{-1} = \frac{1}{5}\begin{bmatrix}-1&2\\3&-1\end{bmatrix}, \qquad y^T = C_B^T S = [5, 4]S = \left[\frac{7}{5},\ \frac{6}{5}\right].\]
+<p><b>Solution:</b> From \(X_B = [x_1, x_2]^T\), read the \(x_1, x_2\) columns for \(A_B\) and their objective coefficients for \(C_B^T = [5, 4]\):</p>
+\[A_B = \begin{bmatrix}1&2\\3&1\end{bmatrix}, \qquad S = A_B^{-1} = \frac{1}{5}\begin{bmatrix}-1&2\\3&-1\end{bmatrix}, \qquad y^T = C_B^T S = [5, 4]S = \left[\frac{7}{5},\ \frac{6}{5}\right].\]
 <p style="margin-bottom:0">Set \(b_1 \to 10 + \Delta\) so \(B_c = \begin{bmatrix}10+\Delta\\15\end{bmatrix}\) and require feasibility \(X_B^{\text{new}} = S B_c \ge 0\):
 \[X_B^{\text{new}} = S\begin{bmatrix}10+\Delta\\15\end{bmatrix} = \begin{bmatrix}4 - \tfrac{1}{5}\Delta \\ 3 + \tfrac{3}{5}\Delta\end{bmatrix} \ge 0 \implies -5 \le \Delta \le 20 \quad (\text{so } b_1 \in [5, 30]).\]
 Within \(b_1 \in [5, 30]\), each extra unit of resource 1 adds \(y_1 = \tfrac{7}{5} = 1.4\) to \(z^*\).</p>
@@ -449,7 +547,7 @@ Within \(b_1 \in [5, 30]\), each extra unit of resource 1 adds \(y_1 = \tfrac{7}
 <div class="refs"><b>References:</b> <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=41" data-pages="lecture-01-04-linear-and-nonlinear-programming:41,42,43,44,45,46,47">Lec 2 pp. 41&ndash;47 (duality &amp; complementary slackness)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=48" data-pages="lecture-01-04-linear-and-nonlinear-programming:48,49,50,51,52,53,54,55,56,57,58">Lec 2 pp. 48&ndash;58 (LP sensitivity via \(S, y^T\))</a></div>
 
 <div class="chk">
-  <div style="margin-bottom:8px"><b>Self-check setup:</b> \(\max z = 5x_1+4x_2\) s.t. \(x_1+2x_2 \le 10,\ 3x_1+x_2 \le 15\) (so \(B_{\text{RHS}} = \begin{bmatrix}10\\15\end{bmatrix}\)), with optimal \(X_B^* = [4, 3]^T\), \(z^* = 32\), \(y^T = [\tfrac{7}{5}, \tfrac{6}{5}]\), and:
+  <div style="margin-bottom:8px"><b>Self-check setup:</b> \(\max z = 5x_1+4x_2\) s.t. \(x_1+2x_2 \le 10,\ 3x_1+x_2 \le 15\) (so \(B = \begin{bmatrix}10\\15\end{bmatrix}\)), with optimal \(X_B^* = [4, 3]^T\), \(z^* = 32\), \(y^T = [\tfrac{7}{5}, \tfrac{6}{5}]\), and:
   \[S = \frac{1}{5}\begin{bmatrix}-1&2\\3&-1\end{bmatrix}.\]</div>
   <div class="chk-row">If \(b_2\) changes from \(15\) to \(15+\Delta\) (keeping \(b_1 = 10\)), find the <b>maximum allowable increase</b> \(\Delta_{\max}\): <input data-key="l2"> <button class="btn">check</button><span class="fb"></span></div>
   <div class="chk-row">Find the new optimal objective \(z^*\) when \(b_2\) increases from \(15\) to \(20\) (\(\Delta = +5\)): <input data-key="l2b"> <button class="btn">check</button><span class="fb"></span></div>
@@ -459,11 +557,11 @@ Within \(b_1 \in [5, 30]\), each extra unit of resource 1 adds \(y_1 = \tfrac{7}
 <!-- EQ-L2 -->
 <div class="card part-q" data-k="eq_l2">
 <div class="part-q-banner"><b>How the Exam Tests L2 &middot; Shadow Prices &amp; Basic Objective Range (with Nonbasic Trap!)</b><span class="badge part">Exam Test &middot; L2</span></div>
-<p class="exam-how"><b>Exam pattern:</b> Q1(c)&ndash;(e) gives a 3-variable, 2-constraint LP (or its final basis \(S = B^{-1}\)) and asks for shadow prices \(y^T = C_B^T S\) and the allowable range of a <b>basic</b> objective coefficient \(c_k\) &mdash; where forgetting to test the nonbasic variable&rsquo;s reduced cost \(y_{\text{new}}^T A_j - c_j \ge 0\) gives a wrong bound!</p>
+<p class="exam-how"><b>Exam pattern:</b> Q1(c)&ndash;(e) gives a 3-variable, 2-constraint LP (or its final basis \(S = A_B^{-1}\)) and asks for shadow prices \(y^T = C_B^T S\) and the allowable range of a <b>basic</b> objective coefficient \(c_k\) &mdash; where forgetting to test the nonbasic variable&rsquo;s reduced cost \(y_{\text{new}}^T A_j - c_j \ge 0\) gives a wrong bound!</p>
 <p>Consider \(\max z = 9x_1 + 12x_2 + 8x_3\) subject to:<br>
 Resource 1: \(x_1 + 2x_2 + x_3 \le 14\), &nbsp; Resource 2: \(2x_1 + x_2 + 2x_3 \le 16\), &nbsp; \(x_1, x_2, x_3 \ge 0\).<br>
 At optimality, the basis is \(X_B = [x_1,\ x_2]^T = [6,\ 4]^T\) (\(x_3^* = 0\)) with basis inverse:
-\[B = \begin{bmatrix}1 & 2 \\ 2 & 1\end{bmatrix}, \qquad S = B^{-1} = \frac{1}{3}\begin{bmatrix}-1 & 2 \\ 2 & -1\end{bmatrix}.\]</p>
+\[A_B = \begin{bmatrix}1 & 2 \\ 2 & 1\end{bmatrix}, \qquad S = A_B^{-1} = \frac{1}{3}\begin{bmatrix}-1 & 2 \\ 2 & -1\end{bmatrix}.\]</p>
 <div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
   <div class="chk-row"><b>(a)</b> Compute the shadow price \(y_1^*\) of Resource 1 from \(y^T = C_B^T S\): <input data-key="eq_l2_a"> <button class="btn">check</button><span class="fb"></span></div>
   <div class="chk-row"><b>(b)</b> If \(c_1\) changes from \(9\) to \(9 + \delta\) (with \(c_2 = 12, c_3 = 8\) fixed), find the <b>minimum allowable value</b> \(c_{1,\min}\) keeping \([x_1, x_2]\) optimal: <input data-key="eq_l2_b"> <button class="btn">check</button><span class="fb"></span></div>
@@ -647,14 +745,14 @@ Machine A: \(2x_1 + x_2 \le 20\), &nbsp; Machine B: \(x_1 + 2x_2 \le 22\).<br>
 <em>(No formulas provided in exam &mdash; use your memorized simplex &amp; sensitivity rules.)</em></p>
 <div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
   <div class="chk-row"><b>(a)</b> Find the optimal profit \(z^*\) (exact): <input data-key="ex1_z"> <button class="btn">check</button><span class="fb"></span></div>
-  <div class="chk-row"><b>(b)</b> From \(S = B^{-1}\) and \(y^T = C_B^T S\), find the shadow price \(y_1\) of Machine A (fraction or 4 d.p.): <input data-key="ex1_y1"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row"><b>(b)</b> From \(S = A_B^{-1}\) and \(y^T = C_B^T S\), find the shadow price \(y_1\) of Machine A (fraction or 4 d.p.): <input data-key="ex1_y1"> <button class="btn">check</button><span class="fb"></span></div>
   <div class="chk-row"><b>(c)</b> If Machine A hours change from \(20\) to \(20 + \Delta\), find the <b>maximum allowable increase</b> \(\Delta_{\max}\) keeping the current basis feasible: <input data-key="ex1_dmax"> <button class="btn">check</button><span class="fb"></span></div>
   <div class="chk-row"><b>(d)</b> A new product \(x_3\) yields profit \(c_3 = 9\) and uses \(a_3 = [2,\ 1]^T\) hours on Machines A &amp; B. Compute its reduced cost \(y^T a_3 - c_3\) (negative means it should enter!): <input data-key="ex1_rc3"> <button class="btn">check</button><span class="fb"></span></div>
 </div>
 <details class="sol"><summary>Worked exam solution (attempt all 4 boxes first)</summary>
 <div class="sol-body">
   <p><b>(a)</b> Both constraints bind at the optimum: \(2x_1 + x_2 = 20\) and \(x_1 + 2x_2 = 22 \implies 3x_1 = 18 \implies x_1^* = 6,\ x_2^* = 8\), giving \(z^* = 8(6) + 6(8) = \mathbf{96}\).</p>
-  <p><b>(b)</b> Basis \[B = \begin{bmatrix}2&1\\1&2\end{bmatrix}\] has \(\det(B) = 3\), so \[S = B^{-1} = \tfrac{1}{3}\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\]. Thus \[y^T = C_B^T S = [8,\ 6]\cdot\tfrac{1}{3}\begin{bmatrix}2&-1\\-1&2\end{bmatrix} = \mathbf{[\tfrac{10}{3},\ \tfrac{4}{3}]}\]. Shadow price of Machine A is \(y_1 = \mathbf{10/3 \approx 3.3333}\).</p>
+  <p><b>(b)</b> Basic columns \[A_B = \begin{bmatrix}2&1\\1&2\end{bmatrix}\] have \(\det(A_B) = 3\), so \[S = A_B^{-1} = \tfrac{1}{3}\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\]. Thus \[y^T = C_B^T S = [8,\ 6]\cdot\tfrac{1}{3}\begin{bmatrix}2&-1\\-1&2\end{bmatrix} = \mathbf{[\tfrac{10}{3},\ \tfrac{4}{3}]}\]. Shadow price of Machine A is \(y_1 = \mathbf{10/3 \approx 3.3333}\).</p>
   <p><b>(c)</b> \[X_B^{\text{new}} = S\begin{bmatrix}20+\Delta\\22\end{bmatrix} = \begin{bmatrix}6 + \tfrac{2}{3}\Delta \\ 8 - \tfrac{1}{3}\Delta\end{bmatrix} \ge 0 \implies -9 \le \Delta \le 24\]. So \(\Delta_{\max} = \mathbf{24}\).</p>
   <p><b>(d)</b> Reduced cost of new product \(x_3\): \(y^T a_3 - c_3 = \tfrac{10}{3}(2) + \tfrac{4}{3}(1) - 9 = 8 - 9 = \mathbf{-1 \lt 0}\). Since it is negative in a max tableau, introducing \(x_3\) <b>increases</b> profit and \(x_3\) should enter the basis.</p>
 </div>
@@ -1761,7 +1859,7 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
 
 <dialog id="srcDlg"><div class="row" style="justify-content:space-between;position:sticky;top:-14px;background:var(--surface);padding:6px 0;z-index:2;border-bottom:1px solid var(--border)"><b id="srcTitle"></b><span><a id="srcOpen" target="_blank">Open PDF</a> <button class="btn" id="srcClose">Close</button></span></div><div id="srcImgs"></div></dialog>
 
-<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l3": 6.0, "l3b": -2.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "q1": 0.5, "q1b": 1.0, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "eq_l1_a": 54.0, "eq_l1_b": 60.0, "eq_l1_c": 4.0, "eq_l2_a": 5.0, "eq_l2_b": 8.0, "eq_l2_c": 24.0, "eq_l3_a": -3.0, "eq_l3_b": 390.0, "eq_l3_c": 6.0, "eq_l4_a": 20.5, "eq_l4_b": 19.0, "eq_l4_c": 19.0, "eq_n1_a": -24.0, "eq_n1_b": "saddle point", "eq_n1_c": 0.0, "eq_n2_a": 3.0, "eq_n2_b": 4.0, "eq_n2_c": 18.0, "eq_n3_a": "dual feasibility", "eq_n3_b": 2.0, "eq_n3_c": 0.6, "eq_r1_a": 0.594, "eq_r1_b": 0.2231, "eq_r1_c": 4.0, "eq_r2_a": 0.44, "eq_r2_b": 2.5, "eq_r2_c": 0.3333, "eq_r3_a": 0.1205, "eq_r3_b": 0.3374, "eq_r3_c": "augment to pair", "eq_q1_a": -5.0, "eq_q1_b": 1.2, "eq_q1_c": 1.4286, "eq_q2_a": 0.3333, "eq_q2_b": 40.0, "eq_q2_c": 0.4549, "eq_d1_a": 0.5813, "eq_d1_b": 0.2, "eq_d1_c": 0.5526, "eq_d2_a": 36.25, "eq_d2_b": -35.0, "eq_d2_c": 11.25, "eq_d3_a": 0.6, "eq_d3_b": 36.0, "eq_d3_c": "Venture B risk-averse", "eq_d4_a": 0.4, "eq_d4_b": 53.0, "eq_d4_c": 15.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0}</script>
+<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l2m_a": "B (RHS vector)", "l2m_b": 42.0, "l2m_c": 1.0, "l3": 6.0, "l3b": -2.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "q1": 0.5, "q1b": 1.0, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "eq_l1_a": 54.0, "eq_l1_b": 60.0, "eq_l1_c": 4.0, "eq_l2_a": 5.0, "eq_l2_b": 8.0, "eq_l2_c": 24.0, "eq_l3_a": -3.0, "eq_l3_b": 390.0, "eq_l3_c": 6.0, "eq_l4_a": 20.5, "eq_l4_b": 19.0, "eq_l4_c": 19.0, "eq_n1_a": -24.0, "eq_n1_b": "saddle point", "eq_n1_c": 0.0, "eq_n2_a": 3.0, "eq_n2_b": 4.0, "eq_n2_c": 18.0, "eq_n3_a": "dual feasibility", "eq_n3_b": 2.0, "eq_n3_c": 0.6, "eq_r1_a": 0.594, "eq_r1_b": 0.2231, "eq_r1_c": 4.0, "eq_r2_a": 0.44, "eq_r2_b": 2.5, "eq_r2_c": 0.3333, "eq_r3_a": 0.1205, "eq_r3_b": 0.3374, "eq_r3_c": "augment to pair", "eq_q1_a": -5.0, "eq_q1_b": 1.2, "eq_q1_c": 1.4286, "eq_q2_a": 0.3333, "eq_q2_b": 40.0, "eq_q2_c": 0.4549, "eq_d1_a": 0.5813, "eq_d1_b": 0.2, "eq_d1_c": 0.5526, "eq_d2_a": 36.25, "eq_d2_b": -35.0, "eq_d2_c": 11.25, "eq_d3_a": 0.6, "eq_d3_b": 36.0, "eq_d3_c": "Venture B risk-averse", "eq_d4_a": 0.4, "eq_d4_b": 53.0, "eq_d4_c": 15.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0}</script>
 <script>
 (function () {
   var KEY = 'ee6204-final-primer-v1';
@@ -1770,6 +1868,9 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
     'l1:degenerate BFS': 'Degeneracy is a BASIC variable with RHS = 0; here x3 is nonbasic with reduced cost 0.',
     'l1:unbounded objective': 'Unboundedness requires a NEGATIVE reduced cost with all column entries <= 0.',
     'l1:infeasible LP': 'Infeasibility means an artificial variable stays positive after Phase I.',
+    'l2m_a:C* (objective)': 'C* holds profits per unit; a change in how much of a resource is AVAILABLE is a right-hand side.',
+    'l2m_a:A* (one column)': 'A* says how much each product USES; availability is the right-hand side B.',
+    'l2m_a:S (slack columns)': 'S comes from the basis and stays fixed in a what-if question; only the data B, C*, A* change.',
     'l4:branch further': 'Since LP relaxation 19.8 <= incumbent 20, no integer descendant can ever beat 20.',
     'l4:round down': 'Rounding fractional solutions is never valid in B&B; prune because 19.8 <= 20.',
     'n1b:strict local min': 'Positive definite needs A1 > 0 AND A2 > 0; here A1 = -4 < 0.',

@@ -46,7 +46,7 @@ Systems Analysis.  Part 1: LP / NLP (Prof. Su Rong).  Part 2: random processes, 
 
 Open from `index.html`.  All are unofficial practice.
 
-- `quizzes/final/final-primer.html` – Step 1 self-taught final primer (Q1–Q5, 16 full-depth cards + 16 per-part exam-test questions + 5 slot bridge questions, formula provision badges, 91 checks, 339 pop-up pages); checker `quizzes/final/final-check.py`.
+- `quizzes/final/final-primer.html` – Step 1 self-taught final primer (Q1–Q5, 16 full-depth cards + 16 per-part exam-test questions + 5 slot bridge questions, formula provision badges, 94 checks, 339 pop-up pages; L2 has a colour-coded matrix map); checker `quizzes/final/final-check.py`.
 - `notes/quiz1-prep-learning.html` – LP / simplex / sensitivity course, 10 modules, pivot walker.
 - `notes/exercises-part1-mock.html` – the five Week 3 exercise problems as a marked mock.
 - `notes/quiz2-prep-learning.html` – Part 2 course, 10 modules, 47 checks, steady-state solver, queue calculator; page images `notes/quiz2-pages/`.
