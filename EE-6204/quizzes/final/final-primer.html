@@ -405,8 +405,13 @@ z_{\text{new}}^* &= y^T B_c.
 </ol>
 
 <div class="ex">
-<p><b>Worked example (continuing L1):</b> \(\max 5x_1+4x_2\) s.t. \(x_1+2x_2 \le 10,\ 3x_1+x_2 \le 15\). Final basis \(X_B = [x_1, x_2]^T\), \[B = \begin{bmatrix}1&2\\3&1\end{bmatrix}\], so \[S = B^{-1} = \tfrac{1}{5}\begin{bmatrix}-1&2\\3&-1\end{bmatrix}\] and \(y^T = [5,4]S = [\tfrac{7}{5},\ \tfrac{6}{5}]\).</p>
-<p><b>Change \(b_1 \to 10 + \Delta\):</b> \[X_B^{\text{new}} = S\begin{bmatrix}10+\Delta\\15\end{bmatrix} = \begin{bmatrix}4 - \tfrac{1}{5}\Delta \\ 3 + \tfrac{3}{5}\Delta\end{bmatrix} \ge 0 \implies -5 \le \Delta \le 20\] (so \(b_1 \in [5, 30]\)). Within this range each extra unit of resource 1 adds \(y_1 = \tfrac{7}{5} = 1.4\) to \(z^*\).</p>
+<p><b>Worked example (continuing L1):</b> \(\max z = 5x_1+4x_2\) s.t. \(x_1+2x_2 \le 10,\ 3x_1+x_2 \le 15,\ x_1,x_2 \ge 0\), with optimal basis \(X_B = [x_1, x_2]^T\).<br>
+<b>Question:</b> (a) Find the shadow prices \(y^T\). (b) Find the allowable range for the first constraint&rsquo;s RHS \(b_1\) (currently \(10\)) so that \(X_B = [x_1, x_2]^T\) remains optimal, and state the rate of change of \(z^*\) per unit increase in \(b_1\).</p>
+<p><b>Solution:</b> From \(X_B = [x_1, x_2]^T\), read the \(x_1, x_2\) columns for \(B\) and their objective coefficients for \(C_B^T = [5, 4]\):</p>
+\[B = \begin{bmatrix}1&2\\3&1\end{bmatrix}, \qquad S = B^{-1} = \frac{1}{5}\begin{bmatrix}-1&2\\3&-1\end{bmatrix}, \qquad y^T = C_B^T S = [5, 4]S = \left[\frac{7}{5},\ \frac{6}{5}\right].\]
+<p style="margin-bottom:0">Set \(b_1 \to 10 + \Delta\) so \(B_c = \begin{bmatrix}10+\Delta\\15\end{bmatrix}\) and require feasibility \(X_B^{\text{new}} = S B_c \ge 0\):
+\[X_B^{\text{new}} = S\begin{bmatrix}10+\Delta\\15\end{bmatrix} = \begin{bmatrix}4 - \tfrac{1}{5}\Delta \\ 3 + \tfrac{3}{5}\Delta\end{bmatrix} \ge 0 \implies -5 \le \Delta \le 20 \quad (\text{so } b_1 \in [5, 30]).\]
+Within \(b_1 \in [5, 30]\), each extra unit of resource 1 adds \(y_1 = \tfrac{7}{5} = 1.4\) to \(z^*\).</p>
 </div>
 
 <div class="pit"><b>Pitfall:</b> Never extrapolate \(\Delta z^* = y_i \Delta b_i\) outside the allowable RHS range! Once any entry of \(S B_c\) drops below \(0\), the basis changes and you must re-pivot. Also: if an LP has \(\gt 2\) variables but only \(2\) constraints, take its <b>dual</b> (2 variables!), solve the dual graphically, and recover primal values by complementary slackness (Week 3 trick).</div>
