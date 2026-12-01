@@ -9,8 +9,8 @@ Systems Analysis.  Part 1: LP / NLP (Prof. Su Rong).  Part 2: random processes, 
 - Open loops:
   1. Part 2 is not in either LaTeX note; it exists only in `notes/quiz2-prep-learning.html`.
   2. Quiz 2 mock result (9/25: DTMC inventory, CTMC and all queue items weak) was drilled in `quizzes/quiz-2-followup.html` but never folded into the notes.
-  3. Part 3 (decision analysis): only the AHP assignment paper is local; no lecture slides, no note, no study page.
-  4. Week 4 (NLP / KKT) and Weeks 9–10 transcripts are unmined.
+  3. Part 3 (decision analysis): slides, summary, three sample questions + solutions and Weeks 11–13 transcripts are now local (`resources/part-3/`), but there is no note and no study page yet.
+  4. Week 4 (NLP / KKT) and Weeks 9–13 transcripts are unmined.  The 26S1 Week 13 transcript is a single line of noise; use the 25S2 Week 13 recording the lecturer re-posted in its place.
   5. No final-exam intel file yet (`quizzes/final-intel.md` does not exist).
 
 ## Notes
@@ -28,7 +28,13 @@ Systems Analysis.  Part 1: LP / NLP (Prof. Su Rong).  Part 2: random processes, 
 | `introduction-to-linear-programming.pdf` | 1–43 | beginner §1–4; review §1–2 | |
 | `EE6204_Exercises-part1.pdf` (keep this filename: it is an iCloud sync target) | 5 pp. | both notes, Appendix A; `notes/exercises-part1-mock.html` | Q3 tree and Q4–Q5 solutions are completed in the notes, blank in the source. |
 | `week-01…03-transcript.txt` (cleaned) | Weeks 1–3 | both notes | Week 3 = exercise class. |
-| `transcripts-raw/week-01…10-transcript.txt` | Weeks 1–10 | Weeks 5–8 mined for Quiz 2 intel only | Week 4 = NLP/KKT, 9–10 unmined.  Machine transcripts. |
+| `transcripts-raw/week-01…13-transcript.txt` | Weeks 1–13 | Weeks 5–8 mined for Quiz 2 intel only | Week 4 = NLP/KKT, 9–13 unmined.  Week 13 (26S1) is 80 bytes of noise. Machine transcripts. |
+| `transcripts-raw/week-13-25s2-transcript.txt` | 25S2 Week 13 | not covered | Last semester's recording, re-posted in the 26S1 gallery: finishes decision under uncertainty, then works the three sample questions. |
+| `part-3/decision-analysis-ahp.pdf` | 43 pp. | not covered | AHP; the assignment (`../assignments/`) tests this. |
+| `part-3/decision-analysis-decision-tree.pdf`, `part-3/decision-tree-handwritten-notes.pdf` | 77, 9 pp. | not covered | |
+| `part-3/decision-analysis-uncertainty.pdf` | 15 pp. | not covered | |
+| `part-3/decision-analysis-summary.pdf` | 14 pp. | not covered | Lecturer's summary. |
+| `part-3/three-questions.pdf`, `part-3/three-questions-solutions.pdf` | 11, 13 pp. | not covered | Lecturer's sample questions with worked solutions. |
 | `part-2/lecture-00-probability-preliminaries.pdf` | 115 pp. | `notes/quiz2-prep-learning.html` (pp. 98–110 only) | No LaTeX. |
 | `part-2/lecture-01-random-processes.pdf` | 72 pp. | `notes/quiz2-prep-learning.html` Modules 1–7 | Quiz depth; image-only pages not transcribed.  No LaTeX. |
 | `part-2/lecture-02-queuing-models.pdf` | 33 pp. | `notes/quiz2-prep-learning.html` Module 8 | pp. 29–31 (generating functions) not reproduced.  No LaTeX. |
