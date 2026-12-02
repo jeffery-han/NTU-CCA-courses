@@ -344,34 +344,6 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
 <h4>1. The big picture</h4>
 <p>Every LP has a twin called its <b>dual</b>: each primal resource constraint becomes a dual variable \(y_i\) (its <b>shadow price</b> &mdash; the extra profit per extra unit of resource \(i\)). Better yet, the final simplex tableau already stores the exact inverse basis matrix \(S = A_B^{-1}\) under the slack columns and the shadow prices \(y^T\) in the bottom row under the slack columns! So when a problem asks <em>&ldquo;what if budget \(B\), profit \(C^*\), or column \(A^*\) changes?&rdquo;</em>, you do <b>not</b> re-solve from scratch &mdash; you plug directly into four matrix products.</p>
 
-<div class="fig">
-<svg viewBox="0 0 680 155" width="680" height="155" role="img" aria-label="Anatomy of the final maximization simplex tableau for sensitivity analysis">
-  <rect x="20" y="16" width="640" height="122" rx="9" fill="var(--surface)" stroke="var(--border)"/>
-  <!-- Header row -->
-  <rect x="20" y="16" width="640" height="30" rx="9" fill="var(--surface-2)"/>
-  <text x="65" y="36" fill="var(--muted)" font-size="12" font-weight="700" text-anchor="middle">X_B</text>
-  <text x="210" y="36" fill="var(--text)" font-size="12" font-weight="700" text-anchor="middle">Original vars X*</text>
-  <text x="415" y="36" fill="var(--accent)" font-size="12" font-weight="700" text-anchor="middle">Slack cols (stores S = B⁻¹)</text>
-  <text x="595" y="36" fill="var(--success)" font-size="12" font-weight="700" text-anchor="middle">RHS</text>
-  <!-- Dividers -->
-  <line x1="110" y1="16" x2="110" y2="138" stroke="var(--border)"/>
-  <line x1="310" y1="16" x2="310" y2="138" stroke="var(--border)"/>
-  <line x1="530" y1="16" x2="530" y2="138" stroke="var(--border)"/>
-  <line x1="20" y1="92" x2="660" y2="92" stroke="var(--text)" stroke-width="1.4"/>
-  <!-- Body -->
-  <text x="65" y="72" fill="var(--text)" font-size="12" text-anchor="middle">Basic</text>
-  <text x="210" y="72" fill="var(--text)" font-size="13" font-weight="700" text-anchor="middle">S A*_c</text>
-  <text x="415" y="72" fill="var(--accent)" font-size="13" font-weight="700" text-anchor="middle">S</text>
-  <text x="595" y="72" fill="var(--success)" font-size="13" font-weight="700" text-anchor="middle">S B_c ≥ 0?</text>
-  <!-- Bottom row -->
-  <text x="65" y="120" fill="var(--muted)" font-size="11.5" text-anchor="middle">z-row</text>
-  <text x="210" y="120" fill="var(--danger)" font-size="13" font-weight="700" text-anchor="middle">yᵀ A*_c − C*_cᵀ ≥ 0?</text>
-  <text x="415" y="120" fill="var(--accent)" font-size="13" font-weight="700" text-anchor="middle">yᵀ = C_Bᵀ S ≥ 0?</text>
-  <text x="595" y="120" fill="var(--success)" font-size="13" font-weight="700" text-anchor="middle">z* = yᵀ B_c</text>
-</svg>
-<div class="cap"><b>The one picture for all LP sensitivity:</b> Keep the old basis optimal iff (1) every RHS entry \(S B_c \ge 0\) (primal feasible) AND (2) every bottom-row entry \(y^T A^*_c - C^{*T}_c \ge 0\) and \(y^T \ge 0\) (dual feasible).</div>
-</div>
-
 <h4>2. Matrix map: what every symbol is, and where it sits</h4>
 <div class="pit" style="margin-top:4px"><b>Name clash to clear up first:</b> in this course \(B\) is the <b>right-hand-side vector</b> (the lecture writes the LP as \(AX = B\), <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=48" data-pages="lecture-01-04-linear-and-nonlinear-programming:48,49,50">Lec 2 pp. 48&ndash;50 (initial and final tableau blocks)</a>). Many textbooks use \(B\) for the &ldquo;basis matrix&rdquo; instead; on this page that matrix is called \(A_B\) (&ldquo;the <b>B</b>asic columns of \(A\)&rdquo;, same subscript as \(X_B\) and \(C_B\)). So: \(B\) = budgets, \(A_B\) = basic columns, \(S = A_B^{-1}\).</div>
 
@@ -425,6 +397,7 @@ y^T &= C_B^T S = [6,\ 0]\,S = [0,\ 2].
 \text{final constraint rows} &= S \times \text{initial constraint rows}: & S\,[\,A^* \mid I \mid B\,] &= [\,SA^* \mid S \mid SB\,], \\
 \text{final } z\text{-row} &= \text{initial } z\text{-row} + y^T \times \text{initial constraint rows}: & [\,-C^{*T} \mid 0^T \mid 0\,] + y^T[\,A^* \mid I \mid B\,] &= [\,y^TA^* - C^{*T} \mid y^T \mid y^TB\,].
 \end{aligned}\]
+<p style="margin:6px 0 0">In a what-if question, put the changed data \(A^*_c,\ B_c,\ C^*_c\) into the same two rules: new RHS \(= SB_c\), reduced cost of \(x_j = y^TA^*_{c,j} - c_{c,j}\), \(z^*_{\text{new}} = y^TB_c\).</p>
 </div>
 <div class="why">
 <p style="margin-top:0"><b>Check one number from each block with the two rules</b> (use \(S\) and \(y^T = [0, 2]\) from &#9314;):</p>
@@ -474,11 +447,6 @@ y^T &= C_B^T S = [6,\ 0]\,S = [0,\ 2].
   <div class="chk-row">A new product \(x_4\) uses 1 unit of resource 1 and 2 units of resource 2 and earns 3 per unit. Its reduced cost \(y^TA^*_{\cdot 4} - c_4\) is: <input data-key="l2m_c"> <button class="btn">check</button><span class="fb"></span></div>
 </div>
 
-<div class="ex" style="margin-top:12px">
-<p><b>Why the formulas work (on Exam Test L1):</b> With basic columns \(A_B = \begin{bmatrix}1&2\\2&1\end{bmatrix}\), \(B = \begin{bmatrix}12\\12\end{bmatrix}\), and \(C_B^T = [6, 9]\): \(A_B X_B = B \implies X_B = SB = \begin{bmatrix}4\\4\end{bmatrix}\), and \(z^* = C_B^T X_B = (C_B^T S) B = y^T B\) with \(y^T = [6,9]S = [4, 1]\) and \(z^* = 4(12)+1(12) = 60\).</p>
-<p style="margin-bottom:0"><b>What subscript \(c\) (&ldquo;changed&rdquo;) means here:</b> If Oven hours rise from \(12\) to \(15\), the changed budget vector is \(B_c = \begin{bmatrix}15\\12\end{bmatrix}\), so the new tableau RHS is \(X_B^{\text{new}} = S B_c = \begin{bmatrix}3\\6\end{bmatrix} \ge 0\) and \(z_{\text{new}}^* = y^T B_c = 4(15)+1(12) = 72\).</p>
-</div>
-
 <h4>3. Base equations &amp; three sensitivity tests</h4>
 <div class="formula is-base">
 <div class="fhead"><span>Symmetric Primal&ndash;Dual Pair &amp; Complementary Slackness</span><span class="prov base">Memorize &middot; Base</span></div>
@@ -487,30 +455,17 @@ y^T &= C_B^T S = [6,\ 0]\,S = [0,\ 2].
 &\text{Complementary slackness: } w_i^*\big((Ax^*)_i - b_i\big) = 0, \quad x_j^*\big(c_j - (A^T w^*)_j\big) = 0.
 \end{aligned}\]
 </div>
-<div class="formula is-derived">
-<div class="fhead"><span>Revised Final Max-Tableau (Slide pp. 49&ndash;50)</span><span class="prov derived">Derive from S = B&minus;&sup1;</span></div>
-\[\begin{aligned}
-\text{RHS} = X_B^{\text{new}} &= S B_c \qquad\qquad\qquad (\text{from } A_B X_B = B_c \text{ and } S = A_B^{-1}), \\
-y^T &= C_B^T S, \\
-\text{Reduced cost of } x_j &= y^T A^*_{c,j} - c_{c,j}, \\
-z_{\text{new}}^* &= y^T B_c.
-\end{aligned}\]
-</div>
 <div class="why">
 <p style="margin-top:0"><b>Derive from scratch (from the LP question to every block of the final tableau):</b></p>
 <ol class="steps" style="margin-bottom:0">
-  <li><b>Step 1 &mdash; Read the matrices from the LP question:</b> Write the standard max LP with slack vector \(X_s\) (and subscript \(c\) for any changed parameters):
-  \[\max z = C_c^{*T} X^* \qquad \text{s.t.} \qquad A_c^* X^* + I X_s = B_c, \quad X^*, X_s \ge 0.\]
-  Pack this into the <b>initial tableau</b> (top \(m\) rows = constraints, bottom row = \(z - C_c^{*T} X^* = 0\)):
-  \[\left[\begin{array}{cc|c} A_c^* & I & B_c \\ \hline -C_c^{*T} & 0^T & 0 \end{array}\right].\]
-  Once simplex reaches the optimal basis \(X_B\) (the \(m\) basic variables), pull out two objects from the original problem:
-  <b>\(A_B\)</b> (\(m\times m\)) = the \(m\) columns of \([A^*\ I]\) belonging to \(X_B\), and <b>\(C_B\)</b> (\(m\times 1\)) = their objective coefficients (with \(0\) for any basic slack).</li>
+  <li><b>Step 1 &mdash; Start from the initial tableau</b> (map &#9313;), written with the changed data of a what-if question, and the basis objects \(A_B\), \(C_B\) (map &#9314;):
+  \[\left[\begin{array}{cc|c} A_c^* & I & B_c \\ \hline -C_c^{*T} & 0^T & 0 \end{array}\right].\]</li>
   <li><b>Step 2 &mdash; Derive the constraint rows (\(S A_c^*\), \(S\), and \(X_B^{\text{new}} = S B_c\)):</b> Every simplex pivot is an elementary row operation on the constraint rows, so the whole chain of pivots simply left-multiplies the initial constraint block by one \(m\times m\) matrix \(S\). At optimality, the basic columns \(A_B\) must become the identity matrix \(I\):
   \[S A_B = I \implies S = A_B^{-1}.\]
   Multiply every block of the initial constraint row from Step 1 on the left by \(S\):
   \[\begin{aligned}
   \text{Original-variable block:} &\quad S \cdot A_c^* = S A_c^*, \\
-  \text{Slack block:} &\quad S \cdot I = S \quad (\text{why } S = B^{-1} \text{ sits under the slacks}), \\
+  \text{Slack block:} &\quad S \cdot I = S \quad (\text{why } S \text{ sits under the slacks}), \\
   \text{RHS block:} &\quad S \cdot B_c = S B_c.
   \end{aligned}\]
   Setting all nonbasic variables to \(0\) leaves \(I X_B^{\text{new}} = S B_c\), which gives the new basic solution:
@@ -521,9 +476,7 @@ z_{\text{new}}^* &= y^T B_c.
   \text{Original-variable block (reduced costs):} &\quad -C_c^{*T} + C_B^T (S A_c^*) = (C_B^T S) A_c^* - C_c^{*T} = y^T A_c^* - C_c^{*T}, \\
   \text{Single variable } x_j\text{:} &\quad y^T A_{c,j}^* - c_{c,j}, \\
   \text{RHS (new optimal } z_{\text{new}}^*\text{):} &\quad 0 + C_B^T (S B_c) = C_B^T X_B^{\text{new}} = (C_B^T S) B_c = y^T B_c.
-  \end{aligned}\]
-  Equivalently, substituting \(X_B^{\text{new}} = S B_c\) directly into the objective \(z^* = C_B^T X_B^*\) gives the same chain:
-  \[z_{\text{new}}^* = C_B^T X_B^{\text{new}} = C_B^T (S B_c) = (C_B^T S) B_c = y^T B_c.\]</li>
+  \end{aligned}\]</li>
 </ol>
 </div>
 <ol class="steps">

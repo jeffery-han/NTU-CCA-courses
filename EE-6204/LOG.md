@@ -145,3 +145,4 @@ History only: file moves, update records and settled assessment details.  Do not
 
 - `quizzes/final/final-primer.html` L2 §2 rewritten as a colour-coded "matrix map": one 2-constraint, 3-variable LP traced from question text → initial tableau (A*, I, B, −C*ᵀ) → basis (C_B, A_B, S) → final tableau (SA*, S, SB, yᵀA*−C*ᵀ, yᵀ, yᵀB), plus a two-rule summary, a question-wording → symbol table and 3 new checks (`l2m_a`–`l2m_c`, keys recomputed in `final-check.py`).
 - Basis matrix renamed `B` → `A_B` throughout L2, EQ-L2 and EX1 so `B` means only the RHS vector, as on Lec 2 p. 48.  All 354 L2 formulas parsed with the vendored KaTeX; checkers pass.
+- Same day, trimmed L2 repeats on request: removed the old SVG final-tableau sketch, the "Revised Final Max-Tableau" formula box (folded into the two-rules box), the L1 "why the formulas work / subscript c" block, the repeated initial tableau in derivation Step 1 and a duplicate z* chain.  No checks or citations removed.
