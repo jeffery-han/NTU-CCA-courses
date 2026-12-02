@@ -1672,7 +1672,11 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 <h2 id="s-ctmc">Q4 &middot; Continuous-Time Markov Chains &amp; Queueing Models <span class="badge focus">Exam focus</span></h2>
 <div class="card" data-k="adj_q">
 <h3>Official papers: Q4 always compares ways to organise servers <span class="badge focus">5 of 5 official papers</span></h3>
-<p>Every official Q4 gives the same staff two ways (or more): <b>\(m\) separate servers at rate \(\mu\) each (M/M/m)</b> versus <b>one team server at rate \(m\mu\) (M/M/1)</b>, sometimes also separate queues (\(m\) copies of M/M/1 at \(\lambda/m\)), M/M/1/N or M\(^b\)/M/1. You compute \(L, Q, W, D\) from Appendix A, compare, and say which measure customers care about. CTMC rate balance (Q1 card) appeared in 2 of 5.</p>
+<p>Every official Q4 gives the same staff two ways (or more): <b>\(m\) separate servers at rate \(\mu\) each (M/M/m)</b> versus <b>one team server at rate \(m\mu\) (M/M/1)</b>, sometimes also separate queues (\(m\) copies of M/M/1 at \(\lambda/m\)), M/M/1/N or M\(^b\)/M/1. You compute \(L, Q, W, D\) with the formulas below (Appendix A prints them in the exam), compare, and say which measure customers care about. CTMC rate balance (Q1 card) appeared in 2 of 5.</p>
+<div class="formula is-appx"><div class="fhead"><span>Formulas for this comparison</span><a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1,2">Provided &middot; Appendix A</a></div>
+\[\begin{aligned}&\textbf{M/M/1:}\ \ \rho = \tfrac{\lambda}{\mu}\\ &L = \frac{\lambda}{\mu-\lambda},\quad Q = \frac{\lambda^2}{\mu(\mu-\lambda)}\\ &W = \frac{1}{\mu-\lambda},\quad D = \frac{\lambda}{\mu(\mu-\lambda)}\end{aligned}\]
+\[\begin{aligned}&\textbf{M/M/m:}\ \ \rho = \tfrac{\lambda}{m\mu}\ \ (\mu = \text{one server})\\ &\pi_0 = \left[\frac{(m\rho)^m}{m!\,(1-\rho)} + \sum_{k=0}^{m-1}\frac{(m\rho)^k}{k!}\right]^{-1}\\ &Q = \frac{\rho\,(m\rho)^m\,\pi_0}{m!\,(1-\rho)^2}\\ &L = Q + \frac{\lambda}{\mu},\quad W = \frac{L}{\lambda},\quad D = W - \frac{1}{\mu}\end{aligned}\]
+</div>
 <div class="ex"><p><b>Fresh example:</b> \(\lambda = 4\)/hr. Option 1: M/M/3 with \(\mu = 2\)/hr per server. Option 2: M/M/1 with \(\mu = 6\)/hr.</p>
 <p><b>Option 1</b> (Appendix A, M/M/m with \(m = 3\)): \(\rho = \lambda/(m\mu) = 4/6 = 2/3\), \(m\rho = 2\). \(\pi_0 = \left[\frac{2^3}{3!\,(1/3)} + 1 + 2 + \frac{2^2}{2!}\right]^{-1} = [4 + 5]^{-1} = 1/9\). \(Q = \frac{\rho\,(m\rho)^m \pi_0}{m!\,(1-\rho)^2} = \frac{(2/3)(8)(1/9)}{6\,(1/9)} = 8/9\), \(L = Q + \lambda/\mu = 8/9 + 2 = 26/9\), \(W = L/\lambda = 13/18\) hr, \(D = W - 1/\mu = 2/9\) hr.</p>
 <p><b>Option 2</b> (Appendix A, M/M/1): \(\rho = 2/3\), \(L = \lambda/(\mu-\lambda) = 2\), \(Q = \lambda^2/(\mu(\mu-\lambda)) = 4/3\), \(W = 1/(\mu-\lambda) = 1/2\) hr, \(D = \lambda/(\mu(\mu-\lambda)) = 1/3\) hr.</p>
@@ -1681,6 +1685,10 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 <tr><td>1 team server, \(\mu=6\)</td><td><b>2.000</b></td><td>1.333</td><td><b>0.500</b></td><td>0.333</td></tr></table></div>
 <p><b>Why it makes sense:</b> with three servers, nobody queues while at most two others are present, so \(Q\) and \(D\) are smaller; but each service takes \(1/2\) hr instead of \(1/6\) hr, so total time \(W\) and \(L\) are larger. <em>My explanation, not from the papers:</em> customers usually care most about \(W\) (door to door), which favours the team server here; argue whichever measure you pick with this trade-off.</p></div>
 <div class="chk">
+<div class="formula is-appx"><div class="fhead"><span>Formulas for these checks</span><a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1,2">Provided &middot; Appendix A</a></div>
+\[\begin{aligned}&\textbf{M/M/m:}\ \ \rho = \tfrac{\lambda}{m\mu}\ \ (\mu = \text{one server})\\ &\pi_0 = \left[\frac{(m\rho)^m}{m!\,(1-\rho)} + \sum_{k=0}^{m-1}\frac{(m\rho)^k}{k!}\right]^{-1}\\ &Q = \frac{\rho\,(m\rho)^m\,\pi_0}{m!\,(1-\rho)^2}\\ &L = Q + \frac{\lambda}{\mu},\quad W = \frac{L}{\lambda},\quad D = W - \frac{1}{\mu}\end{aligned}\]
+\[\begin{aligned}&\textbf{M/M/1:}\ \ D = \frac{\lambda}{\mu(\mu-\lambda)}\end{aligned}\]
+</div>
   <div class="chk-row">\(\lambda = 4\)/hr, M/M/3 with \(\mu = 2\)/hr per server: what is \(W\) in hours (fraction or 4 d.p.)? <input data-key="adj_q1"> <button class="btn">check</button><span class="fb"></span></div>
   <div class="chk-row">Same \(\lambda = 4\)/hr: which option has the smaller mean waiting time in the <b>queue</b> \(D\)?
   <select data-key="adj_q2"><option value="">choose&hellip;</option><option>M/M/3, mu = 2 each</option><option>M/M/1, mu = 6</option><option>equal</option></select> <button class="btn">check</button><span class="fb"></span></div>
@@ -1918,24 +1926,33 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 <div class="formula is-appx">
 <div class="fhead"><span>M/M/1 &amp; M/M/1/N Formulas</span><a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1">Provided &middot; Appendix A (p.1)</a></div>
 \[\begin{aligned}
-\textbf{M/M/1 } (\rho = \tfrac{\lambda}{\mu} \lt 1):\quad &\pi_0 = 1-\rho,\quad \pi_k = \rho^k(1-\rho),\quad L = \frac{\rho}{1-\rho},\quad Q = \frac{\rho^2}{1-\rho},\quad W = \frac{1}{\mu-\lambda},\quad D = \frac{\lambda}{\mu(\mu-\lambda)}. \\
-\textbf{M/M/1/N } (\rho = \tfrac{\lambda}{\mu}):\quad &\pi_0 = \frac{1-\rho}{1-\rho^{N+1}},\quad \pi_k = \rho^k\pi_0,\quad L = \frac{\rho[1-\rho^N-N\rho^N(1-\rho)]}{(1-\rho)(1-\rho^{N+1})},\quad W = \frac{L}{\lambda},\quad D = \frac{Q}{\lambda}.
+&\textbf{M/M/1 } (\rho = \tfrac{\lambda}{\mu} \lt 1): && \pi_0 = 1-\rho,\quad \pi_k = \rho^k(1-\rho)\\
+&&& L = \frac{\rho}{1-\rho},\quad Q = \frac{\rho^2}{1-\rho}\\
+&&& W = \frac{1}{\mu-\lambda},\quad D = \frac{\lambda}{\mu(\mu-\lambda)}\\[6pt]
+&\textbf{M/M/1/N } (\rho = \tfrac{\lambda}{\mu}): && \pi_0 = \frac{1-\rho}{1-\rho^{N+1}},\quad \pi_k = \rho^k\pi_0\\
+&&& L = \frac{\rho[1-\rho^N-N\rho^N(1-\rho)]}{(1-\rho)(1-\rho^{N+1})}\\
+&&& W = \frac{L}{\lambda},\quad D = \frac{Q}{\lambda}
 \end{aligned}\]
 </div>
 <div class="formula is-appx">
 <div class="fhead"><span>M/M/m &amp; \(M^b\)/M/1 Formulas</span><a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=2" data-pages="exam-appendix:2">Provided &middot; Appendix A (p.2)</a></div>
 \[\begin{aligned}
-\textbf{M/M/m } (\rho = \tfrac{\lambda}{m\mu} \lt 1):\quad &\pi_0 = \left[\frac{(m\rho)^m}{m!(1-\rho)} + \sum_{k=0}^{m-1}\frac{(m\rho)^k}{k!}\right]^{-1},\quad Q = \frac{\rho(m\rho)^m \pi_0}{m!(1-\rho)^2},\quad L = Q + \frac{\lambda}{\mu},\quad W = \frac{L}{\lambda},\quad D = W - \frac{1}{\mu}. \\
-\textbf{\(M^b\)/M/1 } (\rho = \tfrac{b\lambda}{\mu} \lt 1):\quad &\pi_0 = 1-\rho,\quad L = \frac{\rho(1+b)}{2(1-\rho)},\quad Q = L-\rho,\quad W = \frac{1+b}{2\mu(1-\rho)},\quad D = W - \frac{1}{\mu}.
+&\textbf{M/M/m } (\rho = \tfrac{\lambda}{m\mu} \lt 1): && \pi_0 = \left[\frac{(m\rho)^m}{m!(1-\rho)} + \sum_{k=0}^{m-1}\frac{(m\rho)^k}{k!}\right]^{-1}\\
+&&& Q = \frac{\rho(m\rho)^m \pi_0}{m!(1-\rho)^2},\quad L = Q + \frac{\lambda}{\mu}\\
+&&& W = \frac{L}{\lambda},\quad D = W - \frac{1}{\mu}\\[6pt]
+&\mathbf{M^b}\textbf{/M/1 } (\rho = \tfrac{b\lambda}{\mu} \lt 1): && \pi_0 = 1-\rho,\quad L = \frac{\rho(1+b)}{2(1-\rho)},\quad Q = L-\rho\\
+&&& W = \frac{1+b}{2\mu(1-\rho)},\quad D = W - \frac{1}{\mu}
 \end{aligned}\]
 </div>
 <div class="formula is-base">
 <div class="fhead"><span>NOT on Appendix A &mdash; Little&rsquo;s Law, Idle Fraction &amp; M/M/1 Waiting-Time CDFs (Week 8)</span><span class="prov base">Memorize &middot; Base</span></div>
 \[\begin{aligned}
-\text{Little's Law:}\quad &L = \lambda W,\qquad Q = \lambda D,\qquad W = D + \frac{1}{\mu} \quad (\text{for } M^b\text{/M/1, } L = b\lambda W). \\
-\text{M/M/1 queue delay } d:\quad &F_d(t) = P(d \le t) = 1 - \rho\,e^{-\mu(1-\rho)t}\ (t \ge 0) \implies P(d \gt t) = \rho\,e^{-(\mu-\lambda)t},\quad P(d=0) = 1-\rho. \\
-\text{M/M/1 system time } w:\quad &F_w(t) = P(w \le t) = 1 - e^{-(\mu-\lambda)t}\ (t \ge 0) \implies w \sim \mathrm{EXP}(\mu - \lambda),\quad P(w \gt t) = e^{-(\mu-\lambda)t}. \\
-\text{Avg idle fraction per server:}\quad &\text{M/M/1: } \pi_0 = 1-\rho;\qquad \text{M/M/2: } \pi_0 + \tfrac{1}{2}\pi_1 = 1-\rho.
+&\text{Little's Law:} && L = \lambda W,\quad Q = \lambda D,\quad W = D + \frac{1}{\mu}\\ &&& M^b\text{/M/1: } L = b\lambda W\\[4pt]
+&\text{M/M/1 queue delay } d: && F_d(t) = P(d \le t) = 1 - \rho\,e^{-\mu(1-\rho)t}\ (t \ge 0)\\
+&&& P(d \gt t) = \rho\,e^{-(\mu-\lambda)t},\quad P(d=0) = 1-\rho\\[4pt]
+&\text{M/M/1 system time } w: && F_w(t) = P(w \le t) = 1 - e^{-(\mu-\lambda)t}\ (t \ge 0)\\
+&&& w \sim \mathrm{EXP}(\mu - \lambda),\quad P(w \gt t) = e^{-(\mu-\lambda)t}\\[4pt]
+&\text{Idle fraction per server:} && \text{M/M/1: } \pi_0 = 1-\rho;\quad \text{M/M/2: } \pi_0 + \tfrac{1}{2}\pi_1 = 1-\rho
 \end{aligned}\]
 </div>
 
@@ -1946,8 +1963,11 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 <div class="refs"><b>References:</b> <a class="cite" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1,2">Exam Appendix A pp. 1&ndash;2 (PROVIDED in exam)</a> &middot; <a class="cite" href="../../resources/part-2/lecture-02-queuing-models.pdf#page=4" data-pages="lecture-02-queuing-models:4,5,6,7,8,9,10,11,12,13,14,15,16">Lec 2 pp. 4&ndash;16 (Little, M/M/1, waiting-time CDFs \(F_d, F_w\))</a> &middot; <a class="cite" href="../../resources/part-2/lecture-02-queuing-models.pdf#page=17" data-pages="lecture-02-queuing-models:17,18,19,20,21,22,23,24,25,26,27">Lec 2 pp. 17&ndash;27 (M/M/1/N, M/M/m, pooling Eg 5.1)</a> &middot; <a class="cite" href="../../resources/part-2/lecture-02-queuing-models.pdf#page=28" data-pages="lecture-02-queuing-models:28,29,30,31,32,33">Lec 2 pp. 28&ndash;33 (\(M^b\)/M/1)</a></div>
 
 <div class="chk">
+<div class="formula is-appx"><div class="fhead"><span>Formulas for these checks</span><span class="prov base">Memorize</span> <a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=2" data-pages="exam-appendix:2">Provided &middot; Appendix A</a></div>
+\[\begin{aligned}&\textbf{M/M/1 (memorize):}\ \ P(w \gt t) = e^{-(\mu-\lambda)t}\\ &\mathbf{M^b}\textbf{/M/1:}\ \ \rho = \frac{b\lambda}{\mu},\quad L = \frac{\rho(1+b)}{2(1-\rho)}\end{aligned}\]
+</div>
   <div class="chk-row">For an M/M/1 queue with \(\lambda = 3/\text{hr}\) and \(\mu = 5/\text{hr}\), compute \(P(w \gt 0.5\text{ hr})\) (total system time exceeds 0.5 hr; 4 d.p.): <input data-key="q2"> <button class="btn">check</button><span class="fb"></span></div>
-  <div class="chk-row">For an \(M^b\)/M/1 queue with batch size \(b = 2\), batch arrival rate \(\lambda = 2/\text{hr}\), service rate \(\mu = 8/\text{hr}\), use <a class="cite" href="../../resources/part-2/exam-appendix.pdf#page=2" data-pages="exam-appendix:2">Appendix A (p.2)</a> to find \(L\): <input data-key="q2b"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">For an \(M^b\)/M/1 queue with batch size \(b = 2\), batch arrival rate \(\lambda = 2/\text{hr}\), service rate \(\mu = 8/\text{hr}\), find \(L\): <input data-key="q2b"> <button class="btn">check</button><span class="fb"></span></div>
 </div>
 </div>
 
@@ -1956,6 +1976,11 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 <div class="part-q-banner"><b>How the Exam Tests Q2 &middot; M/M/1/N Capacity \(N\), \(\rho = 1\) Trap, Net Profit &amp; Wait Tail</b><span class="badge part">Exam Test &middot; Q2</span></div>
 <p class="exam-how"><b>Exam pattern:</b> Queueing exam problems test what Appendix A <em>cannot</em> do for you automatically: setting \(N = \text{servers} + \text{waiting spots}\), handling \(\rho = 1\) in M/M/1/N without dividing by zero, turning effective throughput \(\lambda(1-\pi_N)\) into hourly profit, and using the memorized M/M/1 delay tail \(P(d \gt t) = \rho e^{-(\mu-\lambda)t}\).</p>
 <p>A drive-thru car wash has <b>\(1\) wash bay</b> (\(\mu = 6\text{ cars/hr}\), exponential) and <b>\(1\) waiting spot</b> (cars arriving when both are full balk and leave). Cars arrive as \(\mathrm{Poisson}(\lambda = 6\text{ cars/hr})\). Each served car pays \(\$15\), and running the bay costs \(\$20/\text{hr}\).</p>
+<div class="formula is-appx"><div class="fhead"><span>Formulas for this question</span><a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1">Provided &middot; Appendix A</a> <span class="prov base">Memorize</span></div>
+\[\begin{aligned}&\textbf{M/M/1/N:}\ \ \rho = \tfrac{\lambda}{\mu},\ \ N = \text{max in system}\\ &\pi_0 = \frac{1-\rho}{1-\rho^{N+1}},\quad \pi_k = \rho^k\,\pi_0\\ &\rho = 1:\ \ \pi_k = \frac{1}{N+1}\end{aligned}\]
+\[\begin{aligned}&\lambda_{\text{eff}} = \lambda(1-\pi_N)\ \ \text{(customers actually served)}\\ &\text{profit/hr} = \text{price}\times\lambda_{\text{eff}} - \text{cost/hr}\end{aligned}\]
+\[\begin{aligned}&\textbf{M/M/1 tails (memorize):}\\ &P(d \gt t) = \rho\,e^{-(\mu-\lambda)t}\ \ \text{(queue)}\\ &P(w \gt t) = e^{-(\mu-\lambda)t}\ \ \text{(system)}\end{aligned}\]
+</div>
 <div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
   <div class="chk-row"><b>(a)</b> Identify \(N\) and find the steady-state rejection probability \(\pi_N\) (fraction or 4 d.p. &mdash; watch \(\rho = 1\)!): <input data-key="eq_q2_a"> <button class="btn">check</button><span class="fb"></span></div>
   <div class="chk-row"><b>(b)</b> Compute the car wash&rsquo;s expected <b>hourly net profit</b> (\(\$/\text{hr}\)): <input data-key="eq_q2_b"> <button class="btn">check</button><span class="fb"></span></div>
@@ -1977,7 +2002,13 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 &bull; <b>Design 1 (M/M/1):</b> One fast sorter with \(\mu_1 = 10/\text{hr}\).<br>
 &bull; <b>Design 2 (M/M/2):</b> Two standard sorters sharing one queue, each with \(\mu_2 = 5/\text{hr}\).<br>
 &bull; <b>Design 3 (M/M/1/3):</b> One fast sorter (\(\mu_1 = 10/\text{hr}\)) with a conveyor holding at most <b>2 waiting parcels</b> (\(N = 1 + 2 = 3\)).<br>
-<em>(Use <a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1,2">Provided &middot; Appendix A</a> for (a), (c), (d); use your memorized \(F_d(t)\) for (b)!)</em></p>
+</p>
+<div class="formula is-appx"><div class="fhead"><span>Formulas for this question: (a) M/M/1, (b) tail, (c) M/M/m, (d) M/M/1/N</span><a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1,2">Provided &middot; Appendix A</a> <span class="prov base">Memorize</span></div>
+\[\begin{aligned}&\textbf{M/M/1:}\ \ \rho = \tfrac{\lambda}{\mu}\\ &L = \frac{\lambda}{\mu-\lambda},\quad Q = \frac{\lambda^2}{\mu(\mu-\lambda)}\\ &W = \frac{1}{\mu-\lambda},\quad D = \frac{\lambda}{\mu(\mu-\lambda)}\end{aligned}\]
+\[\begin{aligned}&\textbf{M/M/1 tails (memorize):}\\ &P(d \gt t) = \rho\,e^{-(\mu-\lambda)t}\ \ \text{(queue)}\\ &P(w \gt t) = e^{-(\mu-\lambda)t}\ \ \text{(system)}\end{aligned}\]
+\[\begin{aligned}&\textbf{M/M/m:}\ \ \rho = \tfrac{\lambda}{m\mu}\ \ (\mu = \text{one server})\\ &\pi_0 = \left[\frac{(m\rho)^m}{m!\,(1-\rho)} + \sum_{k=0}^{m-1}\frac{(m\rho)^k}{k!}\right]^{-1}\\ &Q = \frac{\rho\,(m\rho)^m\,\pi_0}{m!\,(1-\rho)^2}\\ &L = Q + \frac{\lambda}{\mu},\quad W = \frac{L}{\lambda},\quad D = W - \frac{1}{\mu}\end{aligned}\]
+\[\begin{aligned}&\textbf{M/M/1/N:}\ \ \rho = \tfrac{\lambda}{\mu},\ \ N = \text{max in system}\\ &\pi_0 = \frac{1-\rho}{1-\rho^{N+1}},\quad \pi_k = \rho^k\,\pi_0\\ &\rho = 1:\ \ \pi_k = \frac{1}{N+1}\end{aligned}\]
+</div>
 <div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
   <div class="chk-row"><b>(a)</b> Design 1 (M/M/1): find mean time in system \(W_1\) (hours): <input data-key="ex4_w1"> <button class="btn">check</button><span class="fb"></span></div>
   <div class="chk-row"><b>(b)</b> Design 1 (M/M/1): find \(P(\text{queue delay } d \gt 0.25\text{ hr})\) (4 d.p.; NOT on Appendix A!): <input data-key="ex4_pd1"> <button class="btn">check</button><span class="fb"></span></div>
