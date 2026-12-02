@@ -434,6 +434,80 @@ P["ex5_ev"] = r4(ev_trial)                                           # 3.3
 P["ex5_evsi"] = r4(evsi)                                             # 2.2
 P["ex5_reg"] = r4(min(max_reg))                                      # 10.0
 
+# ---------------- A1 card: official-paper adjustments (fresh examples) ----------------
+# Kitchen LP: max 9x+7y s.t. (3+5)x+(4+2)y<=120, x+2y<=45, x-y<=4
+rows_k = [((8, 6), 120), ((1, 2), 45), ((1, -1), 4), ((-1, 0), 0), ((0, -1), 0)]
+def corners(rows):
+    pts = []
+    for i in range(len(rows)):
+        for j in range(i + 1, len(rows)):
+            (a1, b1), c1 = rows[i]; (a2, b2), c2 = rows[j]
+            d = F(a1 * b2 - a2 * b1)
+            if d == 0: continue
+            x, y = (c1 * b2 - c2 * b1) / d, (a1 * c2 - a2 * c1) / d
+            if all(a * x + b * y <= c for (a, b), c in rows): pts.append((x, y))
+    return pts
+cor_k = corners(rows_k)
+best_k = max(cor_k, key=lambda q: 9 * q[0] + 7 * q[1])
+assert best_k == (0, 20) and (F(72, 7), F(44, 7)) in cor_k and 9 * F(72, 7) + 7 * F(44, 7) == F(956, 7)
+P["adj_f"] = r4(3 + 5)                                               # 8.0
+P["adj_g"] = r4(9 * best_k[0] + 7 * best_k[1])                       # 140.0
+P["adj_cut"] = r4(45 - (best_k[0] + 2 * best_k[1]))                  # 5.0
+# Dual example: primal min 8x1+6x2+9x3, 2x1+x2+3x3>=10, x1+2x2+x3>=8
+A_d, b_d, c_d = [[2, 1, 3], [1, 2, 1]], [10, 8], [8, 6, 9]
+def dual_simplex(rhs):
+    T = [[F(A_d[0][j]), F(A_d[1][j])] + [F(int(k == j)) for k in range(3)] + [F(rhs[j])] for j in range(3)]
+    z = [F(-b_d[0]), F(-b_d[1])] + [F(0)] * 4
+    basis = [2, 3, 4]
+    while min(z[:-1]) < 0:
+        e = min(range(5), key=lambda j: z[j])
+        _, l = min((T[i][-1] / T[i][e], i) for i in range(3) if T[i][e] > 0)
+        piv = T[l][e]; T[l] = [v / piv for v in T[l]]
+        for i in range(3):
+            if i != l: f_ = T[i][e]; T[i] = [a - f_ * bb for a, bb in zip(T[i], T[l])]
+        f_ = z[e]; z = [a - f_ * bb for a, bb in zip(z, T[l])]; basis[l] = e
+    return T, z, basis
+T_d, z_d, basis_d = dual_simplex(c_d)
+x_d = z_d[2:5]
+assert basis_d == [2, 1, 0] and x_d == [0, F(14, 5), F(12, 5)] and z_d[-1] == F(192, 5)
+assert [sum(A_d[i][j] * x_d[j] for j in range(3)) for i in range(2)] == [10, 8]
+assert sum(c * x for c, x in zip(c_d, x_d)) == F(192, 5)
+S_d = [[T_d[i][2 + k] for k in range(3)] for i in range(3)]
+lows = [-T_d[i][-1] / sum(S_d[i]) for i in range(3)]                 # every coefficient of Delta > 0
+assert all(sum(S_d[i]) > 0 for i in range(3)) and sorted(lows) == [-12, -7, F(-9, 2)]
+P["adj_d1"] = r4(z_d[-1])                                            # 38.4
+P["adj_d2"] = r4(x_d[2])                                             # 2.4
+P["adj_d3"] = r4(max(lows))                                          # -4.5
+P["adj_p1"] = "-1 (max -sum of a)"
+# Production-inventory: make 20, hold 1/month, back-order 3/month
+cell = lambda i, j: 20 + (1 * (j - i) if j >= i else 3 * (i - j))
+cost_pi = [[cell(i, j) for j in range(1, 4)] for i in range(1, 4)]
+assert cost_pi == [[20, 21, 22], [23, 20, 21], [26, 23, 20]]
+# brute-force optimal plan over integer flows in steps of 10 (all data are multiples of 10)
+cap, dem = [60, 60, 70], [50, 70, 60]
+from itertools import product
+best_pi = None
+for f in product(range(0, 71, 10), repeat=9):
+    X = [f[0:3], f[3:6], f[6:9]]
+    if any(sum(X[i]) > cap[i] for i in range(3)): continue
+    if any(sum(X[i][j] for i in range(3)) != dem[j] for j in range(3)): continue
+    c = sum(cost_pi[i][j] * X[i][j] for i in range(3) for j in range(3))
+    best_pi = c if best_pi is None else min(best_pi, c)
+assert best_pi == 3610
+P["adj_t1"] = r4(cell(3, 1))                                         # 26.0
+P["adj_t2"] = r4(best_pi)                                            # 3610.0
+# Server organisation: lam = 4; M/M/3 mu = 2 vs M/M/1 mu = 6 (Appendix A formulas)
+def mmm(lam, mu, m):
+    rho = F(lam, m * mu); a = m * rho
+    p0 = 1 / (a ** m / (math.factorial(m) * (1 - rho)) + sum(a ** k / math.factorial(k) for k in range(m)))
+    Q = rho * a ** m * p0 / (math.factorial(m) * (1 - rho) ** 2)
+    L = Q + F(lam, mu); return L, Q, L / lam, Q / lam
+L3_, Q3_, W3_, D3_ = mmm(4, 2, 3); L1_, Q1_, W1_, D1_ = mmm(4, 6, 1)
+assert (L3_, Q3_, W3_, D3_) == (F(26, 9), F(8, 9), F(13, 18), F(2, 9))
+assert (L1_, Q1_, W1_, D1_) == (2, F(4, 3), F(1, 2), F(1, 3))
+P["adj_q1"] = r4(W3_)                                                # 0.7222
+P["adj_q2"] = "M/M/3, mu = 2 each" if D3_ < D1_ else "M/M/1, mu = 6"
+
 
 def page_checks(f):
     bad = 0
@@ -447,7 +521,12 @@ def page_checks(f):
         if nums != list(range(nums[0], nums[-1] + 1)):
             bad += 1; print("GAP IN CITED RANGE", f.name, spec)
         for p in nums:
-            img = HERE / "final-pages" / f"{stem}-p{p:03d}.jpg"
+            if stem.startswith("test-final"):  # NTU-only scans: git-ignored, local copy only
+                img = HERE / "ntu-only" / f"{stem}-p{p:03d}.jpg"
+                if not (HERE / "ntu-only").exists():
+                    continue
+            else:
+                img = HERE / "final-pages" / f"{stem}-p{p:03d}.jpg"
             if not img.exists():
                 bad += 1; print("MISSING IMAGE", f.name, img.name)
     ids = re.findall(r'data-k="([^"]+)"', txt) + re.findall(r'data-id="([^"]+)"', txt)

@@ -4,13 +4,13 @@ Systems Analysis.  Part 1: LP / NLP (Prof. Su Rong).  Part 2: random processes, 
 
 ## Now
 
-- **Next assessment: final exam, 60 %** (official Welcome announcement: Quiz 1 16 %, Quiz 2 16 %, Assignment 8 %, Exam 60 %).  Date, venue and 26S1 official rules are **not posted on NTULearn yet**; historical paper shape (unofficial, AY2015–2023) is 3 h, closed book, 5 compulsory × 20 marks, with Appendix A (`resources/part-2/exam-appendix.pdf`) provided for queues and AHP $RI$ provided in the question.  See `quizzes/final/final-intel.md`.
-- **Current protocol step:** Step 1 (`quizzes/final/final-primer.html`) complete.  **Next:** Step 2 (`final-mock-a-guided.html`) or Step 3 (cold full-length Mock B).
-- Lecturer scope bounds on file (transcripts, unofficial wording): Hungarian / assignment method out; Newton's method out (Week 4); branch and bound is final-exam material (Week 3); Prof. Su Rong flagged conceptual/verification KKT questions for Part 1B (Week 4), while historical Q2 papers test full Lagrange/KKT derivation.
+- **Next assessment: final exam, 60 %** (official Welcome announcement: Quiz 1 16 %, Quiz 2 16 %, Assignment 8 %, Exam 60 %).  Date, venue and 26S1 official rules are **not posted on NTULearn yet**.  Official paper shape (five NTU Library finals in `tests/`, 2023-24 S1 to 2025-26 S2): 3 h, closed book, 5 compulsory × 20 marks, Appendix A (queues) printed at the back.  **2025-26 S2 is the key paper** (current Part 1 lecturer's first, learner-reported): Q2 was LP duality + cost sensitivity, no NLP.  See `quizzes/final/final-intel.md`.
+- **Current protocol step:** Step 1 primer: Q1 done; card A1 (official-paper adjustments, before Q2) and Q2–Q5 next.  Then Step 2 (`final-mock-a-guided.html`).  The 2025-26 S1 and S2 papers are reserved for Steps 7–8.
+- Lecturer scope bounds on file (transcripts, unofficial wording): Hungarian / assignment method out; Newton's method out (Week 4); branch and bound is final-exam material (Week 3) though 0 of 5 official papers test it; Prof. Su Rong flagged conceptual/verification KKT questions for Part 1B (Week 4), while historical Q2 papers test full Lagrange/KKT derivation.
 - Open loops:
   1. Part 2 and Part 3 are not yet in either LaTeX note (`notes/beginner-notes.tex`, `notes/notes.tex`); both are covered in `quizzes/final/final-primer.html` (and Part 2 in `notes/quiz2-prep-learning.html`).
   2. Carried-forward mock weaknesses to drill in final mocks: LP sensitivity (blank in Quiz 1 Mock 2), DTMC inventory, CTMC rate balance, all queueing models (9/25 in Quiz 2 Mock), plus newly taught Part 3.
-  3. Build `quizzes/final/final-mock-a-guided.html` and cold Mock B next.
+  3. Build `quizzes/final/final-mock-a-guided.html` and cold Mock B next, weighted by the official slot table (server-organisation comparison 5/5, DTMC inventory 4/5, Lagrange 4/5, LP sensitivity 4/5).
 
 ## Notes
 
@@ -40,13 +40,14 @@ Systems Analysis.  Part 1: LP / NLP (Prof. Su Rong).  Part 2: random processes, 
 | `part-3/decision-analysis-summary.pdf` | 14 pp. | `quizzes/final/final-primer.html` (Q5) | Lecturer's summary. |
 | `part-3/three-questions.pdf`, `three-questions-solutions.pdf` | 11, 13 pp. | `quizzes/final/final-primer.html` (R3, D1, D2 citations) | Lecturer's sample questions with worked solutions. |
 | `../assignments/decision-analysis-ahp-assignment.pdf` | 1–8 | not covered | Question paper only, no key. |
+| `../tests/test-final-{2023-24-s1,2024-25-s1,2024-25-s2,2025-26-s1,2025-26-s2}.pdf` | 6–7 pp. each | `quizzes/final/final-intel.md` (slot table); primer card A1 | **Official** NTU Library finals, git-ignored; page images in git-ignored `quizzes/final/ntu-only/`.  2025-26 papers reserved for cold Steps 7–8. |
 | `public-archive-2026-08-24/` | ~110 files | Mined for historical exam shape (`quizzes/final/final-intel.md`) | Unofficial student archive; keys not adopted. |
 
 ## Study pages
 
 Open from `index.html`.  All are unofficial practice.
 
-- `quizzes/final/final-primer.html` – Step 1 self-taught final primer (Q1–Q5, 16 full-depth cards + 16 per-part exam-test questions + 5 slot bridge questions, formula provision badges, 94 checks, 339 pop-up pages; L2 has a colour-coded matrix map); checker `quizzes/final/final-check.py`.
+- `quizzes/final/final-primer.html` – Step 1 self-taught final primer (Q1–Q5 cards, exam-test questions, bridge questions, provision badges; card A1 before Q2 re-ranks topics by the five official papers; 107 checks); checker `quizzes/final/final-check.py`.
 - `notes/quiz1-prep-learning.html` – LP / simplex / sensitivity course, 10 modules, pivot walker.
 - `notes/exercises-part1-mock.html` – the five Week 3 exercise problems as a marked mock.
 - `notes/quiz2-prep-learning.html` – Part 2 course, 10 modules, 47 checks, steady-state solver, queue calculator; page images `notes/quiz2-pages/`.

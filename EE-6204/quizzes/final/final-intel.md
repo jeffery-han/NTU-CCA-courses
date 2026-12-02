@@ -1,29 +1,37 @@
 # EE6204 Final Exam — Intelligence File
 
-Gathered 2026-12-01. Authoritative official sources are separated from unofficial historical papers and student walkthroughs.
+Gathered 2026-12-01; rebuilt 2026-12-02 around the five **official NTU Library finals** (`EE-6204/tests/`, git-ignored, NTU copyright). Official papers are the highest-priority evidence; unofficial archives only fill gaps.
 
 ## Sources consulted
 
 | Source | Origin / Trust | What it gives |
 |---|---|---|
+| **`tests/test-final-2025-26-s2.pdf`** (Apr/May 2026) | **Official past final — most important.** Learner reports (unofficial) that the current Part 1 lecturer started that semester; `quiz-1-intel.md` also dates the current run from the Feb 2026 sitting | Q1 formulation + graphical; Q2 dual + simplex + all-costs Δ; Q3 DTMC inventory; Q4 M/M/3 vs fast M/M/1; Q5 decision tree + √x utility fee. |
+| `tests/test-final-2025-26-s1.pdf`, `-2024-25-s2.pdf`, `-2024-25-s1.pdf`, `-2023-24-s1.pdf` | **Official past finals** (NTU Library, Graduates folder; fetched 2026-12-02) | Slot table below. No 2023-24 S2 paper exists in the library. |
 | NTULearn Announcements (re-read 2026-12-01; see `LOG.md`) | **Official** | Weighting ("Welcome"): Quiz 1 16%, Quiz 2 16%, Assignment 8%, **Final Exam 60%**. No final-exam announcement posted yet (date, venue, calculator rule unconfirmed locally — check NTULearn / exam timetable). |
 | `resources/public-archive-2026-08-24/course-outline/ee6204-obtl-abridged.pdf` | Official syllabus (AY2023-24) | 3-hour final examination covering ILO 1–16 (LP, NLP, Random Processes, Queuing Models, Decision Analysis). |
 | `resources/part-2/exam-appendix.pdf` | **Official** (supplied on NTULearn) | **Appendix A** (2 pages): closed-form formulas ($\rho, \pi_0, \pi_k, L, Q, W, D$) for M/M/1, M/M/1/N, M/M/m, and $M^b$/M/1. Confirmed by Dr. Patricia Wong (Week 8 & 9 transcripts) to be provided in **both Quiz 2 and the Final Exam**. |
 | `resources/transcripts-raw/week-01…13` + `week-13-25s2-transcript.txt` | Lecturer remarks (raw machine transcript; wording approximate) | Scope boundaries, exclusions, and "provided vs memorize" statements (table below). |
 | `resources/part-2/two-questions-random-process-queue.pdf` & `resources/part-3/three-questions.pdf` (+ solutions) | **Official** lecturer sample questions | Exact exam-style phrasing and worked-solution depth for DTMC, Queues, Decision Tree/EVSI, and AHP (confirms AHP $RI$ is given in the question text). |
-| `resources/public-archive-2026-08-24/past-exam-solutions-2012-2019/EE6204 2018-2019.pdf` | **Unofficial** public scan (cover page + paper) | Paper shape: **3 hours, closed book, 5 compulsory questions, equal marks (5 × 20 = 100)**. |
+| `resources/public-archive-2026-08-24/past-exam-solutions-2012-2019/` | **Unofficial** public scans + student solutions | Older papers (2012–2019); superseded by the official papers for shape and recent patterns. |
 | `resources/public-archive-2026-08-24/topic-explainers/EE6204-热门考点分析.xlsx` & `past-exam-walkthroughs-2015-2023/` | **Unofficial** student frequency table & walkthroughs (7 papers, 2015–2023) | Historical slot distribution (Q1–Q5). Student answer keys are never adopted; all primer/mock math is re-derived independently. |
 
-## Paper shape (historical; verify against 26S1 official announcement when posted)
+## Paper shape (official, all five NTU Library finals)
 
-- **Duration & rules:** 3 hours, closed book, **5 compulsory questions × 20 marks = 100 marks** (AY2018-19 cover page; consistent across 2015–2023 archive and OBTL).
-- **Calculator:** Allowed in Quiz 2 (official announcement) and standard for EE6204 finals (needed for $e^{-\lambda}$, AHP decimals, decision-tree expected values); confirm on the official 26S1 exam announcement when posted.
-- **Historical slot pattern (unofficial, 2015–2023):**
-  - **Q1 (20 marks) — Part 1A (LP):** LP formulation + Simplex (or Two-Phase) + LP Sensitivity Analysis ($\Delta B, \Delta c, \Delta A$), OR Transportation Model (VAM + $u_i, v_j$ + closed loop + cost sensitivity), OR Integer LP (Branch & Bound).
-  - **Q2 (20 marks) — Part 1B (NLP):** Unconstrained multivariable optimization (gradient, Hessian, Sylvester) + Equality-constrained Lagrange multipliers (with tangent-space $M$ second-order check) + Inequality-constrained KKT conditions / convexity theorem + NLP sensitivity ($\Delta f^*$).
-  - **Q3 (20 marks) — Part 2A (DTMC):** State space $X_n$, Markov property (incl. 2-week state augmentation), 1-step TPM $P$ (often Poisson demand), $n$-step probabilities $\pi(n)$, mean sojourn $E(T_i)$, steady state $Y=YP$, expected weekly profit & recommendation.
-  - **Q4 (20 marks) — Part 2B (CTMC and/or Queues):** CTMC machine setup/process/fail/repair (transition diagram, generator $Q$, rate balance $\pi Q = 0$, steady state $\pi$, production rate $R = p\pi_1$) AND/OR Queueing model comparison (M/M/1, M/M/1/N, M/M/m, $M^b$/M/1 using Appendix A, idle proportion, cost/profit comparison, waiting-time CDFs).
-  - **Q5 (20 marks) — Part 3 (Decision Analysis):** One or more of: (a) Certainty — AHP hierarchy, synthesis, consistency ratio $CR$, composite ranking; (b) Risk — Decision Tree fold-back, possible actual payoffs, VNM utility / CE / RP, EVSI; (c) Uncertainty — Maximin/Minimax, Maximax/Minimin, Hurwicz, Savage Regret, Laplace.
+- **Rules:** 3 hours, closed book, **5 compulsory questions, equal marks (5 × 20 = 100)**, Appendix A (M/M/1, M/M/1/N, M/M/m, $M^b$/M/1) printed at the back. Identical in every official paper 2023-24 S1 → 2025-26 S2. 26S1 date, venue and calculator rule: not posted yet.
+- **Slot table (marks in brackets):**
+
+| Paper | Q1 | Q2 | Q3 | Q4 | Q5 |
+|---|---|---|---|---|---|
+| **2025-26 S2** ★ | LP formulation (5) + graphical, "draw proportionally" (15) | Dual of min LP with ≥ rows, solved by simplex (10) + all cost coefficients +Δ, range keeping basis (10). **No NLP.** | DTMC piano inventory, Poisson λ=½, restock when sold out: P in e (5), steady state + meaning (8), 3-step prob (7) | 3 parallel officers vs 1 team 3× faster: L, Q, W, D (12), compare (4), which matters most (4) | Decision tree food truck + partner fee y (12); √x utility, max contingent fee β (8) |
+| 2025-26 S1 | Formulation, 3 products (5) + simplex (12) + max labour-budget cut (3) | Production–inventory transportation with holding/back-order (10) + Lagrange, 2 equality constraints (10) | DTMC bread: P (9), steady-state equations only (4), 2-step probs (7) | CTMC book reservation rate balance (9) + M/M/3 catering + suggestion (11) | √x utility max upgrade fee (11); Laplace + regret (9) |
+| 2024-25 S2 | Simplex, min with equality row (12) + one cost +Δ (5) + Phase I artificial cost for max (3) | Lagrange (10) + RHS +Δ change in f* (2) + assignment 4×5 forbidden cells (8) | DTMC watches: P (9), sojourn (3), general m (8) | M/M/3 vs M/M/1 at 18 (identify, L Q W D, compare, recommend) | Pessimism, optimism, Laplace, regret, Hurwicz K ranges |
+| 2024-25 S1 | Transportation: formulate (3), VAM + algorithm (15), cell cost +Δ (2) | Container NLP formulate (5) + Lagrange (15) | CTMC makeup artist: steady state + rate (8), 5-state (12) | 3×M/M/1 (λ/3) vs M/M/1 (3μ) vs M/M/3, symbolic W, stability, rank | Decision tree diamonds: final asset positions + probabilities (20) |
+| 2023-24 S1 | Formulation, 3 products (5) + simplex (12) + max packing-budget cut (3) | Container NLP + Lagrange (12) + Δ volume −5 % (3) | DTMC bulbs: P, sojourn, steady state in e, 4-step | M/M/1, M/M/1/3, M³/M/1, M/M/3: L, W, break-even, choose | Pessimism, optimism, regret, Hurwicz p ranges |
+
+- **Counts across 5:** LP formulation 3 · simplex 4 · LP sensitivity 4 · graphical 1 · duality 1 · transportation 2 · B&B **0** · assignment 1 · Lagrange equality 4 · NLP Δf* 2 · KKT **0** · Hessian **0** · DTMC inventory 4 · CTMC 2 · server-organisation comparison **5** · uncertainty criteria 3 · √x utility fee 2 · decision tree 2 · AHP **0** · EVSI **0**.
+- **Reading:** Part 1 (Q1–Q2) is the only part whose setter changed; the 2025-26 S2 paper is the best guide to it, and its Q1 wording ("Formulate an optimization problem for the company to maximize the profit…") matches 2025-26 S1 and 2023-24 S1, so formulation + simplex/graphical + sensitivity is the safest core. Q3–Q5 patterns are stable across all five years.
+- **Older unofficial archive (2015–2023):** additionally showed unconstrained Hessian, KKT, 2-week DTMC augmentation and AHP; none of these appears in an official paper.
 
 ## What IS provided vs what MUST be memorized / derived
 
@@ -41,12 +49,13 @@ Gathered 2026-12-01. Authoritative official sources are separated from unofficia
 ## Lecturer scope statements & exclusions (transcripts)
 
 - **Hungarian / Assignment method — OUT:** Week 3 transcript (Prof. Su Rong): tested in **neither Quiz 1 nor the final exam**.
-- **Branch & Bound (Integer LP) — IN:** Week 3 transcript (Prof. Su Rong): explicitly flagged as **final-exam material**. Also: for 2-variable integer LPs, never enumerate lattice points (*"whenever you enumerate, I will give you zero marks"*).
+- **Hungarian / Assignment note:** 2024-25 S2 Q2(c) (earlier lecturer) tested a 4×5 assignment problem; this semester's lecturer excluded it, so it stays out.
+- **Branch & Bound (Integer LP) — IN (lecturer) but 0 of 5 official papers:** Week 3 transcript (Prof. Su Rong): explicitly flagged as **final-exam material**. Also: for 2-variable integer LPs, never enumerate lattice points (*"whenever you enumerate, I will give you zero marks"*).
 - **Newton's method (1D & multivariable) — OUT:** Week 4 transcript (Prof. Su Rong): *"Newton method, we can ignore that."*
 - **Part 1 NLP / KKT emphasis (26S1 vs historical conflict):**
   - *Prof. Su Rong (26S1 Week 4 transcript):* stated he expects conceptual questions and verifying whether a given $(X^*, \lambda^*, \mu^*)$ satisfies KKT/optimality rather than heavy algebraic solving, and warned he may flip min to max in the exam.
-  - *Historical 2015–2023 papers (set by previous Part 1 lecturer):* routinely asked for full Lagrange/KKT derivation + tangent-space second-order verification + $\Delta f^*$ sensitivity.
-  - *Prep decision:* teach and drill **both** full derivation AND fast KKT/Hessian verification so you are safe under either style.
+  - *Official papers:* the 2025-26 S2 paper (current lecturer) had **no NLP**; the four older official papers asked Lagrange with equality constraints (+ Δf* twice), never KKT or Hessian.
+  - *Prep decision (2026-12-02):* Lagrange equality first; KKT only at the conceptual/verification level; Hessian last.
 - **Part 2 Rate Balance:** Week 7 transcript (Dr. Patricia Wong): *"don't remember the formula... outflow from state j = inflow into state j"* directly from the transition diagram.
 - **Part 3 Savage Regret:** Week 13-25s2 transcript: remember the principle (column best minus entry, absolute value, then minimax), not blind symbol recall.
 
@@ -85,11 +94,13 @@ Prioritize these in mocks and retraining:
 
 | Step | Material | Mode | Status |
 |---|---|---|---|
-| 1 | `final-primer.html` | Self-taught primer (full explanations, provision badges, 5 exam-style bridge questions) | **Current step** |
+| 1 | `final-primer.html` | Self-taught primer; card A1 (before Q2) re-ranks it by the official papers | Q1 done; Q2–Q5 **current** |
 | 2 | `final-mock-a-guided.html` | Full 5×20 paper broken into checked steps | Next |
 | 3 | `final-mock-b.html` / `.md` | Cold, 3 h, handwritten; graded | Pending |
 | 4 | `final-mistakes.md` | Retrain every lost mark on fresh variants | Pending |
 | 5 | `final-mock-c.html` / `.md` | Cold, new numbers weighted to open mistakes | Pending |
 | 6 | Hard mock H | Cold, tougher traps & mixed twists | Pending |
-| 7 | Recent past paper (cold) | Exam conditions, graded & retrained | Pending |
-| 8 | Final dress rehearsal | Timed full paper + mistakes-log re-test | Pending |
+| 7 | `tests/test-final-2025-26-s1.pdf` (cold) | Official paper, exam conditions, graded & retrained | Pending |
+| 8 | `tests/test-final-2025-26-s2.pdf` (cold dress rehearsal) | The current lecturer's paper, timed 3 h + mistakes-log re-test | Pending |
+
+The two 2025-26 papers are reserved for steps 7–8: no mock or primer reuses their numbers. The 2024-25 and 2023-24 official papers may be mined for mocks B, C and H.

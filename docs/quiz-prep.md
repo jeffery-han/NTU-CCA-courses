@@ -46,7 +46,7 @@ A mock built on stale sources teaches wrong formulas and misses topics.
 
 Check sources in this order:
 
-1. **Official past papers** (NTU Library exam papers, for finals).  Save as `tests/test-final-<year>-s<N>.pdf`.  They are git-ignored; never commit them.  Reserve the two most recent papers for the last two steps of a final protocol and do not reuse their numbers in mocks.
+1. **Official past papers** (NTU Library exam papers, for finals) — **the highest-priority final-exam resource (learner's rule).**  Hard gate: if `tests/` has no official final papers, fetch them before writing intel, a primer or a mock, and tell the learner up front.  Never build final material from unofficial archives while the official papers are unfetched.  Save as `tests/test-final-<year>-s<N>.pdf`.  They are git-ignored; never commit them.  Reserve the two most recent papers for the last two steps of a final protocol and do not reuse their numbers in mocks.
 2. **Lecturer statements**: the announcement, and scope or "this will be tested" remarks in the transcripts (cite week and file).
 3. **Peer material**: tutor decks, the class group chat export, the local `resources/public-archive-*/`.
 4. **RedNote** recollections (the `rednote` skill).

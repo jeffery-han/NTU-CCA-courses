@@ -148,11 +148,11 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
 <main>
 <h1>EE6204 Final &mdash; Step 1: Self-Taught Primer</h1>
 <p class="sub">Complete self-taught study guide for every EE6204 exam slot (Q1 to Q5). Every small part starts from the big picture and a symbol table, builds every formula step by step with explicit <b>Provided vs Memorize vs Derive</b> tags, works fresh verified examples, flags your carried-forward Quiz 1 / Quiz 2 traps, ends with a quick check, and is followed immediately by a multi-step <b>&ldquo;How the Exam Tests This Part&rdquo;</b> question. Each major slot also closes with a full <b>20-mark bridge question</b>.</p>
-<p class="sub">Depth badges: <span class="badge focus">Exam focus</span> marks topics newly examined for the final or weak in earlier mocks (LP sensitivity, Branch &amp; Bound, NLP/KKT, DTMC/CTMC/Queues, all of Part 3). <span class="badge ref">Refresh</span> marks core mechanics already drilled in Quizzes 1 &amp; 2. <span class="badge part">Exam Test</span> marks how the exam tests each small part (L1&ndash;D4). <span class="badge exam">Exam Bridge</span> marks the 20-mark slot synthesis.</p>
+<p class="sub">Depth badges: <span class="badge focus">Exam focus</span> marks topics newly examined for the final or weak in earlier mocks (LP sensitivity, Lagrange, DTMC/CTMC/Queues, Part 3). The grey &ldquo;N of 5 official&rdquo; tags count how often each card&rsquo;s topic appears in the five official NTU finals; card A1 (before Q2) re-ranks everything by those papers. <span class="badge ref">Refresh</span> marks core mechanics already drilled in Quizzes 1 &amp; 2. <span class="badge part">Exam Test</span> marks how the exam tests each small part (L1&ndash;D4). <span class="badge exam">Exam Bridge</span> marks the 20-mark slot synthesis.</p>
 
 <div class="notice info" id="protocol">
 <h3>Paper shape &amp; Formula Provision Legend</h3>
-<p style="margin:.25rem 0"><b>Historical paper shape (unofficial, AY2015&ndash;2023; verify against the 26S1 announcement when posted):</b> <b>3 hours, closed book, 5 compulsory questions &times; 20 marks = 100 marks</b> (weight: 60% of course grade). Calculator was allowed in Quiz 2 and standard for the final; confirm date, venue and calculator rules on NTULearn. Full evidence &amp; 8-step plan: <code>final-intel.md</code>.</p>
+<p style="margin:.25rem 0"><b>Official paper shape (all five NTU Library finals, 2023-24 S1 to 2025-26 S2):</b> <b>3 hours, closed book, 5 compulsory questions, equal marks (5 &times; 20 = 100)</b>, Appendix A (queue formulas) printed at the back. Course weight 60 % (Welcome announcement). Date, venue and calculator rules for 26S1 are not posted yet. Slot-by-slot evidence: <a href="#s-official">card A1</a>; full plan: <code>final-intel.md</code>.</p>
 <p style="margin:.45rem 0"><b>Every formula on this page is tagged with one of four badges:</b><br>
 <a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1,2">Provided &middot; Appendix A</a> &mdash; Printed on the 2-page exam formula sheet (click any green badge to pop up Appendix A).<br>
 <span class="prov qgiven">Provided in Question</span> &mdash; Supplied inside the exam question text when needed (e.g., AHP Random Index \(RI\), comparison matrices, payoff tables).<br>
@@ -554,7 +554,7 @@ At optimality, the basis is \(X_B = [x_1,\ x_2]^T = [6,\ 4]^T\) (\(x_3^* = 0\)) 
 
 <!-- L3 -->
 <div class="card" data-k="l3">
-<h3>L3. Transportation Model: VAM, Potentials \((u_i, v_j)\) &amp; Closed-Loop Pivot <span class="badge focus">Exam focus</span> <span class="tag">Past Q1/Q2</span></h3>
+<h3>L3. Transportation Model: VAM, Potentials \((u_i, v_j)\) &amp; Closed-Loop Pivot <span class="badge focus">Exam focus</span> <span class="tag">2 of 5 official</span></h3>
 
 <h4>1. The big picture</h4>
 <p>Shipping goods from \(m\) factories (supplies \(s_i\)) to \(n\) stores (demands \(d_j\)) at unit costs \(c_{ij}\) is a special LP whose constraints are pure row and column sums. Instead of a huge simplex tableau, we work directly on an \(m\times n\) grid: (1) balance total supply and demand with a zero-cost dummy if needed, (2) get a near-optimal start via <b>Vogel&rsquo;s Approximation Method (VAM)</b>, (3) test optimality with row/column potentials \(u_i, v_j\), and (4) if any empty cell has \(c_{ij} - u_i - v_j \lt 0\), shift flow around a unique alternating \(+/-\) closed loop.</p>
@@ -704,7 +704,7 @@ At optimality, the basis is \(X_B = [x_1,\ x_2]^T = [6,\ 4]^T\) (\(x_3^* = 0\)) 
 
 <!-- L4 -->
 <div class="card" data-k="l4">
-<h3>L4. Integer LP &amp; Branch-and-Bound <span class="badge focus">Exam focus &middot; Wk 3 flagged</span> <span class="tag">Final material</span></h3>
+<h3>L4. Integer LP &amp; Branch-and-Bound <span class="badge ref">Wk 3 flagged &middot; 0 of 5 official</span> <span class="tag">Short revision</span></h3>
 
 <h4>1. The big picture</h4>
 <p>When decision variables must be whole numbers (\(x_i \in \mathbb{Z}_{\ge 0}\)), dropping the integer requirement gives the <b>LP relaxation</b>. Simply rounding the relaxed solution is <b>wrong</b> (it can be infeasible or suboptimal). <b>Branch-and-Bound (B&amp;B)</b> solves the LP relaxation at the root, splits any fractional variable \(x_k = f\) into two mutually exclusive sub-problems (\(x_k \le \lfloor f \rfloor\) and \(x_k \ge \lceil f \rceil\)), and prunes branches that cannot beat the best integer solution found so far (the <b>incumbent</b>).</p>
@@ -843,12 +843,174 @@ Machine A: \(2x_1 + x_2 \le 20\), &nbsp; Machine B: \(x_1 + 2x_2 \le 22\).<br>
 </details>
 </div>
 
+<!-- ======================== Q1 ADJUSTMENTS FROM OFFICIAL PAPERS ======================== -->
+<h2 id="s-official">Q1 Done &rarr; What the Official Past Papers Change <span class="badge focus">Read before Q2</span></h2>
+
+<div class="card" data-k="adj">
+<h3>A1. Official NTU Library Finals: What Was Missed in Q1, and How Q2&ndash;Q5 Shift <span class="badge focus">Official papers</span> <span class="tag">2025-26 S2 first</span></h3>
+
+<h4>1. Why this card exists</h4>
+<p>Everything above was built from an <b>unofficial</b> student archive (2012&ndash;2023) before the official papers were fetched. On 2 Dec 2026 the five official EE6204 finals were downloaded from the NTU Library exam-paper site (local only, in <code>EE-6204/tests/</code>). This card lists what they show. You have finished Q1, so part 3 teaches the Q1-type items the primer <b>did not cover</b>, each with a check. Part 4 says how Q2&ndash;Q5 shift; each later section also opens with a short &ldquo;Official papers&rdquo; box.</p>
+<div class="notice info" style="margin:8px 0"><b>Most important paper: 2025-26 Semester 2 (April/May 2026).</b> You heard that the current Part 1 lecturer started teaching EE6204 that semester (unofficial, learner-reported). Our Quiz 1 intel agrees: the current run began with the Feb 2026 sitting. So it is probably the only official paper set by this semester&rsquo;s Part 1 lecturer. Treat its Q1&ndash;Q2 as the strongest signal. The older four papers are still the best evidence for Q3&ndash;Q5, whose patterns barely change across years.<br>
+<b>Do not attempt these two now:</b> the 2025-26 S2 and S1 papers are reserved as cold past papers for the last two steps of your final plan, so the examples below use fresh numbers.</div>
+
+<h4>2. The official evidence, slot by slot</h4>
+<div class="tbl-wrap"><table class="mx">
+<thead><tr><th>Paper (exam month)</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th></tr></thead>
+<tbody>
+<tr class="k-b"><td><b><a class="cite" href="../../tests/test-final-2025-26-s2.pdf#page=1" data-pages="test-final-2025-26-s2:1,2,3,4">2025-26 S2</a></b> (Apr/May 2026) &#9733;</td><td>Word-problem LP formulation (5) + <b>graphical method, &ldquo;draw proportionally&rdquo;</b> (15)</td><td><b>Dual of a min LP with &ge; rows, solved by simplex</b> (10) + <b>all cost coefficients +&Delta;</b>, range keeping the basis (10). <b>No NLP.</b></td><td>DTMC inventory, Poisson demand, restock when sold out: \(P\) in \(e\) (5), steady state + meaning (8), 3-step probability (7)</td><td>3 servers vs 1 team server 3&times; faster: \(L,Q,W,D\) (12), compare (4), which measure matters (4)</td><td>Decision tree + fee \(y\) sensitivity (12); &radic;x utility, max extra fee \(\beta\) (8)</td></tr>
+<tr><td><a class="cite" href="../../tests/test-final-2025-26-s1.pdf#page=1" data-pages="test-final-2025-26-s1:1,2,3,4,5">2025-26 S1</a> (Nov/Dec 2025)</td><td>Formulation (5) + simplex, 3 products (12) + <b>max budget cut</b> keeping solution feasible (3)</td><td><b>Production&ndash;inventory as transportation</b> (10) + Lagrange, 2 equality constraints (10)</td><td>DTMC inventory: \(P\) (9), steady-state <em>equations only</em> (4), 2-step probabilities (7)</td><td>CTMC rate balance (9) + M/M/3 with suggestion (11)</td><td>&radic;x utility max fee (11); Laplace + regret (9)</td></tr>
+<tr><td><a class="cite" href="../../tests/test-final-2024-25-s2.pdf#page=1" data-pages="test-final-2024-25-s2:1,2,3,4">2024-25 S2</a> (Apr/May 2025)</td><td>Simplex on a min LP with an <b>equality</b> row (12) + one cost +&Delta; (5) + <b>Phase I artificial cost for a max LP</b> (3)</td><td>Lagrange (10) + RHS +&Delta; change in \(f^*\) (2) + assignment 4&times;5 with forbidden cells (8)</td><td>DTMC inventory: \(P\) (9), sojourn (3), general capacity \(m\) (8)</td><td>M/M/3 vs M/M/1 at 3&times; rate</td><td>Pessimism, optimism, Laplace, regret, Hurwicz ranges of \(K\)</td></tr>
+<tr><td><a class="cite" href="../../tests/test-final-2024-25-s1.pdf#page=1" data-pages="test-final-2024-25-s1:1,2,3,4">2024-25 S1</a> (Nov/Dec 2024)</td><td>Transportation: formulate (3), VAM + optimum (15), one cell cost +&Delta; (2)</td><td>Container NLP: formulate (5) + Lagrange (15)</td><td>CTMC: steady state + makeup rate (8), 5-state version (12)</td><td>3 separate M/M/1 vs one M/M/1 at 3&mu; vs M/M/3, in symbols</td><td>Decision tree, final asset positions + probabilities (20)</td></tr>
+<tr><td><a class="cite" href="../../tests/test-final-2023-24-s1.pdf#page=1" data-pages="test-final-2023-24-s1:1,2,3,4,5">2023-24 S1</a> (Nov/Dec 2023)</td><td>Formulation (5) + simplex, 3 products (12) + max packing-budget cut (3)</td><td>Container NLP + Lagrange (12) + volume &minus;5 % change in cost (3)</td><td>DTMC inventory: \(P\), sojourn, steady state, 4-step</td><td>M/M/1, M/M/1/3, M&sup3;/M/1, M/M/3 + break-even</td><td>Pessimism, optimism, regret, Hurwicz ranges of \(p\)</td></tr>
+</tbody></table></div>
+<p style="font-size:.92em">All five papers: 3 hours, closed book, 5 compulsory questions, equal marks, Appendix A (queue formulas only) printed at the back. Click a paper name to see its question pages (local copy only; NTU copyright, never pushed to GitHub).</p>
+
+<div class="formula"><b>Count across the 5 official papers</b> (what each primer card is worth now):<br>
+LP formulation 3/5 &middot; simplex 4/5 &middot; LP sensitivity (RHS or cost) 4/5 &middot; graphical 1/5 (the newest paper, 15 marks) &middot; duality 1/5 (the newest paper) &middot; transportation 2/5 &middot; <b>branch and bound 0/5</b> &middot; assignment 1/5<br>
+Lagrange equality 4/5 &middot; NLP \(\Delta f^*\) 2/5 &middot; <b>KKT inequality 0/5</b> &middot; <b>unconstrained Hessian 0/5</b><br>
+DTMC inventory 4/5 &middot; CTMC 2/5 &middot; <b>server-organisation comparison 5/5</b> &middot; uncertainty criteria 3/5 &middot; utility max fee 2/5 &middot; decision tree 2/5 &middot; <b>AHP 0/5</b> &middot; EVSI 0/5</div>
+<div class="pit"><b>Two lecturer statements still stand:</b> Prof. Su Rong said branch and bound is final-exam material (Week 3) and flagged conceptual KKT questions (Week 4). No official paper has tested either yet. Keep L4 and N3 as short revision, not main study time. The Week 3 transcript also puts the Hungarian/assignment method out of scope this semester, even though 2024-25 S2 (earlier lecturer) tested it; follow the current lecturer.</div>
+
+<h4>3. Q1-type items the primer missed (fresh numbers, each with a check)</h4>
+
+<p class="mapstep">&#9312; Formulating the LP from a cost table (5 marks in 3 of 5 papers)</p>
+<div class="ex">
+<p><b>Question (built for this page):</b> A kitchen makes cakes \(x\) and pies \(y\) per day. Ingredients cost $3 per cake and $4 per pie; labour costs $5 per cake and $2 per pie. One daily budget of <b>$120 covers all costs</b>. Packing uses 1 kg per cake and 2 kg per pie, at most 45 kg. The number of cakes cannot be <b>more than 4 above</b> the number of pies. Profit is $9 per cake and $7 per pie.</p>
+<p><b>Step 1, variables.</b> One variable per product: \(x\) = cakes/day, \(y\) = pies/day.</p>
+<p><b>Step 2, one row per limit.</b> One budget covers ingredients <em>and</em> labour, so add the two cost columns per product first: cake \(3+5=8\), pie \(4+2=6\). This gives \(8x + 6y \le 120\). If the question gives <em>separate</em> budgets (as 2025-26 S1 and 2023-24 S1 do), each cost column becomes its own row instead.</p>
+<p><b>Step 3, relation wording.</b> &ldquo;Cakes cannot be more than 4 above pies&rdquo; means \(x \le y + 4\), written \(x - y \le 4\).</p>
+\[\max z = 9x + 7y \quad\text{s.t.}\quad 8x + 6y \le 120,\quad x + 2y \le 45,\quad x - y \le 4,\quad x, y \ge 0.\]
+</div>
+<div class="chk"><div class="chk-row">In the kitchen question above (cake: ingredients $3, labour $5; one $120 budget covers all costs), what is the coefficient of \(x\) in the budget row? <input data-key="adj_f"> <button class="btn">check</button><span class="fb"></span></div></div>
+
+<p class="mapstep">&#9313; Graphical method, drawn to scale (15 marks in the newest paper)</p>
+<div class="ex">
+<p><b>Same LP:</b> \(\max z = 9x + 7y\) s.t. \(8x + 6y \le 120\), \(x + 2y \le 45\), \(x - y \le 4\), \(x, y \ge 0\).</p>
+<p><b>Protocol</b> (worth writing out in full on the script): (1) For each row, mark its two intercepts and draw the line with a ruler, using the <b>same scale on both axes</b>. (2) Test the origin to choose the side. (3) Shade the region that satisfies every row. (4) Solve the pairs of lines that meet at each corner. (5) Evaluate \(z\) at every corner, or slide a dashed iso-profit line \(9x + 7y = k\) outward. (6) State the optimum and which rows bind.</p>
+<div class="fig">
+<svg viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="Kitchen LP feasible region drawn to scale with optimum at (0,20)">
+  <defs><marker id="arr-adj" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/></marker></defs>
+  <line x1="50" y1="280" x2="250" y2="280" stroke="var(--text)" stroke-width="1.5" marker-end="url(#arr-adj)"/>
+  <line x1="50" y1="280" x2="50" y2="22" stroke="var(--text)" stroke-width="1.5" marker-end="url(#arr-adj)"/>
+  <text x="254" y="284" fill="var(--text)" font-size="12">x</text><text x="44" y="16" fill="var(--text)" font-size="12">y</text>
+  <text x="85" y="295" fill="var(--muted)" font-size="10">4</text><text x="206" y="295" fill="var(--muted)" font-size="10">15</text>
+  <text x="30" y="64" fill="var(--muted)" font-size="10">20</text><text x="20" y="36" fill="var(--muted)" font-size="10">22.5</text>
+  <polygon points="50,280 94,280 163.1,210.9 50,60" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="50" y1="60" x2="215" y2="280" stroke="var(--accent)" stroke-width="1.8"/>
+  <line x1="94" y1="280" x2="226" y2="148" stroke="var(--warning)" stroke-width="1.8"/>
+  <line x1="50" y1="32.5" x2="226" y2="120.5" stroke="var(--muted)" stroke-width="1.6"/>
+  <line x1="50" y1="60" x2="221" y2="280" stroke="var(--danger)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="50" cy="60" r="5" fill="var(--success)"/>
+  <circle cx="163.1" cy="210.9" r="4" fill="var(--muted)"/><text x="170" y="214" fill="var(--muted)" font-size="10.5">(72/7, 44/7)</text>
+  <circle cx="94" cy="280" r="4" fill="var(--muted)"/>
+  <rect x="300" y="24" width="365" height="172" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="314" y="46" fill="var(--text)" font-size="12" font-weight="700">Scale: 11 px = 1 unit on BOTH axes</text>
+  <text x="314" y="70" fill="var(--accent)" font-size="11.5">solid blue: 8x + 6y = 120 (budget)</text>
+  <text x="314" y="92" fill="var(--warning)" font-size="11.5">orange: x &#8722; y = 4 (cakes &#8804; pies + 4)</text>
+  <text x="314" y="114" fill="var(--muted)" font-size="11.5">grey: x + 2y = 45 (packing, never touches region)</text>
+  <text x="314" y="136" fill="var(--danger)" font-size="11.5">dashed red: iso-profit 9x + 7y = 140</text>
+  <text x="314" y="158" fill="var(--text)" font-size="11.5">budget slope 8/6 is steeper than profit slope 9/7</text>
+  <text x="314" y="182" fill="var(--success)" font-size="11.5" font-weight="700">green dot: optimum (0, 20), z* = 140</text>
+</svg>
+<div class="cap">The iso-profit line is flatter than the budget line, so sliding it outward last touches the region at the <b>y-axis end</b> of the budget line, not at the crossing point.</div>
+</div>
+<div class="tbl-wrap"><table class="mx"><tr><th>Corner</th><th>Rows that meet there</th><th>\(z = 9x + 7y\)</th></tr>
+<tr><td>(0, 0)</td><td>\(x = 0,\ y = 0\)</td><td>0</td></tr>
+<tr><td>(4, 0)</td><td>\(y = 0,\ x - y = 4\)</td><td>36</td></tr>
+<tr><td>(72/7, 44/7)</td><td>\(x - y = 4,\ 8x + 6y = 120\): substitute \(x = y + 4\) &rArr; \(14y = 88\)</td><td>956/7 &asymp; 136.6</td></tr>
+<tr class="k-b"><td>(0, 20)</td><td>\(x = 0,\ 8x + 6y = 120\)</td><td><b>140</b></td></tr></table></div>
+<p>The trap: the crossing point of the two drawn lines <em>looks</em> like the answer, but \(z\) is higher at (0, 20). Always evaluate every corner.</p>
+<p><b>&ldquo;Numbers of products&rdquo;:</b> if the best corner is fractional, give the LP corner and then say how you would round. <em>This is my own advice; the papers do not say how integer answers are marked.</em> Here (0, 20) is already whole.</p>
+</div>
+<div class="chk"><div class="chk-row">For \(\max z = 9x + 7y\) s.t. \(8x + 6y \le 120\), \(x + 2y \le 45\), \(x - y \le 4\), \(x, y \ge 0\): what is the optimal profit \(z^*\)? <input data-key="adj_g"> <button class="btn">check</button><span class="fb"></span></div></div>
+
+<p class="mapstep">&#9314; &ldquo;Maximum cut&rdquo; of one budget (3 marks in 2 of 5 papers)</p>
+<div class="ex">
+<p><b>Base fact:</b> a row that is <b>not binding</b> at the optimum has slack \(s^* = \text{RHS} - \text{usage} > 0\). You can cut that RHS by up to \(s^*\) and the optimum is untouched, because the row still holds at the same point. <b>Derived:</b> for a binding row (\(s^* = 0\)), any cut moves the corner, so use the \(S\)-column range from L2: \(S(B + \Delta e_i) \ge 0\).</p>
+<p><b>Kitchen LP</b> (same rows as above), optimum \((x, y) = (0, 20)\): packing usage \(= 0 + 2(20) = 40\) of 45 kg.</p>
+</div>
+<div class="chk"><div class="chk-row">Kitchen LP: \(\max 9x + 7y\) s.t. \(8x + 6y \le 120\), \(x + 2y \le 45\), \(x - y \le 4\); optimum (0, 20). By how many kg can the 45 kg packing limit be cut while (0, 20) stays feasible? <input data-key="adj_cut"> <button class="btn">check</button><span class="fb"></span></div></div>
+
+<p class="mapstep">&#9315; Dual of a min LP with &ge; rows, solved by simplex (10 marks in the newest paper)</p>
+<div class="ex">
+<p><b>Question (built for this page):</b> \(\min f = 8x_1 + 6x_2 + 9x_3\) s.t. \(2x_1 + x_2 + 3x_3 \ge 10\), \(x_1 + 2x_2 + x_3 \ge 8\), \(x \ge 0\). Find the dual and solve it by simplex.</p>
+<p><b>Why take the dual?</b> The primal has &ge; rows, which would need artificials and two phases. Its dual has &le; rows, so plain slacks give a starting basis and one phase is enough.</p>
+<p><b>Base rule</b> (Lec 2 pp. 41&ndash;47): \(\min c^T x,\ Ax \ge b,\ x \ge 0 \;\Longleftrightarrow\; \max b^T y,\ A^T y \le c,\ y \ge 0\). One dual variable per primal row, one dual row per primal variable. The primal costs \(c\) become the dual right-hand side.</p>
+\[\max w = 10y_1 + 8y_2 \quad\text{s.t.}\quad 2y_1 + y_2 \le 8,\quad y_1 + 2y_2 \le 6,\quad 3y_1 + y_2 \le 9,\quad y \ge 0.\]
+<p><b>Simplex</b> (max form, bottom row \(= -\)objective coefficients):</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Tableau</th><th>Basis</th><th>\(y_1\)</th><th>\(y_2\)</th><th>\(s_1\)</th><th>\(s_2\)</th><th>\(s_3\)</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td rowspan="4">0</td><td>\(s_1\)</td><td>2</td><td>1</td><td>1</td><td>0</td><td>0</td><td>8</td><td>4</td></tr>
+<tr><td>\(s_2\)</td><td>1</td><td>2</td><td>0</td><td>1</td><td>0</td><td>6</td><td>6</td></tr>
+<tr class="k-b"><td>\(s_3\)</td><td>3</td><td>1</td><td>0</td><td>0</td><td>1</td><td>9</td><td><b>3</b> &larr; leaves</td></tr>
+<tr><td>\(w\)</td><td class="k-c"><b>&minus;10</b></td><td>&minus;8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>\(y_1\) enters</td></tr>
+<tr><td rowspan="4">1</td><td>\(s_1\)</td><td>0</td><td>1/3</td><td>1</td><td>0</td><td>&minus;2/3</td><td>2</td><td>6</td></tr>
+<tr class="k-b"><td>\(s_2\)</td><td>0</td><td>5/3</td><td>0</td><td>1</td><td>&minus;1/3</td><td>3</td><td><b>9/5</b> &larr; leaves</td></tr>
+<tr><td>\(y_1\)</td><td>1</td><td>1/3</td><td>0</td><td>0</td><td>1/3</td><td>3</td><td>9</td></tr>
+<tr><td>\(w\)</td><td>0</td><td class="k-c"><b>&minus;14/3</b></td><td>0</td><td>0</td><td>10/3</td><td>30</td><td>\(y_2\) enters</td></tr>
+<tr><td rowspan="4">2 (optimal)</td><td>\(s_1\)</td><td>0</td><td>0</td><td>1</td><td>&minus;1/5</td><td>&minus;3/5</td><td>7/5</td><td></td></tr>
+<tr><td>\(y_2\)</td><td>0</td><td>1</td><td>0</td><td>3/5</td><td>&minus;1/5</td><td>9/5</td><td></td></tr>
+<tr><td>\(y_1\)</td><td>1</td><td>0</td><td>0</td><td>&minus;1/5</td><td>2/5</td><td>12/5</td><td></td></tr>
+<tr class="k-b"><td>\(w\)</td><td>0</td><td>0</td><td><b>0</b></td><td><b>14/5</b></td><td><b>12/5</b></td><td><b>192/5</b></td><td>all &ge; 0</td></tr>
+</table></div>
+<p><b>Reading the primal off the dual&rsquo;s last row</b> (derived from L2&rsquo;s \(y^T = C_B^T S\) with the roles swapped): the entries under the dual slacks \(s_1, s_2, s_3\) are the primal \(x_1, x_2, x_3\). So \(x^* = (0,\ 14/5,\ 12/5)\) and \(f^* = w^* = 192/5 = 38.4\).<br>
+<b>Verify:</b> \(2(0) + 14/5 + 3(12/5) = 50/5 = 10\) &#10003;, \(0 + 2(14/5) + 12/5 = 40/5 = 8\) &#10003;, \(f = 6(14/5) + 9(12/5) = 192/5\) &#10003;.</p>
+</div>
+<div class="chk">
+  <div class="chk-row">For the primal \(\min 8x_1 + 6x_2 + 9x_3\) s.t. \(2x_1 + x_2 + 3x_3 \ge 10\), \(x_1 + 2x_2 + x_3 \ge 8\), \(x \ge 0\): what is the optimal value \(f^*\) (= dual \(w^*\))? <input data-key="adj_d1"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">Same LP: read \(x_3^*\) from the dual&rsquo;s final bottom row (entry under \(s_3\)): <input data-key="adj_d2"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+
+<p class="mapstep">&#9316; Every primal cost +&Delta;: which range keeps the basis? (10 marks in the newest paper)</p>
+<div class="ex">
+<p><b>Same primal:</b> costs \(8, 6, 9\) become \(8+\Delta,\ 6+\Delta,\ 9+\Delta\). We solved it through the dual, where the primal costs are the <b>dual right-hand side</b>.</p>
+<p><b>Derived from L2&rsquo;s base fact</b> (basic values \(= S \times \text{RHS}\)): changing the dual RHS changes only the dual&rsquo;s basic values, not its bottom row. So the question becomes: keep every dual basic value \(\ge 0\). Here \(S\) is the slack block of the final dual tableau:</p>
+\[S = \begin{bmatrix}1 & -1/5 & -3/5\\ 0 & 3/5 & -1/5\\ 0 & -1/5 & 2/5\end{bmatrix},\qquad S\begin{bmatrix}8+\Delta\\6+\Delta\\9+\Delta\end{bmatrix} = \begin{bmatrix}7/5 + \Delta/5\\ 9/5 + 2\Delta/5\\ 12/5 + \Delta/5\end{bmatrix} \ge 0 \ \text{(rows } s_1, y_2, y_1).\]
+<p>Each row gives a lower bound: \(\Delta \ge -7\), \(\Delta \ge -9/2\), \(\Delta \ge -12\). The tightest is \(\Delta \ge -4.5\), and there is <b>no upper bound</b>, since every coefficient of \(\Delta\) is positive. A one-sided range is a correct answer; say so in words.</p>
+<p><b>Single-cost version</b> (2024-25 S2, solved directly on the primal): only that variable&rsquo;s reduced costs change, linearly in \(\Delta\). Require the bottom row to stay optimal and solve each inequality. L2 shows the mechanics.</p>
+</div>
+<div class="chk"><div class="chk-row">Primal \(\min (8+\Delta)x_1 + (6+\Delta)x_2 + (9+\Delta)x_3\) s.t. \(2x_1 + x_2 + 3x_3 \ge 10\), \(x_1 + 2x_2 + x_3 \ge 8\). Using \(S\) above, what is the smallest \(\Delta\) that keeps the basis \(\{s_1, y_2, y_1\}\)? <input data-key="adj_d3"> <button class="btn">check</button><span class="fb"></span></div></div>
+
+<p class="mapstep">&#9317; Phase I cost of an artificial in a max problem (3 marks, 2024-25 S2)</p>
+<div class="ex"><p><b>Base fact</b> (Lec 2 pp. 36&ndash;40): Phase I ignores the real objective and drives every artificial to zero by <b>minimizing \(w = \sum a_i\)</b>, whether the original LP is max or min. If you keep the tableau in max form, that is \(\max(-\sum a_i)\): each artificial gets cost coefficient <b>&minus;1</b> (and 0 for all real variables). In the one-phase Big-M method the matching choice is \(-M\) in a max problem and \(+M\) in a min problem: a penalty, never a reward.</p></div>
+<div class="chk"><div class="chk-row">An LP is of maximization type and needs artificials. Written in max form, what is each artificial&rsquo;s Phase I cost coefficient?
+  <select data-key="adj_p1"><option value="">choose&hellip;</option><option>+1 (max +sum of a)</option><option>-1 (max -sum of a)</option><option>0 (same as slacks)</option><option>+M</option></select> <button class="btn">check</button><span class="fb"></span></div></div>
+
+<p class="mapstep">&#9318; Production&ndash;inventory as a transportation table (10 marks, 2025-26 S1)</p>
+<div class="ex">
+<p><b>Question (built for this page):</b> demand in months 1, 2, 3 is 50, 70, 60; capacity is 60, 60, 70. Each unit costs $20 to make. Holding costs $1 per unit per month early; back-ordering costs $3 per unit per month late.</p>
+<p><b>Mapping</b> (the exam question supplies this table): source \(i\) = production month, destination \(j\) = demand month, supply = capacity, demand = demand.</p>
+<p><b>Cell cost, derived by counting months:</b> \(c_{ij} = 20 + 1\cdot(j - i)\) when \(j \ge i\) (made early, held), and \(c_{ij} = 20 + 3\cdot(i - j)\) when \(j \lt i\) (made late, back-ordered). Capacity 190 &gt; demand 180, so add a <b>dummy demand</b> column of \(190 - 180 = 10\) at cost 0.</p>
+<div class="tbl-wrap"><table class="mx"><tr><th>Made in &darr; / for &rarr;</th><th>M1</th><th>M2</th><th>M3</th><th>Dummy</th><th>Supply</th></tr>
+<tr><td>M1</td><td>20</td><td>21</td><td>22</td><td>0</td><td>60</td></tr>
+<tr><td>M2</td><td>23</td><td>20</td><td>21</td><td>0</td><td>60</td></tr>
+<tr><td>M3</td><td>26</td><td>23</td><td>20</td><td>0</td><td>70</td></tr>
+<tr><td>Demand</td><td>50</td><td>70</td><td>60</td><td>10</td><td>190</td></tr></table></div>
+<p>Then solve with VAM and potentials exactly as in L3. Here the optimum is easy to see: make each month&rsquo;s demand in that month at $20; month 2 is 10 short, and the cheapest way to cover it is month 1 held one month ($21, versus $23 back-ordered from month 3); month 3&rsquo;s spare 10 go to the dummy. Total = 50&times;20 + 10&times;21 + 60&times;20 + 60&times;20 = <b>3610</b>. On the exam, still show the VAM table and the \(u_i + v_j\) check.</p>
+</div>
+<div class="chk">
+  <div class="chk-row">Make $20/unit, hold $1/unit/month, back-order $3/unit/month: what is the cell cost for &ldquo;made in month 3, used for month 1&rdquo;? <input data-key="adj_t1"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">Demand 50, 70, 60; capacity 60, 60, 70; costs as in the table above. What is the minimum total cost? <input data-key="adj_t2"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+
+<h4>4. How Q2&ndash;Q5 shift (details in each section&rsquo;s opening box)</h4>
+<ul>
+<li><b>Q2 slot:</b> in the newest paper Q2 was <b>more LP</b> (items &#9315;&ndash;&#9316; above), not NLP. In the four older papers it was Lagrange with equality constraints, twice preceded by formulating a container problem. KKT and the Hessian test never appear. Priority: N2 &gt; N3 &gt; N1.</li>
+<li><b>Q3:</b> four of five are the same story: a shop restocks only when sold out, Poisson demand, \(P\) written in \(e\), then steady state, \(n\)-step or sojourn. The 2-step state augmentation (R3) never appears.</li>
+<li><b>Q4:</b> every paper compares ways to organise servers (M/M/3 vs one M/M/1 that is 3&times; faster, and so on) and asks which measure matters most to customers. Appendix A gives every formula.</li>
+<li><b>Q5:</b> uncertainty criteria with a Hurwicz range, &radic;x utility &ldquo;maximum fee&rdquo;, and decision trees with final asset positions. AHP never appears.</li>
+</ul>
+<div class="refs"><b>References:</b> official finals in <code>EE-6204/tests/</code> (links above) &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=41" data-pages="lecture-01-04-linear-and-nonlinear-programming:41,42,43,44,45,46,47">Lec 2 pp. 41&ndash;47 (duality)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=36" data-pages="lecture-01-04-linear-and-nonlinear-programming:36,37,38,39,40">Lec 2 pp. 36&ndash;40 (two-phase)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=48" data-pages="lecture-01-04-linear-and-nonlinear-programming:48,49,50,51,52,53,54,55,56,57,58">Lec 2 pp. 48&ndash;58 (sensitivity)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=65" data-pages="lecture-01-04-linear-and-nonlinear-programming:65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80">Lec 3 pp. 65&ndash;80 (transportation)</a></div>
+</div>
+
 <!-- ======================== Q2 · NONLINEAR PROGRAMMING ======================== -->
 <h2 id="s-nlp">Q2 &middot; Nonlinear Programming, Lagrange Multipliers &amp; KKT <span class="badge focus">Exam focus</span></h2>
+<div class="notice info"><b>Official papers (A1 has the table):</b> the newest paper (2025-26 S2) had <b>no NLP</b>; its Q2 was LP duality + cost sensitivity (A1 items &#9315;&ndash;&#9316;). The four older papers all used <b>N2 Lagrange with equality constraints</b>: twice a container problem you formulate first (volume fixed, length = 2.5 &times; height, cost per cm&sup2;), and twice a follow-up asking how \(f^*\) changes when one RHS moves (\(\Delta f^* \approx -\lambda^* \Delta b\) in this course&rsquo;s sign convention). <b>N1 (Hessian/Sylvester) and N3 (KKT inequality) appear in 0 of 5 official papers</b>; N3 stays only because Prof. Su Rong flagged conceptual KKT in Week 4. Study order: N2 &rarr; N3 concepts &rarr; N1.</div>
 
 <!-- N1 -->
 <div class="card" data-k="n1">
-<h3>N1. Unconstrained Multivariable NLP: Gradient, Hessian &amp; Sylvester (+ 1D Search Gist) <span class="badge focus">Exam focus</span> <span class="tag">Q2 foundation</span></h3>
+<h3>N1. Unconstrained Multivariable NLP: Gradient, Hessian &amp; Sylvester (+ 1D Search Gist) <span class="badge focus">Exam focus</span> <span class="tag">0 of 5 official</span></h3>
 
 <h4>1. The big picture</h4>
 <p>In a nonlinear program, the optimum no longer has to sit at a corner &mdash; it can sit in the smooth interior (like the bottom of a bowl) or on a curved boundary. For unconstrained smooth functions \(f(x_1, \dots, x_n)\), finding an interior optimum has two steps: (1) find where the slope is flat (\(\nabla f = 0\), a <b>stationary point</b>), then (2) check the curvature matrix (the <b>Hessian \(H = \nabla^2 f\)</b>) using <b>Sylvester&rsquo;s leading principal minors</b> to tell a valley (minimum) from a hill (maximum) or a saddle.</p>
@@ -947,7 +1109,7 @@ Machine A: \(2x_1 + x_2 \le 20\), &nbsp; Machine B: \(x_1 + 2x_2 \le 22\).<br>
 
 <!-- N2 -->
 <div class="card" data-k="n2">
-<h3>N2. Equality Constraints: Lagrange Multipliers &amp; Tangent-Space Check \(M\) <span class="badge focus">Exam focus</span> <span class="tag">5 of 5 past Q2s</span></h3>
+<h3>N2. Equality Constraints: Lagrange Multipliers &amp; Tangent-Space Check \(M\) <span class="badge focus">Exam focus</span> <span class="tag">4 of 5 official</span></h3>
 
 <h4>1. The big picture</h4>
 <p>When minimizing \(f(X)\) along a surface \(h_i(X) = 0\), you cannot walk in every direction &mdash; you must stay on the surface. At an optimum \(X^*\), the downhill direction \(-\nabla f(X^*)\) has no component <em>along</em> the surface; it must be balanced purely by the constraint normals \(\nabla h_i(X^*)\), which is exactly \(\nabla_x L = 0\). For the second-order check, we only care whether \(L\) curves upward in directions \(Y\) that stay tangent to the constraint surface (\(\nabla h(X^*)^T Y = 0\))!</p>
@@ -1037,7 +1199,7 @@ L(X,\lambda) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X), \qquad \nabla_x L(X^*,\lam
 
 <!-- N3 -->
 <div class="card" data-k="n3">
-<h3>N3. Inequality Constraints: KKT Conditions, Convexity Theorem &amp; NLP Sensitivity <span class="badge focus">Exam focus</span> <span class="tag">Wk 4 + Past Q2</span></h3>
+<h3>N3. Inequality Constraints: KKT Conditions, Convexity Theorem &amp; NLP Sensitivity <span class="badge focus">Exam focus</span> <span class="tag">Wk 4 flagged &middot; 0 of 5 official</span></h3>
 
 <h4>1. The big picture</h4>
 <p>Inequality constraints \(g_j(X) \le 0\) act like one-way fences. At the optimum, each fence is either <b>inactive</b> (\(g_j \lt 0\), you are strictly inside the fence so its pushing force \(\mu_j = 0\)) or <b>active</b> (\(g_j = 0\), you press against it with a nonnegative force \(\mu_j \ge 0\)). The four <b>Karush&ndash;Kuhn&ndash;Tucker (KKT)</b> conditions encode this exact balance. In Week 4, Prof. Su Rong also emphasized checking whether a <em>given</em> \((X^*, \lambda^*, \mu^*)\) satisfies KKT and using the <b>K-T Convexity Theorem</b> to certify global optimality in one step!</p>
@@ -1151,6 +1313,7 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 
 <!-- ======================== Q3 · RANDOM VARIABLES & DTMC ======================== -->
 <h2 id="s-dtmc">Q3 &middot; Random Variables, Poisson Processes &amp; DTMC <span class="badge focus">Exam focus</span></h2>
+<div class="notice info"><b>Official papers:</b> 4 of 5 Q3s are one story: a shop holds a few items, restocks <b>only when sold out</b>, demand is Poisson. Then: write the state space and every \(p_{ij}\) in terms of \(e\) (always), followed by some of: steady state (3 papers; once &ldquo;write the equations, do not solve&rdquo;), an \(n\)-step probability from a given state (\(n = 2, 3, 4\)), mean sojourn \(1/(1-p_{ii})\) (2 papers), or the same chain with general capacity \(m\). The fifth (2024-25 S1) was a CTMC (Q4 section). <b>R3&rsquo;s 2-step state augmentation appears in 0 of 5</b>; R1 and R2 are the core.</div>
 
 <!-- R1 -->
 <div class="card" data-k="r1">
@@ -1217,7 +1380,7 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 
 <!-- R2 -->
 <div class="card" data-k="r2">
-<h3>R2. DTMC: State Space, TPM \(P\), \(n\)-Step, Mean Sojourn &amp; Steady State <span class="badge focus">Exam focus</span> <span class="tag">7 of 7 past Q3s</span></h3>
+<h3>R2. DTMC: State Space, TPM \(P\), \(n\)-Step, Mean Sojourn &amp; Steady State <span class="badge focus">Exam focus</span> <span class="tag">4 of 5 official</span></h3>
 
 <h4>1. The big picture</h4>
 <p>A <b>Discrete-Time Markov Chain (DTMC)</b> jumps between discrete states \(S = \{0, 1, \dots\}\) at discrete ticks \(n = 0, 1, 2, \dots\) such that the next state \(X_{n+1}\) depends <b>only on the current state \(X_n\)</b>, not on earlier history. All one-step transition probabilities live in one square matrix \(P = [p_{ij}]\) where <b>every row sums to \(1\)</b>. From \(P\) alone you get everything the exam asks: how long you stay in state \(i\) before leaving (\(E(T_i)\)), the distribution after \(n\) steps (\(\pi(n)\)), and the long-run fraction of time in each state (\(Y\)).</p>
@@ -1339,7 +1502,7 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 
 <!-- R3 -->
 <div class="card" data-k="r3">
-<h3>R3. Inventory DTMC &amp; 2-Step State Augmentation <span class="badge focus">Exam focus &middot; Quiz 2 gap</span> <span class="tag">Classic Q3 trap</span></h3>
+<h3>R3. Inventory DTMC &amp; 2-Step State Augmentation <span class="badge focus">Exam focus &middot; Quiz 2 gap</span> <span class="tag">0 of 5 official</span></h3>
 
 <h4>1. The big picture</h4>
 <p>Dr. Patricia Wong&rsquo;s favorite Q3 setup is an <b>\((s, S)\) inventory shop</b> (cars, PCs, TVs) facing random weekly Poisson demand \(D_n \sim \mathrm{Poisson}(\lambda)\). Two classic traps cost students almost the entire question: (1) computing the <b>empty-shelf transition \(p_{i0}\)</b> as \(P(D = i)\) instead of the tail \(P(D \ge i)\), and (2) forgetting to <b>augment the state space</b> to a pair \((B_{k-1}, B_k)\) when an order takes <em>1 full week</em> to arrive (like AY2018-19 Q3)!</p>
@@ -1442,10 +1605,26 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 
 <!-- ======================== Q4 · CTMC & QUEUEING MODELS ======================== -->
 <h2 id="s-ctmc">Q4 &middot; Continuous-Time Markov Chains &amp; Queueing Models <span class="badge focus">Exam focus</span></h2>
+<div class="card" data-k="adj_q">
+<h3>Official papers: Q4 always compares ways to organise servers <span class="badge focus">5 of 5 official papers</span></h3>
+<p>Every official Q4 gives the same staff two ways (or more): <b>\(m\) separate servers at rate \(\mu\) each (M/M/m)</b> versus <b>one team server at rate \(m\mu\) (M/M/1)</b>, sometimes also separate queues (\(m\) copies of M/M/1 at \(\lambda/m\)), M/M/1/N or M\(^b\)/M/1. You compute \(L, Q, W, D\) from Appendix A, compare, and say which measure customers care about. CTMC rate balance (Q1 card) appeared in 2 of 5.</p>
+<div class="ex"><p><b>Fresh example:</b> \(\lambda = 4\)/hr. Option 1: M/M/3 with \(\mu = 2\)/hr per server. Option 2: M/M/1 with \(\mu = 6\)/hr.</p>
+<p><b>Option 1</b> (Appendix A, M/M/m with \(m = 3\)): \(\rho = \lambda/(m\mu) = 4/6 = 2/3\), \(m\rho = 2\). \(\pi_0 = \left[\frac{2^3}{3!\,(1/3)} + 1 + 2 + \frac{2^2}{2!}\right]^{-1} = [4 + 5]^{-1} = 1/9\). \(Q = \frac{\rho\,(m\rho)^m \pi_0}{m!\,(1-\rho)^2} = \frac{(2/3)(8)(1/9)}{6\,(1/9)} = 8/9\), \(L = Q + \lambda/\mu = 8/9 + 2 = 26/9\), \(W = L/\lambda = 13/18\) hr, \(D = W - 1/\mu = 2/9\) hr.</p>
+<p><b>Option 2</b> (Appendix A, M/M/1): \(\rho = 2/3\), \(L = \lambda/(\mu-\lambda) = 2\), \(Q = \lambda^2/(\mu(\mu-\lambda)) = 4/3\), \(W = 1/(\mu-\lambda) = 1/2\) hr, \(D = \lambda/(\mu(\mu-\lambda)) = 1/3\) hr.</p>
+<div class="tbl-wrap"><table class="mx"><tr><th></th><th>\(L\)</th><th>\(Q\)</th><th>\(W\) (hr)</th><th>\(D\) (hr)</th></tr>
+<tr><td>3 servers, \(\mu=2\) each</td><td>2.889</td><td><b>0.889</b></td><td>0.722</td><td><b>0.222</b></td></tr>
+<tr><td>1 team server, \(\mu=6\)</td><td><b>2.000</b></td><td>1.333</td><td><b>0.500</b></td><td>0.333</td></tr></table></div>
+<p><b>Why it makes sense:</b> with three servers, nobody queues while at most two others are present, so \(Q\) and \(D\) are smaller; but each service takes \(1/2\) hr instead of \(1/6\) hr, so total time \(W\) and \(L\) are larger. <em>My explanation, not from the papers:</em> customers usually care most about \(W\) (door to door), which favours the team server here; argue whichever measure you pick with this trade-off.</p></div>
+<div class="chk">
+  <div class="chk-row">\(\lambda = 4\)/hr, M/M/3 with \(\mu = 2\)/hr per server: what is \(W\) in hours (fraction or 4 d.p.)? <input data-key="adj_q1"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">Same \(\lambda = 4\)/hr: which option has the smaller mean waiting time in the <b>queue</b> \(D\)?
+  <select data-key="adj_q2"><option value="">choose&hellip;</option><option>M/M/3, mu = 2 each</option><option>M/M/1, mu = 6</option><option>equal</option></select> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</div>
 
 <!-- Q1 -->
 <div class="card" data-k="q1">
-<h3>Q1. CTMC: Generator \(Q\), Rate Balance, Birth&ndash;Death &amp; Production Rate \(R\) <span class="badge focus">Exam focus &middot; Quiz 2 gap</span> <span class="tag">5 of 7 past Q4s</span></h3>
+<h3>Q1. CTMC: Generator \(Q\), Rate Balance, Birth&ndash;Death &amp; Production Rate \(R\) <span class="badge focus">Exam focus &middot; Quiz 2 gap</span> <span class="tag">2 of 5 official</span></h3>
 
 <h4>1. The big picture</h4>
 <p>A <b>Continuous-Time Markov Chain (CTMC)</b> can jump between discrete states at <em>any</em> real time \(t \ge 0\). Instead of transition probabilities per tick, arrows carry <b>transition rates</b> \(q_{ij} \ge 0\) (e.g., failures/hr, repairs/hr). The sojourn time in state \(i\) is automatically \(\mathrm{EXP}(-q_{ii})\) where \(-q_{ii} = \sum_{j\neq i} q_{ij}\) is the total rate of leaving state \(i\). In steady state, probabilities stop changing, so for every state: <b>total probability flow OUT = total probability flow IN</b> (Dr. Patricia Wong, Week 7: <em>&ldquo;don&rsquo;t memorize the formula &mdash; read outflow = inflow straight off the diagram!&rdquo;</em>).</p>
@@ -1564,7 +1743,7 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 
 <!-- Q2 -->
 <div class="card" data-k="q2">
-<h3>Q2. Queueing Models: Appendix A (Provided!) vs What You Must Memorize <span class="badge focus">Exam focus &middot; Quiz 2 gap</span> <span class="tag">Appendix A given!</span></h3>
+<h3>Q2. Queueing Models: Appendix A (Provided!) vs What You Must Memorize <span class="badge focus">Exam focus &middot; Quiz 2 gap</span> <span class="tag">5 of 5 official &middot; Appendix A given</span></h3>
 
 <h4>1. The big picture</h4>
 <p>Good news: <b>ALL closed-form formulas for all four queueing models (<code>M/M/1</code>, <code>M/M/1/N</code>, <code>M/M/m</code>, and \(M^b\text{/M/1}\)) are PRINTED on Appendix A</b>, which is handed to you in the exam! Your real exam job is (1) recognizing which of the 4 models fits the story, (2) checking stability (\(\rho \lt 1\) for infinite queues) and units, (3) plugging cleanly into Appendix A, and (4) knowing the <b>five things Appendix A leaves out</b>: Little&rsquo;s Law, server idle proportion, pooling comparison, M/M/1/N at \(\rho=1\), and the <b>M/M/1 waiting-time CDFs \(F_d(t), F_w(t)\)</b>!</p>
@@ -1680,10 +1859,11 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 
 <!-- ======================== Q5 · DECISION ANALYSIS ======================== -->
 <h2 id="s-da">Q5 &middot; Decision Analysis (Certainty, Risk &amp; Uncertainty) <span class="badge focus">Exam focus &middot; New for final</span></h2>
+<div class="notice info"><b>Official papers:</b> uncertainty criteria in 3 of 5 (pessimism, optimism, Laplace, regret, and Hurwicz <b>as a range of the optimism coefficient</b>: find where the best choice switches) &rarr; D4. &radic;x utility &ldquo;what is the maximum fee/premium she would pay?&rdquo; in 2 of 5, both recent (set \(E[u]\) of the two options equal and solve for the fee) &rarr; D3. Decision trees in 2 of 5, including a fee parameter \(y\) and &ldquo;what are the possible final asset positions and their probabilities?&rdquo; &rarr; D2. <b>AHP (D1) and EVSI appear in 0 of 5</b>: study them last.</div>
 
 <!-- D1 -->
 <div class="card" data-k="d1">
-<h3>D1. Certainty: Analytic Hierarchy Process (AHP) &amp; Consistency Ratio <span class="badge focus">Exam focus</span> <span class="tag">RI provided in Q!</span></h3>
+<h3>D1. Certainty: Analytic Hierarchy Process (AHP) &amp; Consistency Ratio <span class="badge focus">Exam focus</span> <span class="tag">0 of 5 official</span></h3>
 
 <h4>1. The big picture</h4>
 <p>When outcomes are <b>certain</b> but you must weigh multiple conflicting criteria (e.g., Price vs Comfort vs Style, or Soul Mate vs Earning Power vs Parents), <b>AHP</b> breaks the problem into three clean levels: <b>Level 1</b> (Overall Goal) &rarr; <b>Level 2</b> (Criteria) &rarr; <b>Level 3</b> (Decision Alternatives). Instead of guessing arbitrary weights, you compare items <b>two at a time</b> using a reciprocal matrix \(A\) (\(a_{ji} = 1/a_{ij}\)), normalize columns and average rows to extract priority weights, check that your pairwise judgments are logically consistent (\(CR \le 0.1\)), and multiply the Level 3 matrix by the Level 2 weights to get the final ranking!</p>
@@ -1811,7 +1991,7 @@ Pairwise preference of <b>Alpha over Beta</b> on each criterion is \(a_{\text{Al
 
 <!-- D2 -->
 <div class="card" data-k="d2">
-<h3>D2. Risk: Decision Trees, Backward Induction &amp; Value of Information (EVSI) <span class="badge focus">Exam focus</span> <span class="tag">High yield Q5</span></h3>
+<h3>D2. Risk: Decision Trees, Backward Induction &amp; Value of Information (EVSI) <span class="badge focus">Exam focus</span> <span class="tag">2 of 5 official</span></h3>
 
 <h4>1. The big picture</h4>
 <p>Under <b>risk</b>, the probabilities of future random states are <em>known</em>, and decisions happen in stages (e.g., &ldquo;first decide whether to pay for a market test, see the test result, then decide whether to launch&rdquo;). A <b>decision tree</b> lays out time from <b>left to right</b> using <b>squares \(\square\)</b> for choices you control and <b>circles \(\bigcirc\)</b> for chance events nature controls. You put the <b>net final payoff</b> (or final asset position) at every right-hand tip, then <b>fold backwards from right to left</b>: average at circles, maximize at squares!</p>
@@ -1918,7 +2098,7 @@ Remove the \(\$20\text{k}\) test cost (if the optimal choices after Pos/Neg stay
 
 <!-- D3 -->
 <div class="card" data-k="d3">
-<h3>D3. Utility Theory: Von Neumann&ndash;Morgenstern, Certainty Equivalent &amp; Risk Premium <span class="badge focus">Exam focus</span> <span class="tag">Risk attitude</span></h3>
+<h3>D3. Utility Theory: Von Neumann&ndash;Morgenstern, Certainty Equivalent &amp; Risk Premium <span class="badge focus">Exam focus</span> <span class="tag">2 of 5 official</span></h3>
 
 <h4>1. The big picture</h4>
 <p>Expected dollar value (\(EV\)) fails when big losses hurt much more than big wins feel good (most people prefer a guaranteed \(\$10\text{k}\) over a 50/50 coin flip for \(\$30\text{k}\) or \(\$0\), even though \(EV = \$15\text{k} \gt \$10\text{k}\)). <b>Utility theory</b> maps every money payoff \(x\) to a personal satisfaction score \(u(x) \in [0, 1]\), then chooses the strategy with the highest <b>expected utility \(E[u(L)]\)</b>. Comparing the sure cash value you think a gamble is worth (<b>Certainty Equivalent, \(CE\)</b>) against its average payout (\(EV\)) gives your <b>Risk Premium \(RP = EV - CE\)</b>.</p>
@@ -2018,7 +2198,7 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
 
 <!-- D4 -->
 <div class="card" data-k="d4">
-<h3>D4. Uncertainty: All Five Decision Criteria (Payoff vs Cost Tables!) <span class="badge focus">Exam focus</span> <span class="tag">Fast Q5 marks</span></h3>
+<h3>D4. Uncertainty: All Five Decision Criteria (Payoff vs Cost Tables!) <span class="badge focus">Exam focus</span> <span class="tag">3 of 5 official</span></h3>
 
 <h4>1. The big picture</h4>
 <p>Under <b>uncertainty</b>, you know the strategies \(D_i\) (rows), future states \(S_j\) (columns), and matrix entries \(g_{ij}\) (payoffs or costs), but the <b>probabilities of states \(S_j\) are completely unknown</b>. Five simple criteria capture five attitudes from pure pessimism to pure optimism. The <em>only</em> trap is forgetting to flip max/min when the table lists <b>COSTS</b> instead of <b>PAYOFFS</b>!</p>
@@ -2136,7 +2316,7 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
 
 <dialog id="srcDlg"><div class="row" style="justify-content:space-between;position:sticky;top:-14px;background:var(--surface);padding:6px 0;z-index:2;border-bottom:1px solid var(--border)"><b id="srcTitle"></b><span><a id="srcOpen" target="_blank">Open PDF</a> <button class="btn" id="srcClose">Close</button></span></div><div id="srcImgs"></div></dialog>
 
-<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l2m_a": "B (RHS vector)", "l2m_b": 42.0, "l2m_c": 1.0, "l3": 6.0, "l3b": -2.0, "l3c": -1.0, "l3d": 515.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "q1": 0.5, "q1b": 1.0, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "eq_l1_a": 54.0, "eq_l1_b": 60.0, "eq_l1_c": 4.0, "eq_l2_a": 5.0, "eq_l2_b": 8.0, "eq_l2_c": 24.0, "eq_l3_a": -3.0, "eq_l3_b": 390.0, "eq_l3_c": 6.0, "eq_l4_a": 20.5, "eq_l4_b": 19.0, "eq_l4_c": 19.0, "eq_n1_a": -24.0, "eq_n1_b": "saddle point", "eq_n1_c": 0.0, "eq_n2_a": 3.0, "eq_n2_b": 4.0, "eq_n2_c": 18.0, "eq_n3_a": "dual feasibility", "eq_n3_b": 2.0, "eq_n3_c": 0.6, "eq_r1_a": 0.594, "eq_r1_b": 0.2231, "eq_r1_c": 4.0, "eq_r2_a": 0.44, "eq_r2_b": 2.5, "eq_r2_c": 0.3333, "eq_r3_a": 0.1205, "eq_r3_b": 0.3374, "eq_r3_c": "augment to pair", "eq_q1_a": -5.0, "eq_q1_b": 1.2, "eq_q1_c": 1.4286, "eq_q2_a": 0.3333, "eq_q2_b": 40.0, "eq_q2_c": 0.4549, "eq_d1_a": 0.5813, "eq_d1_b": 0.2, "eq_d1_c": 0.5526, "eq_d2_a": 36.25, "eq_d2_b": -35.0, "eq_d2_c": 11.25, "eq_d3_a": 0.6, "eq_d3_b": 36.0, "eq_d3_c": "Venture B risk-averse", "eq_d4_a": 0.4, "eq_d4_b": 53.0, "eq_d4_c": 15.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0}</script>
+<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l2m_a": "B (RHS vector)", "l2m_b": 42.0, "l2m_c": 1.0, "l3": 6.0, "l3b": -2.0, "l3c": -1.0, "l3d": 515.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "q1": 0.5, "q1b": 1.0, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "eq_l1_a": 54.0, "eq_l1_b": 60.0, "eq_l1_c": 4.0, "eq_l2_a": 5.0, "eq_l2_b": 8.0, "eq_l2_c": 24.0, "eq_l3_a": -3.0, "eq_l3_b": 390.0, "eq_l3_c": 6.0, "eq_l4_a": 20.5, "eq_l4_b": 19.0, "eq_l4_c": 19.0, "eq_n1_a": -24.0, "eq_n1_b": "saddle point", "eq_n1_c": 0.0, "eq_n2_a": 3.0, "eq_n2_b": 4.0, "eq_n2_c": 18.0, "eq_n3_a": "dual feasibility", "eq_n3_b": 2.0, "eq_n3_c": 0.6, "eq_r1_a": 0.594, "eq_r1_b": 0.2231, "eq_r1_c": 4.0, "eq_r2_a": 0.44, "eq_r2_b": 2.5, "eq_r2_c": 0.3333, "eq_r3_a": 0.1205, "eq_r3_b": 0.3374, "eq_r3_c": "augment to pair", "eq_q1_a": -5.0, "eq_q1_b": 1.2, "eq_q1_c": 1.4286, "eq_q2_a": 0.3333, "eq_q2_b": 40.0, "eq_q2_c": 0.4549, "eq_d1_a": 0.5813, "eq_d1_b": 0.2, "eq_d1_c": 0.5526, "eq_d2_a": 36.25, "eq_d2_b": -35.0, "eq_d2_c": 11.25, "eq_d3_a": 0.6, "eq_d3_b": 36.0, "eq_d3_c": "Venture B risk-averse", "eq_d4_a": 0.4, "eq_d4_b": 53.0, "eq_d4_c": 15.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0, "adj_f": 8.0, "adj_g": 140.0, "adj_cut": 5.0, "adj_d1": 38.4, "adj_d2": 2.4, "adj_d3": -4.5, "adj_p1": "-1 (max -sum of a)", "adj_t1": 26.0, "adj_t2": 3610.0, "adj_q1": 0.7222, "adj_q2": "M/M/3, mu = 2 each"}</script>
 <script>
 (function () {
   var KEY = 'ee6204-final-primer-v1';
@@ -2148,6 +2328,10 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
     'l2m_a:C* (objective)': 'C* holds profits per unit; a change in how much of a resource is AVAILABLE is a right-hand side.',
     'l2m_a:A* (one column)': 'A* says how much each product USES; availability is the right-hand side B.',
     'l2m_a:S (slack columns)': 'S comes from the basis and stays fixed in a what-if question; only the data B, C*, A* change.',
+    'adj_p1:+1 (max +sum of a)': 'A +1 cost in a max problem REWARDS artificials; Phase I must push them to 0, so penalise: max(-sum a).',
+    'adj_p1:0 (same as slacks)': 'With cost 0 nothing drives the artificials out; Phase I objective is min sum of artificials.',
+    'adj_p1:+M': '+M is the Big-M penalty for a MIN problem; in a max problem the penalty is -M (and Phase I uses -1).',
+    'adj_q2:M/M/1, mu = 6': 'The fast single server wins on W and L, but D = 1/3 hr > 2/9 hr: with 3 servers nobody queues until 3 are busy.',
     'l4:branch further': 'Since LP relaxation 19.8 <= incumbent 20, no integer descendant can ever beat 20.',
     'l4:round down': 'Rounding fractional solutions is never valid in B&B; prune because 19.8 <= 20.',
     'n1b:strict local min': 'Positive definite needs A1 > 0 AND A2 > 0; here A1 = -4 < 0.',
@@ -2267,7 +2451,7 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
       var img = document.createElement('img');
       img.loading = 'lazy';
       img.alt = parts[0] + ' page ' + p;
-      img.src = 'final-pages/' + parts[0] + '-p' + ('00' + p).slice(-3) + '.jpg';
+      img.src = (parts[0].indexOf('test-final') === 0 ? 'ntu-only/' : 'final-pages/') + parts[0] + '-p' + ('00' + p).slice(-3) + '.jpg';
       box.appendChild(img);
     });
     var t = a.cloneNode(true);
