@@ -129,6 +129,14 @@ P["l2m_b"] = r4(y_map[0] * 16 + y_map[1] * 21)                        # 42.0
 P["l2m_c"] = r4(y_map[0] * 1 + y_map[1] * 2 - 3)                      # 1.0
 P["l3"] = r4(3 + 4 - 1)                                              # 6.0
 P["l3b"] = r4(11 - 4 - 9)                                            # -2.0
+# l3c/l3d: worked-example grid, c21 lowered 7 -> 4; loop (2,1)+ (1,1)- (1,3)+ (2,3)-
+rc21_l3c = 4 - 0 - 5
+assert 4 - 6 + 10 - 9 == rc21_l3c                                     # loop sum = reduced cost
+assert 8 - 10 + 9 - 5 == 8 - 1 - 5                                    # lesson loop for cell (1,2)
+theta_l3c = min(20, 15)
+assert 5 * 6 + 25 * 10 + 35 * 5 + 15 * 4 == 530 + rc21_l3c * theta_l3c
+P["l3c"] = r4(rc21_l3c)                                              # -1.0
+P["l3d"] = r4(530 + rc21_l3c * theta_l3c)                            # 515.0
 P["l4"] = "prune by bound"
 P["n1"] = r4((-4) * (-3) - 2 * 2)                                    # 8.0
 P["n1b"] = "strict local max"
