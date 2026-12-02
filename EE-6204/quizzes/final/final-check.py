@@ -209,6 +209,7 @@ def bd_pi(lam, mu):
     return [x / sum(w) for x in w]
 assert bd_pi([2, 1], [2, 2]) == [F(2, 5), F(2, 5), F(1, 5)]
 P["q1_bd_start"] = r4(bd_pi([3, 2], [1, 4])[2])                     # 0.2727 = 3/11
+P["q1_pol_start"] = "0 Setup"                                         # discard: repair -> fresh setup (Lec 1 p.65)
 P["q2"] = r4(math.exp(-(5 - 3) * 0.5))                               # 0.3679
 rho_mb = F(2 * 2, 8)
 P["q2b"] = r4(rho_mb * (1 + 2) / (2 * (1 - rho_mb)))                 # 1.5
