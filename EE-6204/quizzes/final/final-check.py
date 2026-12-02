@@ -185,6 +185,13 @@ P["l4"] = "prune by bound"
 P["n1"] = r4((-4) * (-3) - 2 * 2)                                    # 8.0
 P["n1b"] = "strict local max"
 P["n2"] = r4(lam_n2)                                                 # -10.0
+# N2 Start here: min x1*x2 s.t. x1 - x2 = 2 -> x1 = lam, x2 = -lam, 2*lam = 2
+lam_n2s = F(1); X_n2s = (lam_n2s, -lam_n2s)
+assert X_n2s[0] - X_n2s[1] == 2 and X_n2s[1] + lam_n2s == 0 and X_n2s[0] - lam_n2s == 0
+# M: y1 - y2 = 0 -> y2 = y1; Y^T [[0,1],[1,0]] Y = 2*y1*y2 = 2*y1^2
+c_n2s = 2 * 1 * 1
+assert all((x - 2) * x >= -1 for x in range(-5, 6))  # f on road = x1^2 - 2x1, min -1 at x1 = 1
+P["n2_start"] = r4(c_n2s)                                            # 2.0
 P["n3"] = r4(-3 * 0.5)                                               # -1.5
 P["r1"] = r4(poisson_pmf(2 * 0.5, 1))                                # 0.3679
 P["r2"] = r4(y_r2[1])                                                # 0.5

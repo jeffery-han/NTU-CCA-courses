@@ -109,6 +109,8 @@ table.sym th { background: var(--surface-2); font-weight: 600; color: var(--mute
 .btn { cursor: pointer; } .btn:hover { border-color: var(--accent); }
 .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; text-decoration: none; padding: 8px 16px; }
 .fb { font-weight: 600; font-size: .9rem; }
+.start { background: var(--accent-soft); border-radius: 12px; padding: 10px 16px; margin: 10px 0; }
+.start > summary { font-weight: 700; color: var(--accent); cursor: pointer; }
 details.sol { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
 details.sol > summary { cursor: pointer; padding: 8px 13px; font-weight: 600; font-size: .92rem; }
 details.sol .sol-body { padding: 4px 14px 12px; border-top: 1px solid var(--border); font-size: .93rem; }
@@ -1111,6 +1113,36 @@ DTMC inventory 4/5 &middot; CTMC 2/5 &middot; <b>server-organisation comparison 
 <!-- N2 -->
 <div class="card" data-k="n2">
 <h3>N2. Equality Constraints: Lagrange Multipliers &amp; Tangent-Space Check \(M\) <span class="badge focus">Exam focus</span> <span class="tag">4 of 5 official</span></h3>
+
+<details class="start" open><summary>Start here: why the second-order test only looks along the constraint</summary>
+<p><b>Picture.</b> You walk on a road \(h(X)=0\) laid across hilly ground \(f(X)\). You are not allowed off the road. At \(X^*\) you ask two things: (1) is the road flat here? (2) does the road bend upward in every direction you can drive? The ground beside the road can dip; that does not matter, because you cannot go there.</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>\(X^*\)</td><td>the candidate point (it satisfies \(h(X^*)=0\))</td></tr>
+<tr><td>\(\nabla f(X^*)\)</td><td>the uphill direction of the ground at \(X^*\)</td></tr>
+<tr><td>\(\nabla h(X^*)\)</td><td>the normal of the road: perpendicular to it</td></tr>
+<tr><td>\(Y\)</td><td>a small step away from \(X^*\)</td></tr>
+<tr><td>\(M=\{Y:\nabla h(X^*)^T Y=0\}\)</td><td>the steps perpendicular to the normal, i.e. the steps <b>along</b> the road (the tangent space)</td></tr>
+<tr><td>\(\nabla^2_{xx}L\)</td><td>the Hessian of \(L=f+\lambda h\) in \(X\): the curvature you test</td></tr>
+</table></div>
+<p><b>(1) First order: why \(\nabla_x L=0\).</b> A step \(Y\) changes \(f\) by about \(\nabla f^T Y\) (Taylor, first term). If \(X^*\) is a minimum on the road, every road step \(Y\in M\) must give \(\nabla f^T Y=0\) (otherwise \(Y\) or \(-Y\) goes downhill). So \(\nabla f\) is perpendicular to the road, i.e. parallel to the normal: \(\nabla f(X^*)=-\lambda\nabla h(X^*)\). Moved to one side: \(\nabla f+\lambda\nabla h=0\), which is exactly \(\nabla_x L=0\) for \(L=f+\lambda h\). In the figure below this is the red arrow \(\nabla f\) and the brown arrow \(\lambda\nabla h\) pointing in opposite directions and cancelling.</p>
+<p><b>(2) Second order: why only \(Y\in M\).</b> Flat is not enough; a flat point can be a min, a max or a saddle. The next Taylor term decides: the change is about \(\tfrac12 Y^T\nabla^2_{xx}L\,Y\). The full Hessian checks <i>every</i> direction, including the ones that leave the road. Those directions are not allowed, so a negative curvature there proves nothing. That is why the slide&rsquo;s theorem (Lec 4 slide 60, PDF p. 120) asks only for \(Y^T\nabla^2_{xx}L(X^*,\lambda^*)Y\gt0\) for all \(Y\in M,\ Y\neq0\).</p>
+<p><b>Why \(L\), not \(f\)?</b> <i>(My explanation, not on the slide.)</i> A curved road bends away from its tangent line, and the \(\lambda\nabla^2 h\) part of \(\nabla^2_{xx}L=\nabla^2 f+\lambda\nabla^2 h\) adds that bending. If \(h\) is linear, \(\nabla^2 h=0\) and \(\nabla^2_{xx}L=\nabla^2 f\).</p>
+<p><b>Example where the full Hessian is indefinite.</b> \(\min f=-x_1x_2\) s.t. \(h=x_1+x_2-2=0\).</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Step</th><th>Work</th><th>Result</th></tr>
+<tr><td>Lagrangian</td><td>\(L=-x_1x_2+\lambda(x_1+x_2-2)\)</td><td>&ndash;</td></tr>
+<tr><td>First order</td><td>\(\partial L/\partial x_1=-x_2+\lambda=0,\ \partial L/\partial x_2=-x_1+\lambda=0\Rightarrow x_1=x_2=\lambda\); then \(2\lambda=2\)</td><td>\(X^*=(1,1),\ \lambda^*=1,\ f^*=-1\)</td></tr>
+<tr><td>Full Hessian</td><td>\(\nabla^2_{xx}L=\begin{bmatrix}0&-1\\-1&0\end{bmatrix}\), \(Y^T\nabla^2_{xx}L\,Y=-2y_1y_2\)</td><td>eigenvalues \(\pm1\): <b>indefinite</b></td></tr>
+<tr><td>Tangent space \(M\)</td><td>\(\nabla h=[1,1]^T\), so \(y_1+y_2=0\)</td><td>\(y_2=-y_1\)</td></tr>
+<tr><td>Curvature on \(M\)</td><td>\(-2y_1(-y_1)\)</td><td>\(2y_1^2\gt0\) &rArr; strict local min</td></tr>
+</table></div>
+<p><b>Check by substitution.</b> On the road \(x_2=2-x_1\), so \(f=-x_1(2-x_1)=x_1^2-2x_1\): an upward parabola with its lowest point at \(x_1=1\). ✓ The &ldquo;bad&rdquo; direction is \(Y=(1,1)\): there \(-2y_1y_2=-2\lt0\), but \((1,1)\) is the road&rsquo;s normal, so it leaves the road and does not count.</p>
+<p><b>Method:</b> solve \(\nabla_x L=0,\ h=0\) &rarr; write \(\nabla h(X^*)^T Y=0\) &rarr; substitute it into \(Y^T\nabla^2_{xx}L\,Y\) &rarr; read the sign.</p>
+<div class="chk">
+  <div class="chk-row">Self-check: \(\min f=x_1x_2\) s.t. \(h=x_1-x_2-2=0\), \(L=x_1x_2+\lambda(x_1-x_2-2)\). Its full Hessian \(\begin{bmatrix}0&1\\1&0\end{bmatrix}\) is indefinite. On \(M\), substituting the tangent condition reduces \(Y^T\nabla^2_{xx}L\,Y\) to \(c\,y_1^2\). Find \(c\): <input data-key="n2_start"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</details>
 
 <h4>1. The big picture</h4>
 <p>When minimizing \(f(X)\) along a surface \(h_i(X) = 0\), you cannot walk in every direction &mdash; you must stay on the surface. At an optimum \(X^*\), the downhill direction \(-\nabla f(X^*)\) has no component <em>along</em> the surface; it must be balanced purely by the constraint normals \(\nabla h_i(X^*)\), which is exactly \(\nabla_x L = 0\). For the second-order check, we only care whether \(L\) curves upward in directions \(Y\) that stay tangent to the constraint surface (\(\nabla h(X^*)^T Y = 0\))!</p>
@@ -2317,7 +2349,7 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
 
 <dialog id="srcDlg"><div class="row" style="justify-content:space-between;position:sticky;top:-14px;background:var(--surface);padding:6px 0;z-index:2;border-bottom:1px solid var(--border)"><b id="srcTitle"></b><span><a id="srcOpen" target="_blank">Open PDF</a> <button class="btn" id="srcClose">Close</button></span></div><div id="srcImgs"></div></dialog>
 
-<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l2m_a": "B (RHS vector)", "l2m_b": 42.0, "l2m_c": 1.0, "l3": 6.0, "l3b": -2.0, "l3c": -1.0, "l3d": 515.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "q1": 0.5, "q1b": 1.0, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "eq_l1_a": 54.0, "eq_l1_b": 60.0, "eq_l1_c": 4.0, "eq_l2_a": 5.0, "eq_l2_b": 8.0, "eq_l2_c": 24.0, "eq_l3_a": -3.0, "eq_l3_b": 390.0, "eq_l3_c": 6.0, "eq_l4_a": 20.5, "eq_l4_b": 19.0, "eq_l4_c": 19.0, "eq_n1_a": -24.0, "eq_n1_b": "saddle point", "eq_n1_c": 0.0, "eq_n2_a": 3.0, "eq_n2_b": 4.0, "eq_n2_c": 18.0, "eq_n3_a": "dual feasibility", "eq_n3_b": 2.0, "eq_n3_c": 0.6, "eq_r1_a": 0.594, "eq_r1_b": 0.2231, "eq_r1_c": 4.0, "eq_r2_a": 0.44, "eq_r2_b": 2.5, "eq_r2_c": 0.3333, "eq_r3_a": 0.1205, "eq_r3_b": 0.3374, "eq_r3_c": "augment to pair", "eq_q1_a": -5.0, "eq_q1_b": 1.2, "eq_q1_c": 1.4286, "eq_q2_a": 0.3333, "eq_q2_b": 40.0, "eq_q2_c": 0.4549, "eq_d1_a": 0.5813, "eq_d1_b": 0.2, "eq_d1_c": 0.5526, "eq_d2_a": 36.25, "eq_d2_b": -35.0, "eq_d2_c": 11.25, "eq_d3_a": 0.6, "eq_d3_b": 36.0, "eq_d3_c": "Venture B risk-averse", "eq_d4_a": 0.4, "eq_d4_b": 53.0, "eq_d4_c": 15.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0, "adj_f": 8.0, "adj_g": 140.0, "adj_cut": 5.0, "adj_d1": 38.4, "adj_d2": 2.4, "adj_d3": -4.5, "adj_p1": "-1 (max -sum of a)", "adj_t1": 26.0, "adj_t2": 3610.0, "adj_q1": 0.7222, "adj_q2": "M/M/3, mu = 2 each"}</script>
+<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l2m_a": "B (RHS vector)", "l2m_b": 42.0, "l2m_c": 1.0, "l3": 6.0, "l3b": -2.0, "l3c": -1.0, "l3d": 515.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n2_start": 2.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "q1": 0.5, "q1b": 1.0, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "eq_l1_a": 54.0, "eq_l1_b": 60.0, "eq_l1_c": 4.0, "eq_l2_a": 5.0, "eq_l2_b": 8.0, "eq_l2_c": 24.0, "eq_l3_a": -3.0, "eq_l3_b": 390.0, "eq_l3_c": 6.0, "eq_l4_a": 20.5, "eq_l4_b": 19.0, "eq_l4_c": 19.0, "eq_n1_a": -24.0, "eq_n1_b": "saddle point", "eq_n1_c": 0.0, "eq_n2_a": 3.0, "eq_n2_b": 4.0, "eq_n2_c": 18.0, "eq_n3_a": "dual feasibility", "eq_n3_b": 2.0, "eq_n3_c": 0.6, "eq_r1_a": 0.594, "eq_r1_b": 0.2231, "eq_r1_c": 4.0, "eq_r2_a": 0.44, "eq_r2_b": 2.5, "eq_r2_c": 0.3333, "eq_r3_a": 0.1205, "eq_r3_b": 0.3374, "eq_r3_c": "augment to pair", "eq_q1_a": -5.0, "eq_q1_b": 1.2, "eq_q1_c": 1.4286, "eq_q2_a": 0.3333, "eq_q2_b": 40.0, "eq_q2_c": 0.4549, "eq_d1_a": 0.5813, "eq_d1_b": 0.2, "eq_d1_c": 0.5526, "eq_d2_a": 36.25, "eq_d2_b": -35.0, "eq_d2_c": 11.25, "eq_d3_a": 0.6, "eq_d3_b": 36.0, "eq_d3_c": "Venture B risk-averse", "eq_d4_a": 0.4, "eq_d4_b": 53.0, "eq_d4_c": 15.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0, "adj_f": 8.0, "adj_g": 140.0, "adj_cut": 5.0, "adj_d1": 38.4, "adj_d2": 2.4, "adj_d3": -4.5, "adj_p1": "-1 (max -sum of a)", "adj_t1": 26.0, "adj_t2": 3610.0, "adj_q1": 0.7222, "adj_q2": "M/M/3, mu = 2 each"}</script>
 <script>
 (function () {
   var KEY = 'ee6204-final-primer-v1';
