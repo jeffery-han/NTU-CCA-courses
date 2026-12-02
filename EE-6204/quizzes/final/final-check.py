@@ -63,8 +63,52 @@ x2_rel = F(15, 4); x1_rel = F(9, 4)
 assert 5 * x1_rel + 8 * x2_rel == F(165, 4)  # 41.25
 assert 5 * 0 + 8 * 5 == 40 and 5 * 3 + 8 * 3 == 39
 
-# N1 worked example: f = x1^2 + 3x2^2 - 2x1x2 - 4x1 - 8x2 + 10 -> min at (4, 8/3)
+# N1 worked example: f = x1^2 + 3x2^2 - 2x1x2 - 4x1 - 8x2 + 10 -> min at (5, 3), f = -12
+f_n1 = lambda a, b: a * a + 3 * b * b - 2 * a * b - 4 * a - 8 * b + 10
+assert 2 * 5 - 2 * 3 - 4 == 0 and -2 * 5 + 6 * 3 - 8 == 0 and f_n1(5, 3) == -12
 assert 2 * 6 - (-2) * (-2) == 8  # det(H) > 0
+# EQ-N1 table: f(P1) = f(-2, 3) = 32
+assert (-2) ** 3 - 12 * (-2) + 9 - 18 + 25 == 32
+
+# ---- Table numbers added in the 2026-12-02 table pass ----
+# EQ-L1 tableaux (max 6x1 + 9x2; x1 + 2x2 <= 12; 2x1 + x2 <= 12)
+r1 = [F(1, 2), 1, F(1, 2), 0, 6]; r2 = [F(3, 2), 0, F(-1, 2), 1, 6]
+z1 = [F(-3, 2), 0, F(9, 2), 0, 54]
+assert [-6 + 9 * r1[0], -9 + 9 * r1[1], 9 * r1[2], 0, 9 * r1[4]] == z1
+assert [2 - r1[0], 1 - r1[1], 0 - r1[2], 1, 12 - r1[4]] == r2
+r2b = [x / F(3, 2) for x in r2]; r1b = [a - r1[0] * b for a, b in zip(r1, r2b)]
+z2 = [a + F(3, 2) * b for a, b in zip(z1, r2b)]
+assert r2b == [1, 0, F(-1, 3), F(2, 3), 4] and r1b == [0, 1, F(2, 3), F(-1, 3), 4] and z2 == [0, 0, 4, 1, 60]
+assert [-6 + 12 * r1[0], -12 + 12 * r1[1], 12 * r1[2], 0, 12 * r1[4]] == [0, 0, 6, 0, 72]
+# L4 node table: (1.8, 4) z=41; (1, 40/9) z = 40.56; (1,4) z = 37
+assert 5 * F(9, 5) + 9 * 4 == 45 and 5 * F(9, 5) + 8 * 4 == 41 and 5 * 2 + 9 * 4 == 46
+assert 5 + 9 * F(40, 9) == 45 and round(float(5 + 8 * F(40, 9)), 2) == 40.56 and 5 + 32 == 37
+# EQ-L4 node table
+assert 2 * 4 + 1 == 9 and 4 * 4 + 3 == 19 and 2 * 3 + 3 * F(8, 3) == 14 and 12 + 3 * F(8, 3) == 20
+assert 4 * 3 + 3 * 2 == 18 and 2 * F(5, 2) + 9 == 14 and 4 * F(5, 2) + 9 == 19
+# N3 active-set table: g2-only (0,2) mu2=-6; both active (0,3) mu1=-2, mu2=-8
+assert 2 * (0 - 3) - (-6) == 0 and 2 * (2 - 2) == 0 and 0 + 2 - 3 == -1
+assert 2 * (3 - 2) + (-2) == 0 and 2 * (0 - 3) + (-2) - (-8) == 0
+# R2 example: pi(2) = [0.55, 0.45]; Y = [0.4, 0.6]
+assert abs(0.7 * 0.7 + 0.3 * 0.2 - 0.55) < 1e-12 and abs(0.3 * F(2, 5) - 0.2 * F(3, 5)) < 1e-12
+# R3 tables
+pz = lambda lam, k: math.exp(-lam) * lam ** k / math.factorial(k)
+assert [round(pz(0.5, k), 4) for k in (0, 1)] == [0.6065, 0.3033]
+assert round(1 - pz(0.5, 0) - pz(0.5, 1), 4) == 0.0902 and round(1 - pz(0.5, 0), 4) == 0.3935
+assert [round(pz(1.2, k), 4) for k in (0, 1, 2)] == [0.3012, 0.3614, 0.2169]
+assert round(1 - sum(pz(1.2, k) for k in range(3)), 4) == 0.1205
+assert round(1 - sum(pz(1.2, k) for k in range(2)), 4) == 0.3374
+# D1 synthesis tables (exact values shown on the page)
+for A, wexp, rexp in (([[1, 3, 5], [1 / 3, 1, 2], [1 / 5, 1 / 2, 1]], [0.6479, 0.2299, 0.1222], [3.0071, 3.0026, 3.0013]),
+                      ([[1, 2, 5], [1 / 2, 1, 3], [1 / 5, 1 / 3, 1]], [0.5813, 0.3092, 0.1096], [3.0064, 3.0035, 3.0012])):
+    w_, lm_, ci_, cr_ = ahp_eval(A, 0.58)
+    Aw_ = matvec(A, w_)
+    assert [round(x, 4) for x in w_] == wexp and [round(Aw_[i] / w_[i], 4) for i in range(3)] == rexp
+    assert round(lm_, 4) == 3.0037 and round(ci_, 4) == 0.0018 and round(cr_, 4) == 0.0032
+# D4 example helper columns
+D4 = [[-20, 10, 50], [0, 20, 30], [10, 10, 10]]
+assert [0.4 * max(r) + 0.6 * min(r) for r in D4] == [8.0, 12.0, 10.0]
+assert [max(max(D4[i][j] for i in range(3)) - D4[k][j] for j in range(3)) for k in range(3)] == [30, 20, 40]
 
 # N2 worked example: min 2x1^2 + x2^2 s.t. x1 + x2 - 6 = 0 -> (2, 4), lam=-8, f=24
 assert 2 * 4 + 16 == 24

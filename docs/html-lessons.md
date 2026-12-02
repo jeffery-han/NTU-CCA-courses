@@ -44,6 +44,16 @@ Each rule records a failure a learner reported on a shipped page.
 - Put each worked example inline where it is needed, as its own visually distinct block.  Always state the complete **Question** (what is being asked) before the **Solution**, never jump straight into an unmotivated substitution (e.g. "Change $b_1 \to 10+\Delta$"), and illustrate every symbol introduced in that section's symbol table.
 - Keep every check block self-contained: restate all needed conditions and given values (e.g. the LP, $B_{\text{RHS}}$, $z^*$, $S$, $y^T$) right inside the check block so the learner never has to scroll up to look up a number.
 
+## Show every process as tables
+
+The learner cannot follow a procedure written as a paragraph ("pure word").  Every multi-step method on a page is shown as the tables you would draw on paper.
+
+- Before the method, define its working objects in plain words with one small concrete table: what a row, a column and an entry mean ("cell (i,j) is the route from source i to destination j"), and what the key terms mean (basic/nonbasic, node, incumbent, tangent space).
+- Lay out a worked example as a sequence of tables, one per stage, each with a one-line heading saying what that stage does.  Examples: simplex tableaux with a ratio/row-operation column; VAM rounds; a plan grid with u/v potentials; a reduced-cost grid; the loop with +/− marks; a B&B node table (node, bounds, LP optimum, z, action, incumbent); a KKT active-set table; π(n) step rows; steady-state equations by column; TPM rows built from I_start; CTMC outflow/inflow rows; AHP normalisation and Aw/w tables; fold-back node tables; a payoff table with helper columns (row min/max, Hurwicz, Laplace) and a separate regret table.
+- Highlight the deciding entry in each table (pivot, most negative cost, chosen branch, winner) with the page's colour classes, and keep prose to the reason for each step and the "why" derivation.
+- Use the same tables in hidden exam solutions, but do not repeat a full worked process the lesson already showed: show a different stage there (for example, the lesson shows the loop for one unit, the solution shows a full θ pivot).
+- Every number in a new table is recomputed in the page's checker.
+
 ## Depth follows the assessment scope
 
 - Sort each part by what the assessment tests, not by how much the slides say. Teach at full depth, with every step and a real check: the lecturer's named key points, examinable derivations, and definitions that true/false items can test. Cut to a short gist and one concept check: background, hardware specifications, and slides the lecturer called "not tested".
