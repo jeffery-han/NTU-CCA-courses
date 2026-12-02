@@ -201,6 +201,14 @@ P["r3"] = r4(1 - poisson_pmf(1, 0) - poisson_pmf(1, 1))              # 0.2642
 P["r3_start"] = r4(poisson_pmf(2, 2))                                # 0.2707: I_start=3, j=1 -> D=2
 P["q1"] = r4(pi1_q1)                                                 # 0.5
 P["q1b"] = r4(R_q1)                                                  # 1.0
+# Q1 Start-here birth-death: help desk (l0=2,l1=1,mu1=mu2=2) and self-check (l0=3,l1=2,mu1=1,mu2=4)
+def bd_pi(lam, mu):
+    w = [F(1)]
+    for l, m in zip(lam, mu):
+        w.append(w[-1] * F(l, m))
+    return [x / sum(w) for x in w]
+assert bd_pi([2, 1], [2, 2]) == [F(2, 5), F(2, 5), F(1, 5)]
+P["q1_bd_start"] = r4(bd_pi([3, 2], [1, 4])[2])                     # 0.2727 = 3/11
 P["q2"] = r4(math.exp(-(5 - 3) * 0.5))                               # 0.3679
 rho_mb = F(2 * 2, 8)
 P["q2b"] = r4(rho_mb * (1 + 2) / (2 * (1 - rho_mb)))                 # 1.5

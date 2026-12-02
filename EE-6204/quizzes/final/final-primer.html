@@ -1744,10 +1744,70 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 \text{Production rate:}\quad &R = p\,\pi_1 \text{ (processing rate } \times \text{ prob of processing state)}.
 \end{aligned}\]
 </div>
-<div class="formula is-derived">
-<div class="fhead"><span>Birth&ndash;Death Process Product Formula (Derive from cut-balance \(\lambda_k \pi_k = \mu_{k+1} \pi_{k+1}\))</span><span class="prov derived">Derive from Rate Balance</span></div>
-\[\pi_k = \pi_0 \prod_{i=0}^{k-1} \frac{\lambda_i}{\mu_{i+1}} \quad (k \ge 1), \qquad \pi_0 = \left(1 + \sum_{k=1}^\infty \prod_{i=0}^{k-1}\frac{\lambda_i}{\mu_{i+1}}\right)^{-1}.\]
+<details class="start" open><summary>Start here: what a birth&ndash;death process is, and where the product formula comes from</summary>
+<p><b>The question</b> (my own example, not from the course; same type as the lecture&rsquo;s steady-state questions):</p>
+<div class="ex">
+<p>A tiny help desk holds at most 2 customers (1 being served + 1 waiting). When the desk is empty, customers arrive at 2 per hour. When 1 customer is already there, newcomers see a queue and only 1 per hour join. If 2 are there, nobody can join. The clerk serves 2 customers per hour. In the long run, what fraction of time is the desk empty, has 1 customer, has 2 customers?</p>
 </div>
+<p><b>What a birth&ndash;death process is</b> (<a class="cite" href="../../resources/part-2/lecture-01-random-processes.pdf#page=70" data-pages="lecture-01-random-processes:70">Lec 1 p. 70</a>). It is a CTMC whose state \(k\) is a <b>count</b> (customers, parts, machines down, people in a population) and the count only ever moves <b>one step at a time</b>: up by 1 (a &ldquo;birth&rdquo;, e.g. a customer arrives) or down by 1 (a &ldquo;death&rdquo;, e.g. a customer leaves). It never jumps from 1 to 3. The names come from population models; in this course &ldquo;birth&rdquo; = arrival and &ldquo;death&rdquo; = service completion. So the state diagram is always a straight line of circles with one arrow right and one arrow left between neighbours:</p>
+<div class="fig">
+<svg viewBox="0 0 520 150" width="520" height="150" role="img" aria-label="Help desk birth-death chain with states 0, 1, 2, birth rates 2 and 1 going right, death rates 2 and 2 going left, and a dashed cut between states 1 and 2">
+  <defs><marker id="arr-bd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/></marker></defs>
+  <circle cx="80" cy="75" r="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="80" y="80" fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle">0</text>
+  <circle cx="260" cy="75" r="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="260" y="80" fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <circle cx="440" cy="75" r="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="440" y="80" fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle">2</text>
+  <path d="M 104 64 Q 170 38 236 64" fill="none" stroke="var(--success)" stroke-width="2" marker-end="url(#arr-bd)"/>
+  <text x="170" y="40" fill="var(--success)" font-size="12" font-weight="700" text-anchor="middle">&#955;&#8320; = 2 (birth)</text>
+  <path d="M 236 86 Q 170 112 104 86" fill="none" stroke="var(--danger)" stroke-width="2" marker-end="url(#arr-bd)"/>
+  <text x="170" y="122" fill="var(--danger)" font-size="12" font-weight="700" text-anchor="middle">&#956;&#8321; = 2 (death)</text>
+  <path d="M 284 64 Q 350 38 416 64" fill="none" stroke="var(--success)" stroke-width="2" marker-end="url(#arr-bd)"/>
+  <text x="350" y="40" fill="var(--success)" font-size="12" font-weight="700" text-anchor="middle">&#955;&#8321; = 1</text>
+  <path d="M 416 86 Q 350 112 284 86" fill="none" stroke="var(--danger)" stroke-width="2" marker-end="url(#arr-bd)"/>
+  <text x="350" y="122" fill="var(--danger)" font-size="12" font-weight="700" text-anchor="middle">&#956;&#8322; = 2</text>
+  <line x1="350" y1="14" x2="350" y2="140" stroke="var(--warning)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="356" y="146" fill="var(--warning)" font-size="10.5">cut between 1 and 2</text>
+</svg>
+<div class="cap">Help desk as a birth&ndash;death chain. Right arrows = births (arrivals), left arrows = deaths (departures). Only neighbours are joined.</div>
+</div>
+<p><b>Every letter.</b></p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Symbol</th><th>Meaning</th><th>Help desk</th></tr>
+<tr><td>\(k\)</td><td>state = how many are in the system now</td><td>\(0, 1, 2\)</td></tr>
+<tr><td>\(\lambda_k\)</td><td><b>birth rate in state \(k\)</b>: rate of the arrow \(k \to k+1\) (Q-matrix entry \(q_{k,k+1}\)). It may depend on \(k\).</td><td>\(\lambda_0 = 2,\ \lambda_1 = 1\) (\(\lambda_2 = 0\): full)</td></tr>
+<tr><td>\(\mu_k\)</td><td><b>death rate in state \(k\)</b>: rate of the arrow \(k \to k-1\) (\(q_{k,k-1}\)). Starts at \(\mu_1\): there is no \(\mu_0\) (cannot go below 0).</td><td>\(\mu_1 = \mu_2 = 2\)</td></tr>
+<tr><td>\(\pi_k\)</td><td>steady-state probability of state \(k\) = long-run fraction of time spent with \(k\) in the system</td><td>unknowns \(\pi_0, \pi_1, \pi_2\)</td></tr>
+<tr><td>\(q_{ij},\ |i-j|\gt 1\)</td><td>all other rates are 0 (no jumps of 2 or more)</td><td>no arrow \(0 \leftrightarrow 2\)</td></tr>
+</table></div>
+<p><b>Derive the formula</b> (<a class="cite" href="../../resources/part-2/lecture-01-random-processes.pdf#page=71" data-pages="lecture-01-random-processes:71,72">Lec 1 pp. 71&ndash;72, eqs. (76)&ndash;(79)</a>). Only one base idea: in steady state, probability flow balances.</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Step</th><th>What we write</th><th>Why</th></tr>
+<tr><td>1. Cut balance (derived from rate balance)</td><td>\(\lambda_k\,\pi_k = \mu_{k+1}\,\pi_{k+1}\)</td><td>Draw a cut between \(k\) and \(k+1\) (dashed line above). The only way to cross it rightward is the arrow \(k\to k+1\): flow \(\lambda_k\pi_k\) (rate &times; fraction of time you are in \(k\)). The only way back is \(k+1\to k\): flow \(\mu_{k+1}\pi_{k+1}\). You cannot cross right twice without crossing left in between, so in the long run the two flows are equal. (The lecture gets the same line by subtracting the state-by-state balance equations (76)&ndash;(77) and telescoping down to \(\lambda_0\pi_0 - \mu_1\pi_1 = 0\); the cut picture is my shortcut.)</td></tr>
+<tr><td>2. Solve for the next state</td><td>\(\pi_{k+1} = \dfrac{\lambda_k}{\mu_{k+1}}\,\pi_k\)</td><td>Divide step 1 by \(\mu_{k+1}\). Each state = previous state &times; (rate going up from the left) / (rate coming down from the right).</td></tr>
+<tr><td>3. Chain it back to \(\pi_0\)</td><td>\(\pi_k = \dfrac{\lambda_0}{\mu_1}\cdot\dfrac{\lambda_1}{\mu_2}\cdots\dfrac{\lambda_{k-1}}{\mu_k}\,\pi_0\)</td><td>Apply step 2 for \(k-1, k-2, \dots, 0\). Every state is \(\pi_0\) times a product of arrow ratios along the path from 0.</td></tr>
+<tr><td>4. Normalise</td><td>\(\pi_0 + \pi_1 + \pi_2 + \dots = 1\)</td><td>Probabilities sum to 1. Every term has \(\pi_0\) as a factor, so pull it out and divide.</td></tr>
+</table></div>
+<div class="formula is-derived">
+<div class="fhead"><span>Birth&ndash;Death Process Product Formula (steps 3 and 4 in one line)</span><span class="prov derived">Derived from cut balance \(\lambda_k \pi_k = \mu_{k+1} \pi_{k+1}\)</span></div>
+\[\pi_k = \pi_0 \prod_{i=0}^{k-1} \frac{\lambda_i}{\mu_{i+1}} \quad (k \ge 1), \qquad \pi_0 = \left(1 + \sum_{k=1}^\infty \prod_{i=0}^{k-1}\frac{\lambda_i}{\mu_{i+1}}\right)^{-1}.\]
+<p style="margin:4px 0 0">\(\prod\) = &ldquo;multiply together&rdquo;. For a finite chain \(\{0,\dots,N\}\) the sum stops at \(k = N\).</p>
+</div>
+<p><b>Solve the help desk.</b></p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>State</th><th>Product (step 3)</th><th>In terms of \(\pi_0\)</th><th>Answer</th></tr>
+<tr><td>0</td><td>&mdash;</td><td>\(\pi_0\)</td><td>\(\pi_0 = 2/5 = 0.4\)</td></tr>
+<tr><td>1</td><td>\(\lambda_0/\mu_1 = 2/2\)</td><td>\(1\cdot\pi_0\)</td><td>\(\pi_1 = 0.4\)</td></tr>
+<tr><td>2</td><td>\((\lambda_0/\mu_1)(\lambda_1/\mu_2) = 1\cdot\tfrac12\)</td><td>\(0.5\,\pi_0\)</td><td>\(\pi_2 = 0.2\)</td></tr>
+<tr><td>normalise</td><td colspan="2">\((1 + 1 + 0.5)\,\pi_0 = 1 \Rightarrow \pi_0 = 1/2.5\)</td><td>sum \(= 1\) &check;</td></tr>
+</table></div>
+<p>Check with the full state-1 balance (outflow = inflow): \((\lambda_1+\mu_1)\pi_1 = 3(0.4) = 1.2\); \(\lambda_0\pi_0 + \mu_2\pi_2 = 2(0.4) + 2(0.2) = 1.2\) &check;. So the desk is empty 40 % of the time, has 1 customer 40 %, is full 20 %.</p>
+<p><b>Why you care.</b> Every queue in Lecture 2 (M/M/1, M/M/1/N, M/M/m) is a birth&ndash;death process with particular \(\lambda_k, \mu_k\). Example: M/M/1 has \(\lambda_k = \lambda\), \(\mu_k = \mu\) for all \(k\), so the product is \((\lambda/\mu)^k = \rho^k\) and \(\pi_0 = (1 + \rho + \rho^2 + \dots)^{-1} = 1-\rho\), giving \(\pi_k = (1-\rho)\rho^k\): the Appendix A formula. Appendix A prints the queue results but <b>not</b> this general formula, so for a non-standard chain (rates that change with \(k\), like the help desk) you must build it from cut balance.</p>
+<div class="chk">
+  <div class="chk-row">Self-check. A birth&ndash;death chain on \(\{0, 1, 2\}\) has \(\lambda_0 = 3,\ \lambda_1 = 2\) (births: \(0\to1\), \(1\to2\)) and \(\mu_1 = 1,\ \mu_2 = 4\) (deaths: \(1\to0\), \(2\to1\)). Formulas: \(\pi_{k+1} = (\lambda_k/\mu_{k+1})\,\pi_k\) and \(\pi_0+\pi_1+\pi_2 = 1\). Find \(\pi_2\) (fraction or 4 d.p.): <input data-key="q1_bd_start"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</details>
 
 <div class="ex">
 <p><b>Worked example (Machine Eg 9.1 with \(s=4, p=2, f=1, r=2\) per hour):</b><br>
@@ -2381,7 +2441,7 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
 
 <dialog id="srcDlg"><div class="row" style="justify-content:space-between;position:sticky;top:-14px;background:var(--surface);padding:6px 0;z-index:2;border-bottom:1px solid var(--border)"><b id="srcTitle"></b><span><a id="srcOpen" target="_blank">Open PDF</a> <button class="btn" id="srcClose">Close</button></span></div><div id="srcImgs"></div></dialog>
 
-<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l2m_a": "B (RHS vector)", "l2m_b": 42.0, "l2m_c": 1.0, "l3": 6.0, "l3b": -2.0, "l3c": -1.0, "l3d": 515.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n2_start": 2.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "r3_start": 0.2707, "q1": 0.5, "q1b": 1.0, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "eq_l1_a": 54.0, "eq_l1_b": 60.0, "eq_l1_c": 4.0, "eq_l2_a": 5.0, "eq_l2_b": 8.0, "eq_l2_c": 24.0, "eq_l3_a": -3.0, "eq_l3_b": 390.0, "eq_l3_c": 6.0, "eq_l4_a": 20.5, "eq_l4_b": 19.0, "eq_l4_c": 19.0, "eq_n1_a": -24.0, "eq_n1_b": "saddle point", "eq_n1_c": 0.0, "eq_n2_a": 3.0, "eq_n2_b": 4.0, "eq_n2_c": 18.0, "eq_n3_a": "dual feasibility", "eq_n3_b": 2.0, "eq_n3_c": 0.6, "eq_r1_a": 0.594, "eq_r1_b": 0.2231, "eq_r1_c": 4.0, "eq_r2_a": 0.44, "eq_r2_b": 2.5, "eq_r2_c": 0.3333, "eq_r3_a": 0.1205, "eq_r3_b": 0.3374, "eq_r3_c": "augment to pair", "eq_q1_a": -5.0, "eq_q1_b": 1.2, "eq_q1_c": 1.4286, "eq_q2_a": 0.3333, "eq_q2_b": 40.0, "eq_q2_c": 0.4549, "eq_d1_a": 0.5813, "eq_d1_b": 0.2, "eq_d1_c": 0.5526, "eq_d2_a": 36.25, "eq_d2_b": -35.0, "eq_d2_c": 11.25, "eq_d3_a": 0.6, "eq_d3_b": 36.0, "eq_d3_c": "Venture B risk-averse", "eq_d4_a": 0.4, "eq_d4_b": 53.0, "eq_d4_c": 15.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0, "adj_f": 8.0, "adj_g": 140.0, "adj_cut": 5.0, "adj_d1": 38.4, "adj_d2": 2.4, "adj_d3": -4.5, "adj_p1": "-1 (max -sum of a)", "adj_t1": 26.0, "adj_t2": 3610.0, "adj_q1": 0.7222, "adj_q2": "M/M/3, mu = 2 each"}</script>
+<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l2m_a": "B (RHS vector)", "l2m_b": 42.0, "l2m_c": 1.0, "l3": 6.0, "l3b": -2.0, "l3c": -1.0, "l3d": 515.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n2_start": 2.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "r3_start": 0.2707, "q1": 0.5, "q1b": 1.0, "q1_bd_start": 0.2727, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "eq_l1_a": 54.0, "eq_l1_b": 60.0, "eq_l1_c": 4.0, "eq_l2_a": 5.0, "eq_l2_b": 8.0, "eq_l2_c": 24.0, "eq_l3_a": -3.0, "eq_l3_b": 390.0, "eq_l3_c": 6.0, "eq_l4_a": 20.5, "eq_l4_b": 19.0, "eq_l4_c": 19.0, "eq_n1_a": -24.0, "eq_n1_b": "saddle point", "eq_n1_c": 0.0, "eq_n2_a": 3.0, "eq_n2_b": 4.0, "eq_n2_c": 18.0, "eq_n3_a": "dual feasibility", "eq_n3_b": 2.0, "eq_n3_c": 0.6, "eq_r1_a": 0.594, "eq_r1_b": 0.2231, "eq_r1_c": 4.0, "eq_r2_a": 0.44, "eq_r2_b": 2.5, "eq_r2_c": 0.3333, "eq_r3_a": 0.1205, "eq_r3_b": 0.3374, "eq_r3_c": "augment to pair", "eq_q1_a": -5.0, "eq_q1_b": 1.2, "eq_q1_c": 1.4286, "eq_q2_a": 0.3333, "eq_q2_b": 40.0, "eq_q2_c": 0.4549, "eq_d1_a": 0.5813, "eq_d1_b": 0.2, "eq_d1_c": 0.5526, "eq_d2_a": 36.25, "eq_d2_b": -35.0, "eq_d2_c": 11.25, "eq_d3_a": 0.6, "eq_d3_b": 36.0, "eq_d3_c": "Venture B risk-averse", "eq_d4_a": 0.4, "eq_d4_b": 53.0, "eq_d4_c": 15.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0, "adj_f": 8.0, "adj_g": 140.0, "adj_cut": 5.0, "adj_d1": 38.4, "adj_d2": 2.4, "adj_d3": -4.5, "adj_p1": "-1 (max -sum of a)", "adj_t1": 26.0, "adj_t2": 3610.0, "adj_q1": 0.7222, "adj_q2": "M/M/3, mu = 2 each"}</script>
 <script>
 (function () {
   var KEY = 'ee6204-final-primer-v1';
