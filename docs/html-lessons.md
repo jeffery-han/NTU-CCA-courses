@@ -42,7 +42,7 @@ Each rule records a failure a learner reported on a shipped page.
 - Collapse each slide conflict (wording that differs between pages, a label the lecturer overrode) into one short pitfall or exam-tip callout that states the answer to give. Do not narrate page-by-page.
 - Keep process labels out of learner text: `generated`, `historical`, "agent-derived", "checked with sympy", "machine transcript". Keep provenance in the bank's `source_locator` and in the course manifest. Tell the learner only what affects trust, such as "supplementary example" or "the slide only poses this question".
 - Put each worked example inline where it is needed, as its own visually distinct block.  Always state the complete **Question** (what is being asked) before the **Solution**, never jump straight into an unmotivated substitution (e.g. "Change $b_1 \to 10+\Delta$"), and illustrate every symbol introduced in that section's symbol table.
-- Keep every check block self-contained: restate all needed conditions and given values (e.g. the LP, $B_{\text{RHS}}$, $z^*$, $S$, $y^T$) right inside the check block so the learner never has to scroll up to look up a number.
+- Keep every check block self-contained: restate all needed conditions and given values (e.g. the LP, $B_{\text{RHS}}$, $z^*$, $S$, $y^T$) right inside the check block so the learner never has to scroll up to look up a number.  If the check builds on a grid, tableau or matrix, redraw that table in the check block; a parameter list plus "same as the worked example" is not self-contained.  Before handing over, grep every check for "same as", "above", "worked example", "previous" and fix each one.
 
 ## Show every process as tables
 

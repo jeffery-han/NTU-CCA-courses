@@ -658,8 +658,16 @@ At optimality, the basis is \(X_B = [x_1,\ x_2]^T = [6,\ 4]^T\) (\(x_3^* = 0\)) 
 <div class="chk">
   <div class="chk-row">How many basic cells must a non-degenerate balanced \(3\times 4\) transportation tableau contain? <input data-key="l3"> <button class="btn">check</button><span class="fb"></span></div>
   <div class="chk-row">For a nonbasic cell with \(c_{23} = 11\), \(u_2 = 4\), \(v_3 = 9\), compute its reduced cost \(\bar c_{23} = c_{23} - u_2 - v_3\): <input data-key="l3b"> <button class="btn">check</button><span class="fb"></span></div>
-  <div class="chk-row">Same grid and $530 plan as the worked example (\(x_{11}=20,\ x_{13}=10,\ x_{22}=35,\ x_{23}=15\) at costs \(6, 10, 5, 9\); \(u_1=1,\ u_2=0,\ v_1=5,\ v_2=5,\ v_3=9\)), but route (2,1) now costs \(c_{21} = 4\) instead of 7. Its new reduced cost \(\bar c_{21}\): <input data-key="l3c"> <button class="btn">check</button><span class="fb"></span></div>
-  <div class="chk-row">Pivot (2,1) in around its loop of basic cells. The new total cost ($): <input data-key="l3d"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="ex"><p><b>Question (for the next two checks):</b> Supplies \(S = [30, 50]\), demands \(D = [20, 35, 25]\). The current plan is shown below: small number = unit cost \(c_{ij}\), big number = units shipped \(x_{ij}\), dashed = basic, &middot; = empty. Route (2,1) has just become cheaper: \(c_{21} = 4\) (it was 7). Current cost \(= 20(6) + 10(10) + 35(5) + 15(9) = \$530\).</p>
+  <div class="tbl-wrap"><table class="mx">
+  <tr><th></th><th>\(D_1 = 20\)</th><th>\(D_2 = 35\)</th><th>\(D_3 = 25\)</th><th>\(u_i\)</th></tr>
+  <tr><td class="rl">\(S_1 = 30\)</td><td class="tp basic"><span class="cc">6</span>20</td><td class="tp"><span class="cc">8</span>&middot;</td><td class="tp basic"><span class="cc">10</span>10</td><td class="k-s">\(u_1 = 1\)</td></tr>
+  <tr><td class="rl">\(S_2 = 50\)</td><td class="tp k-a"><span class="cc">4</span>&middot;</td><td class="tp basic"><span class="cc">5</span>35</td><td class="tp basic"><span class="cc">9</span>15</td><td class="k-s">\(u_2 = 0\)</td></tr>
+  <tr><td class="rl">\(v_j\)</td><td class="k-s">\(v_1 = 5\)</td><td class="k-s">\(v_2 = 5\)</td><td class="k-s">\(v_3 = 9\)</td><td></td></tr>
+  </table></div>
+  <p>The potentials do not change, because \(u_i, v_j\) come only from basic cells and (2,1) is empty.</p></div>
+  <div class="chk-row">Reduced cost of the empty cell (2,1), \(\bar c_{21} = c_{21} - u_2 - v_1\): <input data-key="l3c"> <button class="btn">check</button><span class="fb"></span></div>
+  <div class="chk-row">\(\bar c_{21} < 0\), so bring (2,1) into the basis: trace its \(+/-\) loop through the basic cells in the table above, set \(\theta = \min\) of the \(-\) cells, and shift. The new total cost ($): <input data-key="l3d"> <button class="btn">check</button><span class="fb"></span></div>
 </div>
 </div>
 
