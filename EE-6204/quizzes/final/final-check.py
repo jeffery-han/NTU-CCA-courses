@@ -106,6 +106,10 @@ for A, wexp, rexp in (([[1, 3, 5], [1 / 3, 1, 2], [1 / 5, 1 / 2, 1]], [0.6479, 0
     Aw_ = matvec(A, w_)
     assert [round(x, 4) for x in w_] == wexp and [round(Aw_[i] / w_[i], 4) for i in range(3)] == rexp
     assert round(lm_, 4) == 3.0037 and round(ci_, 4) == 0.0018 and round(cr_, 4) == 0.0032
+# D1 step 3: local priority, 2x2 Battery matrix a_XY = 1/3 -> [1/4, 3/4]
+a3 = F(1, 3)
+assert [F(1) / (1 + 1 / a3), (1 / a3) / (1 + 1 / a3)] == [F(1, 4), F(3, 4)]  # column 1 normalised
+assert [a3 / (a3 + 1), F(1) / (a3 + 1)] == [F(1, 4), F(3, 4)]                # column 2 = shortcut
 # D4 example helper columns
 D4 = [[-20, 10, 50], [0, 20, 30], [10, 10, 10]]
 assert [0.4 * max(r) + 0.6 * min(r) for r in D4] == [8.0, 12.0, 10.0]

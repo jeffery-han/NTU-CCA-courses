@@ -2084,7 +2084,9 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 <thead><tr><th>Symbol</th><th>Meaning</th><th>Provided?</th></tr></thead>
 <tbody>
 <tr><td>\(A = [a_{ij}]\)</td><td>\(n\times n\) pairwise comparison matrix (\(a_{ii}=1,\ a_{ji}=1/a_{ij}\))</td><td><span class="prov qgiven">Provided in Question</span></td></tr>
-<tr><td>\(w\)</td><td>Priority vector (column-normalized, then row-averaged; \(\sum w_i = 1\))</td><td>Compute by synthesis</td></tr>
+<tr><td>\(w\)</td><td>Priority vector (column-normalized, then row-averaged; \(\sum w_i = 1\)). For the criteria matrix, \(w_j\) is the <b>criterion weight</b>: how much criterion \(j\) matters to the goal (Level 2)</td><td>Compute by synthesis</td></tr>
+<tr><td>\(p_{ij}\)</td><td><b>Local priority</b> of alternative \(i\) under criterion \(j\): its share when judged on criterion \(j\) <em>only</em> (Level 3). Comes from that criterion&rsquo;s own alternative-vs-alternative matrix, never from the criteria matrix. \(\sum_i p_{ij} = 1\) for each \(j\)</td><td>Compute by synthesis (2&times;2: shortcut in &#9314;)</td></tr>
+<tr><td>\(P_i\)</td><td><b>Composite (overall) priority</b> of alternative \(i\): \(P_i = \sum_j w_j\, p_{ij}\)</td><td>Compute last</td></tr>
 <tr><td>\(\lambda_{\max}\)</td><td>Approx. largest eigenvalue: average of \((Aw)_i / w_i\)</td><td>Compute from \(A\) and \(w\)</td></tr>
 <tr><td>\(CI,\ CR\)</td><td>Consistency Index &amp; Consistency Ratio</td><td><span class="prov base">Memorize</span> formulas</td></tr>
 <tr><td>\(RI\)</td><td>Random Index (e.g. \(n=3 \Rightarrow 0.58\), \(n=4 \Rightarrow 0.90\), \(n=5 \Rightarrow 1.12\))</td><td><span class="prov qgiven">Provided in Question</span> (Wks 10 &amp; 13)</td></tr>
@@ -2121,9 +2123,22 @@ Rows and columns are both the criteria; entry \(a_{ij}\) says how many times mor
 <tr class="zrow"><td class="rl">result</td><td colspan="3">\(\lambda_{\max} = 3.0037,\quad CI = \frac{3.0037 - 3}{2} = 0.0018,\quad CR = \frac{0.0018}{0.58} = 0.0032 \le 0.10\) &rArr; <b>acceptable</b></td></tr>
 </table></div>
 <p>Why this works (idea): if every judgment were perfectly consistent, \(a_{ij} = w_i/w_j\) exactly, every normalised column would equal \(w\), and \(Aw = n\,w\), so \(\lambda_{\max} = n\). How far \(\lambda_{\max}\) rises above \(n\) measures the inconsistency.</p>
+<p><b>&#9314; Level 3: local priority of an alternative under one criterion</b></p>
+<p><b>Question:</b> Two laptops \(X\) and \(Y\) are compared on <b>Battery only</b>: \(a_{XY}^{(B)} = 1/3\) (\(X\) is \(1/3\) as good as \(Y\), i.e. \(Y\)&rsquo;s battery is 3&times; better). Find the local priority of \(X\) under Battery, \(p_{X,B}\).</p>
+<p>Rows and columns are now the <b>alternatives</b> \(X, Y\) (not the criteria). Same synthesis as &#9312;: divide by column sums, then average each row.</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th></th><th>\(X\)</th><th>\(Y\)</th><th></th><th>norm \(X\)</th><th>norm \(Y\)</th><th>\(p_{i,B}\) = row avg</th></tr>
+<tr><td class="rl">\(X\)</td><td>1</td><td>1/3</td><td>&rarr;</td><td>1/4</td><td>\(\frac{1/3}{4/3} = 1/4\)</td><td class="k-b"><b>0.25</b></td></tr>
+<tr><td class="rl">\(Y\)</td><td>3</td><td>1</td><td>&rarr;</td><td>3/4</td><td>\(\frac{1}{4/3} = 3/4\)</td><td>0.75</td></tr>
+<tr class="zrow"><td class="rl">col sum</td><td>4</td><td>4/3</td><td></td><td>1</td><td>1</td><td>1</td></tr>
+</table></div>
+<p><span class="prov derived">Derived from &#9312;</span> <b>2&times;2 shortcut.</b> For \(\begin{bmatrix}1&a\\1/a&1\end{bmatrix}\) the column sums are \(1 + 1/a = \frac{a+1}{a}\) and \(a + 1\). Column 1 normalises to \(\left[\frac{1}{(a+1)/a},\ \frac{1/a}{(a+1)/a}\right] = \left[\frac{a}{a+1},\ \frac{1}{a+1}\right]\); column 2 to \(\left[\frac{a}{a+1},\ \frac{1}{a+1}\right]\), the same vector, so the row average changes nothing:
+\[p_{\text{row alt}} = \frac{a}{a+1},\qquad p_{\text{col alt}} = \frac{1}{a+1}.\]
+Check: \(a = 1/3 \Rightarrow \frac{1/3}{4/3} = 0.25\). &#10003;</p>
+<p><b>Two different numbers, both called &ldquo;priority&rdquo;:</b> the Battery <em>criterion weight</em> from &#9312; is \(w_B = 0.2299\) (how much Battery matters). The <em>local priority</em> \(p_{X,B} = 0.25\) is how well \(X\) does on Battery. They meet only in the composite: \(P_X = \dots + w_B\, p_{X,B} + \dots = \dots + 0.2299(0.25) + \dots\)</p>
 </div>
 
-<div class="pit"><b>Pitfalls:</b> (1) For any \(2\times 2\) reciprocal matrix \[\begin{bmatrix}1&a\\1/a&1\end{bmatrix}\], both normalized columns are identical: \(w = [\frac{a}{a+1},\ \frac{1}{a+1}]^T\) and \(CI = 0\) automatically! (2) Watch row vs column orientation in the Level 3 matrix: <b>rows = alternatives</b>, <b>columns = criteria</b>, so multiplying by the criteria column vector \(w\) yields one score per alternative!</div>
+<div class="pit"><b>Pitfalls:</b> (1) For any \(2\times 2\) reciprocal matrix \[\begin{bmatrix}1&a\\1/a&1\end{bmatrix}\], both normalized columns are identical: \(w = [\frac{a}{a+1},\ \frac{1}{a+1}]^T\) and \(CI = 0\) automatically! (2) Watch row vs column orientation in the Level 3 matrix: <b>rows = alternatives</b>, <b>columns = criteria</b>, so multiplying by the criteria column vector \(w\) yields one score per alternative! (3) &ldquo;Local priority of alternative \(i\) under criterion \(j\)&rdquo; asks for \(p_{ij}\) from the alternatives&rsquo; matrix, <b>not</b> the criterion weight \(w_j\). Answering \(w_j\) is the classic slip.</div>
 
 <div class="refs"><b>References:</b> <a class="cite" href="../../resources/part-3/decision-analysis-ahp.pdf#page=11" data-pages="decision-analysis-ahp:11,12,13,14,15,16,17,18,19,20,21,22,23,24">AHP Slides pp. 11&ndash;24 (hierarchy, pairwise matrix, synthesis)</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-ahp.pdf#page=25" data-pages="decision-analysis-ahp:25,26,27,28,29,30,31">AHP Slides pp. 25&ndash;31 (consistency ratio &amp; \(RI\) table)</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-ahp.pdf#page=32" data-pages="decision-analysis-ahp:32,33,34,35,36,37,38,39">AHP Slides pp. 32&ndash;39 (Level 3 &amp; composite priority)</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-summary.pdf#page=1" data-pages="decision-analysis-summary:1,2,3,4">Summary pp. 1&ndash;4</a> &middot; <a class="cite" href="../../resources/part-3/three-questions-solutions.pdf#page=9" data-pages="three-questions-solutions:9,10,11,12,13">Q2 Solution pp. 9&ndash;13</a></div>
 
