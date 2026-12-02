@@ -1538,32 +1538,64 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 <h3>R3. Inventory DTMC &amp; 2-Step State Augmentation <span class="badge focus">Exam focus &middot; Quiz 2 gap</span> <span class="badge low">Low priority: augmentation only</span> <span class="tag">inventory 4 of 5 &middot; augmentation 0 of 5</span></h3>
 
 <h4>1. The big picture</h4>
-<p>Dr. Patricia Wong&rsquo;s favorite Q3 setup is an <b>\((s, S)\) inventory shop</b> (cars, PCs, TVs) facing random weekly Poisson demand \(D_n \sim \mathrm{Poisson}(\lambda)\). Two classic traps cost students almost the entire question: (1) computing the <b>empty-shelf transition \(p_{i0}\)</b> as \(P(D = i)\) instead of the tail \(P(D \ge i)\), and (2) forgetting to <b>augment the state space</b> to a pair \((B_{k-1}, B_k)\) when an order takes <em>1 full week</em> to arrive (like AY2018-19 Q3)!</p>
+<p>Q3 of the final is a shop that sells items with random weekly demand and restocks by a fixed rule; 4 of the 5 official papers set it (pianos, bread, watches, bulbs). You turn the story into a transition probability matrix (TPM), then use it. Two traps cost the most marks: (1) the &ldquo;shelf ends empty&rdquo; entry needs <b>&ldquo;demand at least the stock&rdquo;</b>, not &ldquo;demand exactly the stock&rdquo;; (2) <span class="badge low">Low priority</span> if a delivery takes a full week, this week&rsquo;s stock alone is no longer enough to predict next week (Section 2, step 1).</p>
 
-<h4>2. The two rules that prevent every inventory DTMC mistake</h4>
-<div class="formula is-base">
-<div class="fhead"><span>\((s, S)\) Inventory Transition Law &amp; Tail Rule</span><span class="prov base">Memorize &middot; Base</span></div>
-\[\begin{aligned}
-\text{Stock at start of week } n+1:\quad &I_{\text{start}} = \begin{cases} S & \text{if } X_n \le s \text{ (restock triggered)}, \\ X_n & \text{if } X_n \gt s \text{ (no order)}. \end{cases} \\
-\text{End-of-week transition } (X_{n+1} = \max(0,\ I_{\text{start}} - D)):\quad &p_{ij} = \begin{cases} P(D = I_{\text{start}} - j) & \text{if } 1 \le j \le I_{\text{start}}, \\ \mathbf{P(D \ge I_{\text{start}}) = 1 - \sum_{k=0}^{I_{\text{start}}-1} P(D=k)} & \text{if } j = 0, \\ 0 & \text{if } j \gt I_{\text{start}}. \end{cases}
-\end{aligned}\]
+<details class="start" open><summary>Start here: the question this card answers, and what every letter means</summary>
+<p><b>The question</b> (lecturer&rsquo;s sample, <a class="cite" href="../../resources/part-2/two-questions-random-process-queue.pdf#page=1" data-pages="two-questions-random-process-queue:1,2">Sample Q1, pp. 1&ndash;2</a>; my summary of the wording):</p>
+<div class="ex">
+<p>A computer shop sells one PC model. Demand in week 1, week 2, &hellip; is \(D_1, D_2, \dots\): independent, each Poisson with \(\lambda = 1\). \(X_0\) (between \(0\) and \(3\)) is the number of PCs on hand at the start; \(X_t\) is the number on hand at the end of week \(t\). On Saturday night the shop places an order that arrives before the shop opens on Monday. Policy: if <b>0</b> PCs are left at the end of the week, order enough to have <b>3</b>; otherwise order nothing.<br>
+(a) Give a state space for \(X_t\) and the relationship between \(X_t\) and \(X_{t+1}\). (b) Derive the TPM. (c) Find the steady-state probabilities.</p>
 </div>
+<p><b>The letters.</b> On this page, \(s\) is the stock level that triggers an order and \(S\) is the level the shop refills to. The sample sheet itself writes &ldquo;\(S = 0\) &hellip; orders \(s = 3\)&rdquo;, the other way round. Read the sentence, not the letters: &ldquo;order when stock is 0, fill up to 3&rdquo;.</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Symbol</th><th>Meaning</th><th>In the PC shop</th></tr>
+<tr><td>\(n\)</td><td>week number</td><td>\(0, 1, 2, \dots\)</td></tr>
+<tr><td>\(X_n\)</td><td>units on the shelf at the <b>end</b> of week \(n\) (Saturday night, after that week&rsquo;s sales). This is the state.</td><td>\(\{0, 1, 2, 3\}\)</td></tr>
+<tr><td>\(s\)</td><td>reorder point: order if \(X_n \le s\)</td><td>\(0\)</td></tr>
+<tr><td>\(S\)</td><td>order-up-to level: after an order the shelf holds \(S\)</td><td>\(3\)</td></tr>
+<tr><td>\(I_{\text{start}}\)</td><td>units on the shelf on <b>Monday morning</b> of week \(n+1\), after any delivery</td><td>\(3\) if \(X_n = 0\); else \(X_n\)</td></tr>
+<tr><td>\(D\)</td><td>units customers want during week \(n+1\); \(D \sim \mathrm{Poisson}(\lambda)\), \(P(D=k) = e^{-\lambda}\lambda^k/k!\)</td><td>\(\lambda = 1\)</td></tr>
+<tr><td>\(i,\ j\)</td><td>row = state now (\(X_n = i\)); column = state next Saturday (\(X_{n+1} = j\))</td><td>each \(0\) to \(3\)</td></tr>
+<tr><td>\(p_{ij}\)</td><td>\(P(X_{n+1} = j \mid X_n = i)\): the entry in row \(i\), column \(j\) of the TPM</td><td>16 entries</td></tr>
+</table></div>
+<p><b>One week as a timeline.</b> Every TPM row is this table run once.</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>When</th><th>What happens</th><th>PC shop, starting from \(X_n = 0\)</th></tr>
+<tr><td>Saturday night, end of week \(n\)</td><td>count the shelf: \(X_n = i\); order if \(i \le s\)</td><td>\(0 \le 0\): order</td></tr>
+<tr><td>Monday morning, week \(n+1\)</td><td>delivery is in: shelf holds \(I_{\text{start}}\)</td><td>\(I_{\text{start}} = 3\)</td></tr>
+<tr><td>During week \(n+1\)</td><td>\(D\) customers come; the shop sells \(\min(D, I_{\text{start}})\); extra customers leave (lost sales)</td><td>say \(D = 2\): sells 2</td></tr>
+<tr><td>Saturday night, end of week \(n+1\)</td><td>\(X_{n+1} = j\) = what is left</td><td>\(j = 3 - 2 = 1\)</td></tr>
+</table></div>
+<div class="formula is-base">
+<div class="fhead"><span>Stock update (the timeline in one line; answers part (a))</span><span class="prov base">Base</span></div>
+\[X_{n+1} = \max\bigl(0,\ I_{\text{start}} - D\bigr), \qquad I_{\text{start}} = \begin{cases} S & \text{if } X_n \le s \\ X_n & \text{if } X_n \gt s \end{cases}\]
+</div>
+<p><b>Derive \(p_{ij}\) from it</b> (derived from the stock update). Fix the row \(i\), which fixes \(I_{\text{start}}\). Then for each column \(j\) ask: which demands \(D\) leave exactly \(j\) units?</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Column \(j\)</th><th>Demands that give it</th><th>\(p_{ij}\)</th><th>Why</th></tr>
+<tr><td>\(1 \le j \le I_{\text{start}}\)</td><td>exactly \(D = I_{\text{start}} - j\)</td><td>\(P(D = I_{\text{start}} - j)\)</td><td>\(I_{\text{start}} - D = j\) has one solution</td></tr>
+<tr><td class="k-s">\(j = 0\)</td><td class="k-s">every \(D \ge I_{\text{start}}\)</td><td class="k-s">\(P(D \ge I_{\text{start}}) = 1 - \sum_{k=0}^{I_{\text{start}}-1} P(D = k)\)</td><td class="k-s">the \(\max(0, \cdot)\) sends all of these to 0</td></tr>
+<tr><td>\(j \gt I_{\text{start}}\)</td><td>none</td><td>\(0\)</td><td>no delivery mid-week, so stock only falls</td></tr>
+</table></div>
+<p><b>Part (b) for the PC shop.</b> \(\lambda = 1\): \(P(D=0) = P(D=1) = e^{-1} \approx 0.3679\), \(P(D=2) = e^{-1}/2 \approx 0.1839\), \(P(D \ge 1) = 1 - e^{-1} \approx 0.6321\), \(P(D \ge 2) = 1 - 2e^{-1} \approx 0.2642\), \(P(D \ge 3) = 1 - 2.5e^{-1} \approx 0.0803\).</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>From \(X_n = i\)</th><th>\(I_{\text{start}}\)</th><th>to 0</th><th>to 1</th><th>to 2</th><th>to 3</th><th>sum</th></tr>
+<tr><td class="rl">0</td><td>3 (order)</td><td class="k-s">\(P(D \ge 3) = 0.0803\)</td><td>\(P(D=2) = 0.1839\)</td><td>\(P(D=1) = 0.3679\)</td><td>\(P(D=0) = 0.3679\)</td><td>1</td></tr>
+<tr><td class="rl">1</td><td>1</td><td class="k-s">\(P(D \ge 1) = 0.6321\)</td><td>\(P(D=0) = 0.3679\)</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td class="rl">2</td><td>2</td><td class="k-s">\(P(D \ge 2) = 0.2642\)</td><td>\(P(D=1) = 0.3679\)</td><td>\(P(D=0) = 0.3679\)</td><td>0</td><td>1</td></tr>
+<tr><td class="rl">3</td><td>3</td><td class="k-s">\(P(D \ge 3) = 0.0803\)</td><td>\(P(D=2) = 0.1839\)</td><td>\(P(D=1) = 0.3679\)</td><td>\(P(D=0) = 0.3679\)</td><td>1</td></tr>
+</table></div>
+<p>Rows 0 and 3 are the same because both open Monday with 3 units. Part (c) is then \(Y = YP\), \(\sum y_j = 1\), as in R2.</p>
+<div class="chk">
+  <div class="chk-row">Self-check: same PC shop (states \(0\)&ndash;\(3\); order up to \(3\) only when \(0\) are left; orders arrive by Monday; lost sales), but demand is \(D \sim \mathrm{Poisson}(2)\). Find \(p_{01} = P(X_{n+1} = 1 \mid X_n = 0)\) (4 d.p.): <input data-key="r3_start"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+</details>
+
+<h4>2. Two checks before you trust the TPM</h4>
 <ol class="steps">
-  <li><b>Check the Markov property first:</b> <span class="badge low">Low priority: lag case</span> If restocking is <em>instant</em> (arrives before next week starts), \(X_n = \text{stock at end of week } n\) is a DTMC. If an order placed at end of week \(k-1\) arrives only at the start of week \(k+1\) (1-week delivery lag!), then knowing only \(B_k = 0\) does <b>not</b> tell you whether a delivery is already on the way (which depends on \(B_{k-1}\))! So \(\{B_k\}\) is <b>NOT</b> a Markov chain; define the 2-week state \(X_k = (B_{k-1}, B_k)\) instead!</li>
+  <li><b>Check the Markov property first:</b> <span class="badge low">Low priority: lag case</span> If the order arrives by Monday (as in the PC shop), next Saturday&rsquo;s stock depends only on this Saturday&rsquo;s stock \(X_n\), so \(\{X_n\}\) is a DTMC. Now suppose an order placed on Saturday of week \(n-1\) arrives only on Monday of week \(n+1\) (a 1-week delivery lag). Seeing \(X_n = 0\) no longer tells you what Monday holds: if \(X_{n-1}\) was also \(0\), an order is already on its way and arrives Monday; if not, nothing arrives. So \(\{X_n\}\) alone is <b>not</b> Markov; use the pair of the last two weeks&rsquo; stocks, \((X_{n-1}, X_n)\), as the state.</li>
   <li><b>Always verify every row sums to \(1\):</b> Because \(p_{i0} = P(D \ge I_{\text{start}})\), the row sum is automatically \(P(D=0)+\dots+P(D=I_{\text{start}}-1)+P(D \ge I_{\text{start}}) = 1\). If a row doesn&rsquo;t sum to \(1\), you almost certainly wrote \(P(D=I_{\text{start}})\) instead of \(P(D \ge I_{\text{start}})\) in column \(0\)!</li>
 </ol>
-
-<div class="ex">
-<p><b>Worked example (instant restock):</b> Max stock \(S = 2\), reorder threshold \(s = 0\) (restock to \(2\) whenever end-of-week stock hits \(0\)), weekly demand \(D \sim \mathrm{Poisson}(0.5)\): \(P(D=0) = e^{-0.5} \approx 0.6065\), \(P(D=1) = 0.5e^{-0.5} \approx 0.3033\), \(P(D \ge 2) = 1 - 1.5e^{-0.5} \approx 0.0902\).</p>
-<p>Build the TPM one row at a time. First fix the starting stock \(I_{\text{start}}\), then ask &ldquo;what demand takes me from \(I_{\text{start}}\) to \(j\)?&rdquo;</p>
-<div class="tbl-wrap"><table class="mx">
-<tr><th>From \(X_n\)</th><th>\(I_{\text{start}}\)</th><th>to 0</th><th>to 1</th><th>to 2</th><th>sum</th></tr>
-<tr><td class="rl">0</td><td>2 (restock)</td><td class="k-s">\(P(D \ge 2) = 0.0902\)</td><td>\(P(D = 1) = 0.3033\)</td><td>\(P(D = 0) = 0.6065\)</td><td>1</td></tr>
-<tr><td class="rl">1</td><td>1</td><td class="k-s">\(P(D \ge 1) = 0.3935\)</td><td>\(P(D = 0) = 0.6065\)</td><td>0</td><td>1</td></tr>
-<tr><td class="rl">2</td><td>2</td><td class="k-s">\(P(D \ge 2) = 0.0902\)</td><td>\(P(D = 1) = 0.3033\)</td><td>\(P(D = 0) = 0.6065\)</td><td>1</td></tr>
-</table></div>
-<p>The highlighted column 0 always holds a tail \(P(D \ge I_{\text{start}})\): every demand that empties the shelf ends there. Rows 0 and 2 are identical because both start the week with 2 units.</p>
-</div>
 
 <div class="pit"><b>Pitfall (carried over from Quiz 2 Mock Q2):</b> When demand exceeds available stock, unsold stock floors at \(0\) (lost sales) &mdash; so <b>all</b> demands \(D \ge I_{\text{start}}\) funnel into state \(j = 0\)! Also read carefully whether restocking happens when \(X_n = 0\) only (\(s=0\)) or when \(X_n \le 1\) (\(s=1\)).</div>
 
@@ -1582,7 +1614,7 @@ L(X,\lambda,\mu) &= f(X) + \sum_{i=1}^m \lambda_i h_i(X) + \sum_{j=1}^p \mu_j g_
 <div class="chk" style="border-top:none;margin-top:4px;padding-top:4px">
   <div class="chk-row"><b>(a)</b> Compute transition probability \(p_{10} = P(X_{n+1} = 0 \mid X_n = 1)\) (4 d.p. &mdash; watch \(s = 1\)!): <input data-key="eq_r3_a"> <button class="btn">check</button><span class="fb"></span></div>
   <div class="chk-row"><b>(b)</b> Compute transition probability \(p_{20} = P(X_{n+1} = 0 \mid X_n = 2)\) (4 d.p.): <input data-key="eq_r3_b"> <button class="btn">check</button><span class="fb"></span></div>
-  <div class="chk-row"><b>(c)</b> <span class="badge low">Low priority</span> If supplier delivery instead takes <b>\(1\) full week</b> (an order placed at end of week \(n\) arrives at start of week \(n+2\)), how must the process be modelled?
+  <div class="chk-row"><b>(c)</b> <span class="badge low">Low priority</span> If supplier delivery instead takes <b>\(1\) full week</b> (an order placed at end of week \(n\) arrives at start of week \(n+2\)), how must the process be modelled? (\(B_n\) = cameras on hand at the end of week \(n\), the same count as \(X_n\).)
     <select data-key="eq_r3_c">
       <option value="">&mdash; choose &mdash;</option>
       <option value="Bn alone is DTMC">B_n alone is still a 4-state DTMC</option>
@@ -2349,7 +2381,7 @@ Risk premium: \(RP(L) = 6250 - 5625 = \mathbf{+\$625 \gt 0} \implies\) <b>risk-a
 
 <dialog id="srcDlg"><div class="row" style="justify-content:space-between;position:sticky;top:-14px;background:var(--surface);padding:6px 0;z-index:2;border-bottom:1px solid var(--border)"><b id="srcTitle"></b><span><a id="srcOpen" target="_blank">Open PDF</a> <button class="btn" id="srcClose">Close</button></span></div><div id="srcImgs"></div></dialog>
 
-<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l2m_a": "B (RHS vector)", "l2m_b": 42.0, "l2m_c": 1.0, "l3": 6.0, "l3b": -2.0, "l3c": -1.0, "l3d": 515.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n2_start": 2.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "q1": 0.5, "q1b": 1.0, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "eq_l1_a": 54.0, "eq_l1_b": 60.0, "eq_l1_c": 4.0, "eq_l2_a": 5.0, "eq_l2_b": 8.0, "eq_l2_c": 24.0, "eq_l3_a": -3.0, "eq_l3_b": 390.0, "eq_l3_c": 6.0, "eq_l4_a": 20.5, "eq_l4_b": 19.0, "eq_l4_c": 19.0, "eq_n1_a": -24.0, "eq_n1_b": "saddle point", "eq_n1_c": 0.0, "eq_n2_a": 3.0, "eq_n2_b": 4.0, "eq_n2_c": 18.0, "eq_n3_a": "dual feasibility", "eq_n3_b": 2.0, "eq_n3_c": 0.6, "eq_r1_a": 0.594, "eq_r1_b": 0.2231, "eq_r1_c": 4.0, "eq_r2_a": 0.44, "eq_r2_b": 2.5, "eq_r2_c": 0.3333, "eq_r3_a": 0.1205, "eq_r3_b": 0.3374, "eq_r3_c": "augment to pair", "eq_q1_a": -5.0, "eq_q1_b": 1.2, "eq_q1_c": 1.4286, "eq_q2_a": 0.3333, "eq_q2_b": 40.0, "eq_q2_c": 0.4549, "eq_d1_a": 0.5813, "eq_d1_b": 0.2, "eq_d1_c": 0.5526, "eq_d2_a": 36.25, "eq_d2_b": -35.0, "eq_d2_c": 11.25, "eq_d3_a": 0.6, "eq_d3_b": 36.0, "eq_d3_c": "Venture B risk-averse", "eq_d4_a": 0.4, "eq_d4_b": 53.0, "eq_d4_c": 15.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0, "adj_f": 8.0, "adj_g": 140.0, "adj_cut": 5.0, "adj_d1": 38.4, "adj_d2": 2.4, "adj_d3": -4.5, "adj_p1": "-1 (max -sum of a)", "adj_t1": 26.0, "adj_t2": 3610.0, "adj_q1": 0.7222, "adj_q2": "M/M/3, mu = 2 each"}</script>
+<script type="application/json" id="keys">{"l1": "alternative optima", "l2": 15.0, "l2b": 38.0, "l2m_a": "B (RHS vector)", "l2m_b": 42.0, "l2m_c": 1.0, "l3": 6.0, "l3b": -2.0, "l3c": -1.0, "l3d": 515.0, "l4": "prune by bound", "n1": 8.0, "n1b": "strict local max", "n2": -10.0, "n2_start": 2.0, "n3": -1.5, "r1": 0.3679, "r2": 0.5, "r2b": 2.0, "r3": 0.2642, "r3_start": 0.2707, "q1": 0.5, "q1b": 1.0, "q2": 0.3679, "q2b": 1.5, "d1": 0.0667, "d2": 25.0, "d3": 100.0, "d4": 82.0, "eq_l1_a": 54.0, "eq_l1_b": 60.0, "eq_l1_c": 4.0, "eq_l2_a": 5.0, "eq_l2_b": 8.0, "eq_l2_c": 24.0, "eq_l3_a": -3.0, "eq_l3_b": 390.0, "eq_l3_c": 6.0, "eq_l4_a": 20.5, "eq_l4_b": 19.0, "eq_l4_c": 19.0, "eq_n1_a": -24.0, "eq_n1_b": "saddle point", "eq_n1_c": 0.0, "eq_n2_a": 3.0, "eq_n2_b": 4.0, "eq_n2_c": 18.0, "eq_n3_a": "dual feasibility", "eq_n3_b": 2.0, "eq_n3_c": 0.6, "eq_r1_a": 0.594, "eq_r1_b": 0.2231, "eq_r1_c": 4.0, "eq_r2_a": 0.44, "eq_r2_b": 2.5, "eq_r2_c": 0.3333, "eq_r3_a": 0.1205, "eq_r3_b": 0.3374, "eq_r3_c": "augment to pair", "eq_q1_a": -5.0, "eq_q1_b": 1.2, "eq_q1_c": 1.4286, "eq_q2_a": 0.3333, "eq_q2_b": 40.0, "eq_q2_c": 0.4549, "eq_d1_a": 0.5813, "eq_d1_b": 0.2, "eq_d1_c": 0.5526, "eq_d2_a": 36.25, "eq_d2_b": -35.0, "eq_d2_c": 11.25, "eq_d3_a": 0.6, "eq_d3_b": 36.0, "eq_d3_c": "Venture B risk-averse", "eq_d4_a": 0.4, "eq_d4_b": 53.0, "eq_d4_c": 15.0, "ex1_z": 96.0, "ex1_y1": 3.3333, "ex1_dmax": 24.0, "ex1_rc3": -1.0, "ex2_x1": 4.0, "ex2_lam": -5.0, "ex2_f": 480.0, "ex2_df": 10.0, "ex3_t0a": 1.3333, "ex3_y1a": 0.6, "ex3_profa": 7000.0, "ex3_y1b": 0.6667, "ex4_w1": 0.25, "ex4_pd1": 0.2207, "ex4_w2": 0.3125, "ex4_pi3": 0.0993, "ex5_cr": 0.0158, "ex5_comp1": 0.5496, "ex5_ev": 3.3, "ex5_evsi": 2.2, "ex5_reg": 10.0, "adj_f": 8.0, "adj_g": 140.0, "adj_cut": 5.0, "adj_d1": 38.4, "adj_d2": 2.4, "adj_d3": -4.5, "adj_p1": "-1 (max -sum of a)", "adj_t1": 26.0, "adj_t2": 3610.0, "adj_q1": 0.7222, "adj_q2": "M/M/3, mu = 2 each"}</script>
 <script>
 (function () {
   var KEY = 'ee6204-final-primer-v1';

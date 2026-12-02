@@ -93,8 +93,9 @@ assert 2 * (3 - 2) + (-2) == 0 and 2 * (0 - 3) + (-2) - (-8) == 0
 assert abs(0.7 * 0.7 + 0.3 * 0.2 - 0.55) < 1e-12 and abs(0.3 * F(2, 5) - 0.2 * F(3, 5)) < 1e-12
 # R3 tables
 pz = lambda lam, k: math.exp(-lam) * lam ** k / math.factorial(k)
-assert [round(pz(0.5, k), 4) for k in (0, 1)] == [0.6065, 0.3033]
-assert round(1 - pz(0.5, 0) - pz(0.5, 1), 4) == 0.0902 and round(1 - pz(0.5, 0), 4) == 0.3935
+# PC shop (lecturer sample Q1): lambda=1, order up to 3 when 0 left
+assert [round(pz(1, k), 4) for k in (0, 1, 2)] == [0.3679, 0.3679, 0.1839]
+assert [round(1 - sum(pz(1, k) for k in range(m)), 4) for m in (1, 2, 3)] == [0.6321, 0.2642, 0.0803]
 assert [round(pz(1.2, k), 4) for k in (0, 1, 2)] == [0.3012, 0.3614, 0.2169]
 assert round(1 - sum(pz(1.2, k) for k in range(3)), 4) == 0.1205
 assert round(1 - sum(pz(1.2, k) for k in range(2)), 4) == 0.3374
@@ -197,6 +198,7 @@ P["r1"] = r4(poisson_pmf(2 * 0.5, 1))                                # 0.3679
 P["r2"] = r4(y_r2[1])                                                # 0.5
 P["r2b"] = r4(F(1, 1 - F(1, 2)))                                     # 2.0
 P["r3"] = r4(1 - poisson_pmf(1, 0) - poisson_pmf(1, 1))              # 0.2642
+P["r3_start"] = r4(poisson_pmf(2, 2))                                # 0.2707: I_start=3, j=1 -> D=2
 P["q1"] = r4(pi1_q1)                                                 # 0.5
 P["q1b"] = r4(R_q1)                                                  # 1.0
 P["q2"] = r4(math.exp(-(5 - 3) * 0.5))                               # 0.3679
