@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE6204 Final &mdash; Gap Drill: Topics Not in the 2025-26 S2 Paper</title>
+<meta name="description" content="Ten exam-style questions with fresh numbers on EE6204 final topics that the 2025-26 S2 paper did not test, with formulas, checks and table solutions.">
+<link rel="stylesheet" href="quiz-assets/katex/katex.min.css">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9; --surface: #fff; --surface-2: #eef1f5; --text: #14181f; --muted: #5b6472; --border: #d8dee7;
+  --accent: #1f6feb; --accent-soft: #e5efff; --success: #17794b; --success-soft: #e2f5ec;
+  --warning: #9a6200; --warning-soft: #fdf1dc; --danger: #b32130; --danger-soft: #fdeaec;
+  --teal: #0b7285; --teal-soft: #e3fafc; --purple: #6741d9; --purple-soft: #f3f0ff;
+  --radius: 14px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1117; --surface: #161b23; --surface-2: #1d232d; --text: #e7ecf3; --muted: #99a3b3; --border: #2a323e;
+  --accent: #6ea8ff; --accent-soft: #17233a; --success: #56d39b; --success-soft: #10281f;
+  --warning: #e5b567; --warning-soft: #2b2113; --danger: #ff8189; --danger-soft: #2e1519;
+  --teal: #66d9e8; --teal-soft: #0f2930; --purple: #b197fc; --purple-soft: #23193d; } }
+:root[data-theme="dark"] {
+  --bg: #0e1117; --surface: #161b23; --surface-2: #1d232d; --text: #e7ecf3; --muted: #99a3b3; --border: #2a323e;
+  --accent: #6ea8ff; --accent-soft: #17233a; --success: #56d39b; --success-soft: #10281f;
+  --warning: #e5b567; --warning-soft: #2b2113; --danger: #ff8189; --danger-soft: #2e1519;
+  --teal: #66d9e8; --teal-soft: #0f2930; --purple: #b197fc; --purple-soft: #23193d; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.app { display: grid; grid-template-columns: 270px minmax(0, 1fr); }
+nav.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 18px 14px; border-right: 1px solid var(--border); background: var(--surface); font-size: .88rem; }
+nav.toc b { display: block; margin-bottom: 8px; }
+nav.toc a { display: flex; justify-content: space-between; gap: 6px; padding: 4px 6px; border-radius: 7px; text-decoration: none; color: var(--text); }
+nav.toc a:hover { background: var(--surface-2); }
+nav.toc .sc { color: var(--muted); font-family: var(--mono); font-size: .78rem; white-space: nowrap; }
+nav.toc .sc.ok { color: var(--success); font-weight: 700; }
+nav.toc .tools { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+main { min-width: 0; max-width: 940px; padding: 24px 22px 120px; }
+h1 { font-size: 1.65rem; margin: 0 0 .4rem; }
+h2 { font-size: 1.28rem; margin: 2.5rem 0 .5rem; padding-top: .75rem; border-top: 2px solid var(--border); }
+h3 { font-size: 1.08rem; margin: 0 0 .6rem; }
+h4 { font-size: .92rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 1.1rem 0 .35rem; }
+p { margin: .5rem 0; }
+.sub { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin: 16px 0; }
+.card.done { border-color: var(--success); }
+.card.part-q { border: 1.5px solid var(--teal); background: var(--surface); margin: -6px 0 22px; box-shadow: 0 2px 10px rgba(11,114,133,.07); }
+.card.part-q.done { border-color: var(--success); }
+.part-q-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--teal-soft); margin: -18px -20px 12px; padding: 9px 18px; border-radius: 12px 12px 0 0; border-bottom: 1px solid var(--border); }
+.part-q-banner b { color: var(--teal); font-size: .93rem; }
+.exam-how { background: var(--surface-2); border-left: 3px solid var(--teal); border-radius: 7px; padding: 7px 12px; margin: 0 0 10px; font-size: .92rem; }
+.card.exam-q { border: 2px solid var(--purple); background: var(--surface); box-shadow: 0 2px 14px rgba(103,65,217,.08); }
+.card.exam-q.done { border-color: var(--success); }
+.exam-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--purple-soft); margin: -18px -20px 14px; padding: 11px 18px; border-radius: 12px 12px 0 0; border-bottom: 1px solid var(--border); }
+.exam-banner b { color: var(--purple); font-size: .95rem; }
+.notice { background: var(--warning-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px; margin: 14px 0; }
+.notice.info { background: var(--accent-soft); }
+.tag { float: right; color: var(--muted); font-size: .8rem; font-weight: 600; margin-left: 8px; }
+.badge { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: .76rem; font-weight: 700; vertical-align: middle; }
+.badge.focus { background: var(--danger-soft); color: var(--danger); }
+.badge.ref { background: var(--surface-2); color: var(--muted); }
+.badge.part { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal); }
+.badge.exam { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple); }
+.badge.low { background: var(--warning-soft); color: var(--warning); border: 1px dashed var(--warning); }
+/* Formula provision badges */
+.prov { display: inline-block; font-size: .71rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-radius: 999px; padding: 1px 9px; vertical-align: middle; text-decoration: none !important; line-height: 1.5; }
+.prov.appx { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); cursor: zoom-in; }
+.prov.qgiven { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal); }
+.prov.base { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+.prov.derived { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning); }
+.formula { background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+.formula.is-appx { background: var(--success-soft); border-left-color: var(--success); }
+.formula.is-base { background: var(--surface-2); border-left-color: var(--danger); }
+.formula.is-derived { background: var(--surface-2); border-left-color: var(--warning); }
+.fhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; font-size: .86rem; font-weight: 700; }
+.fig { margin: 12px 0; padding: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+.fig svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.fig .cap { font-size: .86rem; color: var(--muted); margin-top: 6px; text-align: left; }
+.tbl-wrap { overflow-x: auto; margin: 10px 0; }
+table.mx { border-collapse: collapse; margin: 6px auto; font-size: .95rem; }
+table.mx th, table.mx td { padding: 5px 11px; text-align: center; border: 1px solid var(--border); }
+table.mx th { background: var(--surface-2); color: var(--muted); font-weight: 600; }
+table.mx td.rl { background: var(--surface-2); font-weight: 600; text-align: left; white-space: nowrap; }
+table.mx tr.lab td { border: none; font-size: .8rem; font-weight: 700; padding: 1px 6px 7px; }
+table.mx tr.zrow td { border-top: 2px solid var(--text); }
+.k-a { background: var(--accent-soft); } .k-a-t { color: var(--accent); }
+.k-s { background: var(--warning-soft); } .k-s-t { color: var(--warning); }
+.k-b { background: var(--success-soft); } .k-b-t { color: var(--success); }
+.k-c { background: var(--danger-soft); } .k-c-t { color: var(--danger); }
+table.mx td.basic { outline: 2px dashed var(--text); outline-offset: -3px; }
+table.mx .cc { display: block; font-size: .72rem; color: var(--muted); text-align: right; line-height: 1; margin: -2px -6px 1px 0; }
+table.mx td.tp { min-width: 3.4em; }
+.mapstep { font-weight: 700; margin: 14px 0 4px; }
+table.sym { width: 100%; border-collapse: collapse; font-size: .91rem; }
+table.sym th, table.sym td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.sym th { background: var(--surface-2); font-weight: 600; color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .03em; }
+.steps { margin: 8px 0 10px; padding-left: 1.35rem; }
+.steps li { margin: .45rem 0; }
+.why { background: var(--success-soft); border-left: 3px solid var(--success); border-radius: 8px; padding: 9px 13px; margin: 10px 0; font-size: .95rem; }
+.ex { background: var(--surface-2); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: .95rem; }
+.ex p:first-child { margin-top: 0; } .ex p:last-child { margin-bottom: 0; }
+.pit { background: var(--warning-soft); border-left: 3px solid var(--warning); border-radius: 8px; padding: 9px 13px; margin: 10px 0; font-size: .95rem; }
+.refs { margin: 10px 0 4px; padding-top: 8px; border-top: 1px solid var(--border); font-size: .87rem; color: var(--muted); }
+.chk { border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 12px; }
+.chk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 7px 0; }
+.chk input, .chk select, .btn { font: inherit; font-size: .91rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; }
+.chk input { font-family: var(--mono); width: 9.5em; }
+.btn { cursor: pointer; } .btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; text-decoration: none; padding: 8px 16px; }
+.fb { font-weight: 600; font-size: .9rem; }
+.start { background: var(--accent-soft); border-radius: 12px; padding: 10px 16px; margin: 10px 0; }
+.start > summary { font-weight: 700; color: var(--accent); cursor: pointer; }
+details.sol { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+details.sol > summary { cursor: pointer; padding: 8px 13px; font-weight: 600; font-size: .92rem; }
+details.sol .sol-body { padding: 4px 14px 12px; border-top: 1px solid var(--border); font-size: .93rem; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+a.cite { font-size: .86rem; text-decoration: underline dotted; text-underline-offset: 2px; cursor: zoom-in; }
+dialog { max-width: min(900px, 94vw); max-height: 92vh; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 14px; }
+dialog img { width: 100%; display: block; margin: 8px 0; border: 1px solid var(--border); background: #fff; }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.row { display: flex; gap: 10px; align-items: center; }
+code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  nav.toc #toc-links { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+  main { padding: 16px 14px 80px; }
+  .card { padding: 14px 14px; }
+  .part-q-banner, .exam-banner { margin: -14px -14px 12px; padding: 10px 14px; }
+  .tag { float: none; display: inline-block; margin-left: 0; margin-top: 2px; }
+}
+.you { background: var(--danger-soft); border-left: 3px solid var(--danger); border-radius: 8px; padding: 8px 12px; margin: 6px 0 12px; font-size: .93rem; }
+.rule { background: var(--success-soft); border-left: 3px solid var(--success); border-radius: 8px; padding: 9px 13px; margin: 12px 0 6px; font-size: .95rem; }
+.eqr td:nth-child(2) { min-width: 15em; }
+.eqr tr.grp td { background: var(--surface-2); font-weight: 700; color: var(--accent); }
+.eqr td:nth-child(3), .eqr td:nth-child(4) { white-space: nowrap; }
+</style>
+<script defer src="quiz-assets/katex/katex.min.js"></script>
+<script defer src="quiz-assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="quiz-assets/render-math.js"></script>
+</head>
+<body>
+<div class="app">
+<nav class="toc" aria-label="Contents">
+  <b>EE6204 Final &mdash; Gap Drill</b>
+  <div id="toc-links"></div>
+  <div class="tools">
+    <div>Score <b id="score" style="display:inline">0</b>/<span id="total">0</span></div>
+    <p><button class="btn" id="reset">Reset my answers</button> <button class="btn" id="theme">Theme</button></p>
+    <a href="final-relearn-2025-26-s2.html">Relearn 2025-26 S2</a><br>
+    <a href="final-primer-review.html">Primer review</a><br>
+    <a href="../../resources/part-2/exam-appendix.pdf" data-pages="exam-appendix:1,2">Open Appendix A (2 pp.)</a><br>
+    <a href="../../index.html">Course launcher (Safari)</a>
+  </div>
+</nav>
+<main>
+<h1>EE6204 Final &mdash; What the 2025-26 S2 Paper Did Not Test</h1>
+<p class="sub">The paper you sat covered formulation + graph, dual + cost range, piano DTMC, M/M/3 vs fast M/M/1, and a decision tree with a &radic;x fee. The other four official finals (2023-24 S1 to 2025-26 S1) and the lecturer's remarks point to more topics. This page gives each one exam-style question with fresh numbers, the formulas beside it, checks, and a table solution. Cards are ordered by how often the topic appears. All questions are mine (unofficial practice); formulas follow the cited slides and Exam Appendix A.</p>
+<p class="sub">Badges: <span class="prov base">Memorize &middot; Base</span> remember it &middot; <span class="prov derived">Derive from Base</span> rebuild it in a few lines &middot; <span class="prov appx">Provided &middot; Appendix A</span> printed in the exam &middot; <span class="prov qgiven">Provided in Question</span> the question gives it.</p>
+
+<h2 id="s-map">0 &middot; Coverage map</h2>
+<div class="card">
+<div class="tbl-wrap"><table class="sym">
+<tr><th>Topic not in 2025-26 S2</th><th>Evidence</th><th>Practise</th></tr>
+<tr><td>Lagrange, equality constraints, + \(\Delta f^*\)</td><td>4 of 5 official papers (\(\Delta f^*\) in 2)</td><td><a href="#g1">G1</a></td></tr>
+<tr><td>Primal simplex (max) + largest budget cut</td><td>simplex 4 of 5; budget cut 2 of 5</td><td><a href="#g2">G2</a></td></tr>
+<tr><td>Transportation, incl. production&ndash;inventory with holding/back-order</td><td>2 of 5</td><td><a href="#g3">G3</a> (u/v basics: primer review R2)</td></tr>
+<tr><td>CTMC rate balance + production rate</td><td>2 of 5</td><td><a href="#g4">G4</a> (resume/discard: primer review R7)</td></tr>
+<tr><td>Pessimism, optimism, Laplace, regret, Hurwicz range</td><td>3 of 5</td><td><a href="#g5">G5</a></td></tr>
+<tr><td>DTMC: general stock \(m\), mean sojourn \(E(T_i)\)</td><td>sojourn 2 of 5; general \(m\) 1 of 5</td><td><a href="#g6">G6</a></td></tr>
+<tr><td>Separate M/M/1 lines vs pooled, M/M/1/N blocking</td><td>2024-25 S1, 2023-24 S1</td><td><a href="#g7">G7</a></td></tr>
+<tr><td>Branch and bound</td><td>0 of 5, but the lecturer called it final-exam material (Week 3 transcript, unofficial)</td><td><a href="#g8">G8</a> (child node: primer review R3)</td></tr>
+<tr><td>KKT check of a given point</td><td>0 of 5; lecturer expects conceptual/verification KKT (Week 4 transcript, unofficial)</td><td><a href="#g9">G9</a></td></tr>
+<tr><td>AHP weights and CR</td><td>0 of 5; lecturer sample questions, RI given in the question</td><td><a href="#g10">G10</a> (local vs criterion weight: primer review R9)</td></tr>
+<tr><td>EVSI, CE and risk premium</td><td>0 of 5; lecturer sample questions</td><td>primer review R10&ndash;R11 (not on this page)</td></tr>
+<tr><td>Two-phase / artificial variables</td><td>1 of 5 (2024-25 S2, earlier lecturer)</td><td>not drilled here; Lec 2 pp. 36&ndash;40</td></tr>
+<tr><td>Assignment (Hungarian), Newton's method</td><td>excluded by the lecturer (Week 3 / Week 4 transcripts, unofficial)</td><td>skip</td></tr>
+</table></div>
+</div>
+
+<!-- ============ G1 ============ -->
+<h2 id="s-g1">1 &middot; Lagrange (4 of 5)</h2>
+<div class="card" data-k="g1" id="g1">
+<h3>G1. Two equality constraints, then &Delta;f* <span class="tag">Part 1B</span></h3>
+<p><b>Question.</b> Minimize \(f = x_1^2 + x_2^2 + x_3^2\) subject to \(x_1 + x_2 + x_3 = 6\) and \(x_1 - x_2 + x_3 = 10\). (a) Find the optimum and the multipliers by the Lagrange method. (b) Estimate the change in \(f^*\) if the second right-hand side drops from 10 to 9.5.</p>
+<div class="tbl-wrap"><table class="sym">
+<tr><th>Symbol</th><th>Meaning</th><th>Here</th></tr>
+<tr><td>\(h_i(x) = 0\)</td><td>constraint written as (left side) &minus; (RHS)</td><td>\(h_1 = x_1+x_2+x_3-6\), \(h_2 = x_1-x_2+x_3-10\)</td></tr>
+<tr><td>\(\lambda_i\)</td><td>one multiplier per equality constraint (any sign)</td><td>\(\lambda_1, \lambda_2\)</td></tr>
+<tr><td>\(\alpha_i\)</td><td>the RHS of constraint \(i\)</td><td>\(\alpha_1 = 6\), \(\alpha_2 = 10\); \(\Delta\alpha_2 = -0.5\)</td></tr>
+</table></div>
+<div class="formula is-base"><div class="fhead"><span>Formulas this question needs</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}&L = f + \lambda_1 h_1 + \lambda_2 h_2,\qquad \nabla_x L = 0,\quad h_1 = h_2 = 0\\ &\Delta f^* \approx -\lambda_1\Delta\alpha_1 - \lambda_2\Delta\alpha_2 \quad (h_i = h_i' - \alpha_i)\end{aligned}\]
+</div>
+<div class="chk">
+<p class="sub">Restated: \(\min x_1^2+x_2^2+x_3^2\); \(x_1+x_2+x_3 = 6\); \(x_1-x_2+x_3 = 10\); \(L = f + \lambda_1h_1 + \lambda_2h_2\).</p>
+<div class="chk-row">\(x_1^*\) = <input data-key="g1_x1"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">\(\lambda_2^*\) = <input data-key="g1_l2"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">\(f^*\) = <input data-key="g1_f"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">(b) \(\Delta f^* \approx\) <input data-key="g1_df"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Solution as tables</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Step</th><th>Equation</th><th>Gives</th></tr>
+<tr><td class="rl">\(\partial L/\partial x_1\)</td><td>\(2x_1 + \lambda_1 + \lambda_2 = 0\)</td><td>\(x_1 = -(\lambda_1+\lambda_2)/2\)</td></tr>
+<tr><td class="rl">\(\partial L/\partial x_2\)</td><td>\(2x_2 + \lambda_1 - \lambda_2 = 0\)</td><td>\(x_2 = -(\lambda_1-\lambda_2)/2\)</td></tr>
+<tr><td class="rl">\(\partial L/\partial x_3\)</td><td>\(2x_3 + \lambda_1 + \lambda_2 = 0\)</td><td>\(x_3 = x_1\)</td></tr>
+<tr><td class="rl">\(h_1 = 0\)</td><td>\(-(3\lambda_1 + \lambda_2)/2 = 6\)</td><td>\(3\lambda_1 + \lambda_2 = -12\)</td></tr>
+<tr><td class="rl">\(h_2 = 0\)</td><td>\(-(\lambda_1 + 3\lambda_2)/2 = 10\)</td><td>\(\lambda_1 + 3\lambda_2 = -20\)</td></tr>
+<tr class="zrow"><td class="rl">solve</td><td>\(\lambda_2 = -12 - 3\lambda_1 \Rightarrow -8\lambda_1 = 16\)</td><td class="k-b">\(\lambda_1 = -2,\ \lambda_2 = -6\)</td></tr>
+</table></div>
+<p>So \(x^* = (4, -2, 4)\), \(f^* = 16 + 4 + 16 = 36\). \(f\) is convex (Hessian \(2I\)) and both constraints are linear, so this is the global minimum.</p>
+<p>(b) \(\Delta f^* \approx -\lambda_2\,\Delta\alpha_2 = -(-6)(-0.5) = -3\). Exact re-solve at 9.5 gives \(x = (3.875, -1.75, 3.875)\), \(f = 33.09\): a change of \(-2.91\), close to the estimate.</p>
+</div></details>
+<div class="rule"><b>Rule:</b> write each \(x_j\) in terms of the \(\lambda\)'s, substitute into the constraints, solve the small linear system. With \(L = f + \lambda h\), the sensitivity carries a minus sign: \(\Delta f^* \approx -\lambda\Delta\alpha\).</div>
+<div class="refs"><b>Source:</b> <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=120" data-pages="lecture-01-04-linear-and-nonlinear-programming:120,121,122,123,124,125,126,127,128">Lec 4 pp. 120&ndash;128 (Lagrange multipliers)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=139" data-pages="lecture-01-04-linear-and-nonlinear-programming:139,140,141">Lec 4 pp. 139&ndash;141 (\(\Delta f^*\))</a></div>
+</div>
+
+<!-- ============ G2 ============ -->
+<h2 id="s-g2">2 &middot; Primal simplex + budget cut (4 of 5)</h2>
+<div class="card" data-k="g2" id="g2">
+<h3>G2. Simplex on a max problem, then the largest labour cut <span class="tag">Part 1A</span></h3>
+<p><b>Question.</b> A workshop makes three products. Profit per unit: 3, 2, 4. Labour: \(x_1 + x_2 + 2x_3 \le 8\) hours. Material: \(2x_1 + x_2 + x_3 \le 10\) kg. (a) Solve by simplex. (b) Management wants to cut labour hours. What is the largest cut that keeps the same basic variables, and what is the profit then?</p>
+<div class="tbl-wrap"><table class="sym">
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>\(s_1, s_2\)</td><td>unused labour hours, unused material kg (slacks)</td></tr>
+<tr><td>\(S = A_B^{-1}\)</td><td>the slack columns of the final tableau, one row per basic variable</td></tr>
+<tr><td>\(y^T = C_B^TS\)</td><td>shadow prices: profit per extra hour / kg (bottom row under the slacks)</td></tr>
+</table></div>
+<div class="formula is-base"><div class="fhead"><span>Formulas this question needs</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}&\text{max tableau: bottom row } -C^T,\ \text{enter most negative, ratio test on positive entries}\\ &X_B = S\,B \ge 0 \ \text{keeps the basis};\qquad z^* = y^TB\end{aligned}\]
+</div>
+<div class="chk">
+<p class="sub">Restated: \(\max 3x_1+2x_2+4x_3\); \(x_1+x_2+2x_3 \le 8\); \(2x_1+x_2+x_3 \le 10\); \(x \ge 0\).</p>
+<div class="chk-row">\(z^*\) = <input data-key="g2_z"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">Shadow price of labour \(y_1\) = <input data-key="g2_y1"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">(b) Largest labour cut (hours) = <input data-key="g2_cut"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">(b) Profit at that cut = <input data-key="g2_zcut"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Solution as tableaux</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="mx">
+<tr><th>T0</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(s_1\)</th><th>\(s_2\)</th><th>RHS</th><th>ratio</th></tr>
+<tr><td class="rl">\(s_1\)</td><td>1</td><td>1</td><td class="k-a">2</td><td>1</td><td>0</td><td>8</td><td class="k-a">4 &larr;</td></tr>
+<tr><td class="rl">\(s_2\)</td><td>2</td><td>1</td><td>1</td><td>0</td><td>1</td><td>10</td><td>10</td></tr>
+<tr class="zrow"><td class="rl">bottom</td><td>&minus;3</td><td>&minus;2</td><td class="k-c">&minus;4</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+</table></div>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>T1</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(s_1\)</th><th>\(s_2\)</th><th>RHS</th><th>ratio</th></tr>
+<tr><td class="rl">\(x_3\)</td><td>1/2</td><td>1/2</td><td>1</td><td>1/2</td><td>0</td><td>4</td><td>8</td></tr>
+<tr><td class="rl">\(s_2\)</td><td class="k-a">3/2</td><td>1/2</td><td>0</td><td>&minus;1/2</td><td>1</td><td>6</td><td class="k-a">4 &larr;</td></tr>
+<tr class="zrow"><td class="rl">bottom</td><td class="k-c">&minus;1</td><td>0</td><td>0</td><td>2</td><td>0</td><td>16</td><td></td></tr>
+</table></div>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>T2</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(s_1\)</th><th>\(s_2\)</th><th>RHS</th></tr>
+<tr><td class="rl">\(x_3\)</td><td>0</td><td>1/3</td><td>1</td><td class="k-s">2/3</td><td class="k-s">&minus;1/3</td><td>2</td></tr>
+<tr><td class="rl">\(x_1\)</td><td>1</td><td>1/3</td><td>0</td><td class="k-s">&minus;1/3</td><td class="k-s">2/3</td><td>4</td></tr>
+<tr class="zrow"><td class="rl">bottom</td><td>0</td><td>1/3</td><td>0</td><td class="k-b">5/3</td><td>2/3</td><td class="k-b">20</td></tr>
+</table></div>
+<p>Optimum \(x = (4, 0, 2)\), \(z^* = 20\), \(y = (5/3,\ 2/3)\).</p>
+<p>(b) Labour \(8 + \Delta\):</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Basic</th><th>\(S\) row &middot; \([8+\Delta,\ 10]\)</th><th>\(\ge 0\)</th></tr>
+<tr><td class="rl">\(x_3\)</td><td>\(\tfrac23(8+\Delta) - \tfrac{10}{3} = 2 + \tfrac23\Delta\)</td><td class="k-b">\(\Delta \ge -3\)</td></tr>
+<tr><td class="rl">\(x_1\)</td><td>\(-\tfrac13(8+\Delta) + \tfrac{20}{3} = 4 - \tfrac13\Delta\)</td><td>\(\Delta \le 12\)</td></tr>
+</table></div>
+<p>Largest cut: 3 hours (labour 5). Profit \(= y^TB = \tfrac53(5) + \tfrac23(10) = 15\), that is \(20 - 3 \times \tfrac53\).</p>
+</div></details>
+<div class="rule"><b>Rule:</b> &ldquo;largest cut&rdquo; = the most negative \(\Delta\) with \(S(B + \Delta e_i) \ge 0\). Inside that range, profit changes by \(y_i\) per unit.</div>
+<div class="refs"><b>Source:</b> <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=26" data-pages="lecture-01-04-linear-and-nonlinear-programming:26,27,28,29,30,31,32,33,34">Lec 2 pp. 26&ndash;34 (tableaux)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=48" data-pages="lecture-01-04-linear-and-nonlinear-programming:48,49,50,51,52,53,54,55,56,57,58">Lec 2 pp. 48&ndash;58 (sensitivity)</a></div>
+</div>
+
+<!-- ============ G3 ============ -->
+<h2 id="s-g3">3 &middot; Production&ndash;inventory transportation (2 of 5)</h2>
+<div class="card" data-k="g3" id="g3">
+<h3>G3. Months as sources and destinations <span class="tag">Part 1A</span></h3>
+<p><b>Question.</b> A factory can make 40, 50 and 30 units in months 1, 2, 3. Demand is 30, 50, 40. Making a unit costs 10. Holding a unit for a month costs 2. Back-ordering (meeting demand late) costs 5 per unit per month late. (a) Write the cost table as a transportation problem. (b) Test the plan below with potentials and give the minimum cost.</p>
+<div class="tbl-wrap"><table class="sym">
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>source \(i\)</td><td>production in month \(i\) (supply = capacity)</td></tr>
+<tr><td>destination \(j\)</td><td>demand of month \(j\)</td></tr>
+<tr><td>\(c_{ij}\)</td><td>made in \(i\), used in \(j\): 10 + 2(\(j-i\)) if \(j \ge i\) (held), 10 + 5(\(i-j\)) if \(j \lt i\) (late)</td></tr>
+<tr><td>\(u_i, v_j\)</td><td>potentials: \(u_i + v_j = c_{ij}\) on basic cells</td></tr>
+</table></div>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Plan</th><th>month 1 (30)</th><th>month 2 (50)</th><th>month 3 (40)</th><th>cap</th></tr>
+<tr><td class="rl">make 1</td><td class="basic">[30]</td><td class="basic">[10]</td><td>&middot;</td><td>40</td></tr>
+<tr><td class="rl">make 2</td><td>&middot;</td><td class="basic">[40]</td><td class="basic">[10]</td><td>50</td></tr>
+<tr><td class="rl">make 3</td><td>&middot;</td><td>&middot;</td><td class="basic">[30]</td><td>30</td></tr>
+</table></div>
+<div class="formula is-base"><div class="fhead"><span>Formulas this question needs</span><span class="prov base">Memorize &middot; Base</span></div>
+\[u_i + v_j = c_{ij}\ (\text{basic}),\quad u_1 = 0;\qquad \bar c_{ij} = c_{ij} - u_i - v_j \ge 0\ (\text{empty}) \Rightarrow \text{optimal}\]
+</div>
+<div class="chk">
+<p class="sub">Restated: capacities 40/50/30, demands 30/50/40, make 10, hold 2/month, late 5/month; basic cells (1,1) 30, (1,2) 10, (2,2) 40, (2,3) 10, (3,3) 30.</p>
+<div class="chk-row">\(c_{31}\) (made in month 3 for month 1) = <input data-key="g3_c31"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">\(u_3\) = <input data-key="g3_u3"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">\(\bar c_{13}\) = <input data-key="g3_r13"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">Minimum total cost = <input data-key="g3_cost"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Solution as tables</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="mx">
+<tr><th>\(c_{ij}\)</th><th>1</th><th>2</th><th>3</th><th>\(u_i\)</th></tr>
+<tr><td class="rl">1</td><td class="basic">10</td><td class="basic">12</td><td>14 <span class="cc">\(\bar c = 0\)</span></td><td>0</td></tr>
+<tr><td class="rl">2</td><td>15 <span class="cc">\(\bar c = 7\)</span></td><td class="basic">10</td><td class="basic">12</td><td>&minus;2</td></tr>
+<tr><td class="rl">3</td><td>20 <span class="cc">\(\bar c = 14\)</span></td><td>15 <span class="cc">\(\bar c = 7\)</span></td><td class="basic">10</td><td class="k-b">&minus;4</td></tr>
+<tr class="zrow"><td class="rl">\(v_j\)</td><td>10</td><td>12</td><td>14</td><td></td></tr>
+</table></div>
+<p>Order: \(u_1 = 0 \Rightarrow v_1 = 10,\ v_2 = 12\); cell (2,2): \(u_2 = -2\); cell (2,3): \(v_3 = 14\); cell (3,3): \(u_3 = -4\). Every \(\bar c \ge 0\), so the plan is optimal: cost \(30(10) + 10(12) + 40(10) + 10(12) + 30(10) = 1240\).</p>
+<p>\(\bar c_{13} = 0\) means an <b>alternative optimum</b>: shipping month 1's spare 10 straight to month 3 (cost 14) ties with holding it through month 2 (12 + 12 &minus; 10 = 14).</p>
+</div></details>
+<div class="rule"><b>Rule:</b> production&ndash;inventory = transportation with months as both sides; the cost of each cell is production + holding &times; months early, or + back-order &times; months late. A zero reduced cost at optimum means alternative optima.</div>
+<div class="refs"><b>Source:</b> <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=65" data-pages="lecture-01-04-linear-and-nonlinear-programming:65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80">Lec 3 pp. 65&ndash;80 (transportation, \(u_i, v_j\))</a></div>
+</div>
+
+<!-- ============ G4 ============ -->
+<h2 id="s-g4">4 &middot; CTMC rate balance (2 of 5)</h2>
+<div class="card" data-k="g4" id="g4">
+<h3>G4. A taxi that sometimes refuels <span class="tag">Part 2</span></h3>
+<p><b>Question.</b> A taxi is free (state 0), carrying a passenger (1) or refuelling (2). A free taxi finds a passenger at rate 4 per hour. A trip ends at rate 2 per hour with the taxi free again, or at rate 1 per hour with the taxi needing fuel. Refuelling ends at rate 3 per hour (taxi free). Times are exponential. (a) Write the generator \(Q\). (b) Find the steady state. (c) How many trips per hour are completed in the long run? (d) Mean length of a trip?</p>
+<div class="tbl-wrap"><table class="sym">
+<tr><th>Arrow</th><th>Rate /h</th></tr>
+<tr><td>0 &rarr; 1 (passenger found)</td><td>4</td></tr>
+<tr><td>1 &rarr; 0 (trip ends, free)</td><td>2</td></tr>
+<tr><td>1 &rarr; 2 (trip ends, needs fuel)</td><td>1</td></tr>
+<tr><td>2 &rarr; 0 (refuelled)</td><td>3</td></tr>
+</table></div>
+<div class="formula is-base"><div class="fhead"><span>Formulas this question needs</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}&q_{ij} = \text{rate } i\to j,\quad q_{ii} = -\textstyle\sum_{j\ne i} q_{ij}\ (\text{rows sum to } 0);\qquad \pi Q = 0,\ \textstyle\sum\pi = 1\\ &\text{rate balance: outflow of } j = \text{inflow to } j;\qquad T_i \sim \text{EXP}(-q_{ii}),\ E(T_i) = 1/(-q_{ii})\end{aligned}\]
+</div>
+<div class="chk">
+<p class="sub">Restated: rates 0&rarr;1 = 4, 1&rarr;0 = 2, 1&rarr;2 = 1, 2&rarr;0 = 3 (per hour).</p>
+<div class="chk-row">\(q_{11}\) = <input data-key="g4_q11"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">\(\pi_0\) = <input data-key="g4_pi0"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">\(\pi_2\) = <input data-key="g4_pi2"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">Trips completed per hour = <input data-key="g4_R"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">Mean trip length in minutes = <input data-key="g4_T1"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Solution as tables</summary><div class="sol-body">
+\[Q = \begin{bmatrix}-4 & 4 & 0\\ 2 & -3 & 1\\ 3 & 0 & -3\end{bmatrix}\]
+<div class="tbl-wrap"><table class="mx">
+<tr><th>State</th><th>Outflow</th><th>Inflow</th><th>Gives</th></tr>
+<tr><td class="rl">1</td><td>\((2+1)\pi_1\)</td><td>\(4\pi_0\)</td><td>\(\pi_1 = \tfrac43\pi_0\)</td></tr>
+<tr><td class="rl">2</td><td>\(3\pi_2\)</td><td>\(1\cdot\pi_1\)</td><td>\(\pi_2 = \tfrac13\pi_1 = \tfrac49\pi_0\)</td></tr>
+<tr><td class="rl">sum</td><td colspan="2">\(\pi_0(1 + \tfrac43 + \tfrac49) = \tfrac{25}{9}\pi_0 = 1\)</td><td class="k-b">\(\pi = (0.36,\ 0.48,\ 0.16)\)</td></tr>
+<tr><td class="rl">0 (check)</td><td>\(4(0.36) = 1.44\)</td><td>\(2(0.48) + 3(0.16) = 1.44\)</td><td>balanced</td></tr>
+</table></div>
+<p>(c) Trips end at total rate 3 whenever the taxi is in state 1: \(R = 3\pi_1 = 1.44\) trips/h. (d) \(E(T_1) = 1/3\) h = 20 min.</p>
+</div></details>
+<div class="rule"><b>Rule:</b> draw the arrows, then one outflow = inflow row per state (skip one, use \(\sum\pi = 1\), check the skipped one). A &ldquo;production rate&rdquo; is (rate out of the working state) &times; (its \(\pi\)).</div>
+<div class="refs"><b>Source:</b> <a class="cite" href="../../resources/part-2/lecture-01-random-processes.pdf#page=55" data-pages="lecture-01-random-processes:55,56,57,58,59,60,61,62,63,64,65,66,67">Lec 1 pp. 55&ndash;67 (generator, rate balance, \(R\))</a></div>
+</div>
+
+<!-- ============ G5 ============ -->
+<h2 id="s-g5">5 &middot; Decisions under uncertainty (3 of 5)</h2>
+<div class="card" data-k="g5" id="g5">
+<h3>G5. Five criteria on one payoff table <span class="tag">Part 3</span></h3>
+<p><b>Question.</b> Profits (K) of three actions under three states of the market, with no probabilities known. Find the choice under pessimism, optimism, Laplace and minimax regret, and the Hurwicz range of the optimism coefficient \(C_{\text{opt}}\) for each action.</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Profit</th><th>\(S_1\)</th><th>\(S_2\)</th><th>\(S_3\)</th></tr>
+<tr><td class="rl">\(A_1\)</td><td>50</td><td>30</td><td>10</td></tr>
+<tr><td class="rl">\(A_2\)</td><td>80</td><td>20</td><td>&minus;10</td></tr>
+<tr><td class="rl">\(A_3\)</td><td>40</td><td>35</td><td>25</td></tr>
+</table></div>
+<div class="formula is-base"><div class="fhead"><span>Formulas this question needs (profit table)</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}&\text{pessimism: } \max_i \min_j g_{ij};\quad \text{optimism: } \max_i \max_j g_{ij};\quad \text{Laplace: } \max_i \tfrac1n\textstyle\sum_j g_{ij}\\ &\text{regret } r_{ij} = |g_j^* - g_{ij}|\ (g_j^* = \text{column best}),\ \min_i \max_j r_{ij};\quad H_i = C_{\text{opt}}\max_j g_{ij} + (1-C_{\text{opt}})\min_j g_{ij}\end{aligned}\]
+</div>
+<p class="sub">For a <b>cost</b> table, flip each &ldquo;best&rdquo;: pessimism = min of row maxima, column best = column minimum, Hurwicz best = the smallest cost.</p>
+<div class="chk">
+<p class="sub">Restated: \(A_1\): 50, 30, 10; \(A_2\): 80, 20, &minus;10; \(A_3\): 40, 35, 25 (profits).</p>
+<div class="chk-row">Laplace picks <select data-key="g5_lap"><option value="">choose</option><option>A1</option><option>A2</option><option>A3</option></select> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">Minimax regret picks <select data-key="g5_mmr"><option value="">choose</option><option>A1</option><option>A2</option><option>A3</option></select> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">Max regret of \(A_1\) = <input data-key="g5_reg1"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">Hurwicz switches from \(A_3\) to \(A_2\) at \(C_{\text{opt}}\) = <input data-key="g5_c"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Solution as tables</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Action</th><th>row min</th><th>row max</th><th>average</th><th>\(H(C)\)</th></tr>
+<tr><td class="rl">\(A_1\)</td><td>10</td><td>50</td><td>30</td><td>\(10 + 40C\)</td></tr>
+<tr><td class="rl">\(A_2\)</td><td>&minus;10</td><td class="k-b">80</td><td>30</td><td>\(-10 + 90C\)</td></tr>
+<tr><td class="rl">\(A_3\)</td><td class="k-b">25</td><td>40</td><td class="k-b">33.3</td><td>\(25 + 15C\)</td></tr>
+</table></div>
+<p>Pessimism \(A_3\); optimism \(A_2\); Laplace \(A_3\).</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Regret</th><th>\(S_1\) (best 80)</th><th>\(S_2\) (best 35)</th><th>\(S_3\) (best 25)</th><th>max</th></tr>
+<tr><td class="rl">\(A_1\)</td><td>30</td><td>5</td><td>15</td><td class="k-b">30</td></tr>
+<tr><td class="rl">\(A_2\)</td><td>0</td><td>15</td><td>35</td><td>35</td></tr>
+<tr><td class="rl">\(A_3\)</td><td>40</td><td>0</td><td>0</td><td>40</td></tr>
+</table></div>
+<p>Minimax regret: \(A_1\). Hurwicz: \(A_3 = A_2\) when \(25 + 15C = -10 + 90C\), so \(C = 7/15 = 0.467\). At that point \(A_1\) gives \(10 + 40(7/15) = 28.7 \lt 32\), and \(A_1\) never wins: it would need \(C \ge 0.6\) to beat \(A_3\) and \(C \le 0.4\) to beat \(A_2\). So \(A_3\) for \(C \lt 7/15\), \(A_2\) for \(C \gt 7/15\).</p>
+</div></details>
+<div class="rule"><b>Rule:</b> build one helper table (row min, row max, average, \(H(C)\)) and one regret table; for Hurwicz ranges, intersect the lines pairwise and check the third action at each crossing.</div>
+<div class="refs"><b>Source:</b> <a class="cite" href="../../resources/part-3/decision-analysis-uncertainty.pdf#page=2" data-pages="decision-analysis-uncertainty:2,3,4,5,6,7,8,9,10,11,12,13,14,15">Uncertainty pp. 2&ndash;15 (all five criteria)</a></div>
+</div>
+
+<!-- ============ G6 ============ -->
+<h2 id="s-g6">6 &middot; DTMC: general stock and sojourn (2 of 5)</h2>
+<div class="card" data-k="g6" id="g6">
+<h3>G6. A watch shop holding up to 4 <span class="tag">Part 2</span></h3>
+<p><b>Question.</b> A shop keeps \(m = 4\) watches and re-orders 4 only when sold out (delivered before the next week). Weekly demand is Poisson with \(\lambda = 1.5\); unmet demand is lost. \(X_n\) = watches left at the end of week \(n\). (a) Give the general rule for \(p_{ij}\). (b) Find \(p_{40}\) and \(p_{01}\). (c) Mean number of weeks the chain stays in state 2 once it enters it.</p>
+<div class="tbl-wrap"><table class="sym">
+<tr><th>Symbol</th><th>Meaning</th><th>Value</th></tr>
+<tr><td>\(D\)</td><td>weekly demand, Poisson(1.5)</td><td>\(P(D=0..3) = 0.2231, 0.3347, 0.2510, 0.1255\)</td></tr>
+<tr><td>\(I_{\text{start}}\)</td><td>stock at the start of the week: \(i\) if \(i \ge 1\), but 4 if \(i = 0\) (restocked)</td><td></td></tr>
+<tr><td>\(T_i\)</td><td>weeks spent in state \(i\) per visit</td><td>to find</td></tr>
+</table></div>
+<div class="formula is-base"><div class="fhead"><span>Formulas this question needs</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}&X_{n+1} = \max(0,\ I_{\text{start}} - D):\quad p_{ij} = P(D = I_{\text{start}} - j)\ (1 \le j \le I_{\text{start}}),\quad p_{i0} = P(D \ge I_{\text{start}})\\ &E(T_i) = \frac{1}{1 - p_{ii}}\end{aligned}\]
+</div>
+<div class="chk">
+<p class="sub">Restated: \(m = 4\), re-order 4 when sold out, Poisson(1.5) demand, lost sales.</p>
+<div class="chk-row">\(p_{40}\) = <input data-key="g6_p40"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">\(p_{01}\) = <input data-key="g6_p01"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">\(E(T_2)\) in weeks = <input data-key="g6_ET"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Solution as a table</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="mx">
+<tr><th>from \ to</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td class="rl">0 (start with 4)</td><td>\(P(D\ge4) = 0.0656\)</td><td class="k-b">\(P(D=3) = 0.1255\)</td><td>0.2510</td><td>0.3347</td><td>0.2231</td></tr>
+<tr><td class="rl">1</td><td>\(P(D\ge1) = 0.7769\)</td><td>0.2231</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="rl">2</td><td>\(P(D\ge2) = 0.4422\)</td><td>0.3347</td><td class="k-a">0.2231</td><td>0</td><td>0</td></tr>
+<tr><td class="rl">3</td><td>\(P(D\ge3) = 0.1912\)</td><td>0.2510</td><td>0.3347</td><td>0.2231</td><td>0</td></tr>
+<tr><td class="rl">4</td><td class="k-b">0.0656</td><td>0.1255</td><td>0.2510</td><td>0.3347</td><td>0.2231</td></tr>
+</table></div>
+<p>(c) \(p_{22} = P(D = 0) = e^{-1.5} = 0.2231\), so \(E(T_2) = 1/(1 - 0.2231) = 1.287\) weeks.</p>
+</div></details>
+<div class="rule"><b>Rule:</b> rows 0 and \(m\) are identical; column 0 is a tail \(P(D \ge I_{\text{start}})\); a state stays put only when \(D = 0\) (for \(i \ge 1\)), so \(E(T_i) = 1/(1 - e^{-\lambda})\).</div>
+<div class="refs"><b>Source:</b> <a class="cite" href="../../resources/part-2/lecture-01-random-processes.pdf#page=20" data-pages="lecture-01-random-processes:20,21,22,23,24">Lec 1 pp. 20&ndash;24 (DTMC, TPM, sojourn time)</a></div>
+</div>
+
+<!-- ============ G7 ============ -->
+<h2 id="s-g7">7 &middot; Queue variants (2 papers)</h2>
+<div class="card" data-k="g7" id="g7">
+<h3>G7. Separate lines vs one pooled line vs one fast server; a full waiting room <span class="tag">Part 2</span></h3>
+<p><b>Question.</b> Customers arrive at \(\lambda = 24\) per hour. Three clerks each serve at \(\mu = 10\) per hour. Compare \(W\) for: (i) three separate lines, arrivals split evenly; (ii) one shared line to three clerks; (iii) one super-clerk with \(\mu = 30\). (iv) If (iii) has room for only \(N = 3\) customers in total, what fraction of arrivals is turned away?</p>
+<div class="tbl-wrap"><table class="sym">
+<tr><th>Set-up</th><th>Model</th><th>\(\lambda\)</th><th>\(\mu\)</th></tr>
+<tr><td>(i)</td><td>3 &times; M/M/1</td><td>8 each</td><td>10</td></tr>
+<tr><td>(ii)</td><td>M/M/3, \(\rho = 24/30 = 0.8\), \(m\rho = 2.4\)</td><td>24</td><td>10 each</td></tr>
+<tr><td>(iii)</td><td>M/M/1</td><td>24</td><td>30</td></tr>
+<tr><td>(iv)</td><td>M/M/1/3, \(\rho = 0.8\)</td><td>24</td><td>30</td></tr>
+</table></div>
+<div class="formula is-appx"><div class="fhead"><span>Formulas this question needs</span><a class="prov appx" href="../../resources/part-2/exam-appendix.pdf#page=1" data-pages="exam-appendix:1,2">Provided &middot; Appendix A</a></div>
+\[\begin{aligned}&\text{M/M/1: } W = \frac{1}{\mu-\lambda}\\ &\text{M/M/m: } \pi_0 = \left[\frac{(m\rho)^m}{m!(1-\rho)} + \sum_{k=0}^{m-1}\frac{(m\rho)^k}{k!}\right]^{-1},\quad W = \frac{\rho(m\rho)^m\pi_0}{m!\,\lambda(1-\rho)^2} + \frac1\mu\\ &\text{M/M/1/N: } \pi_k = \frac{\rho^k(1-\rho)}{1-\rho^{N+1}},\ \ \text{blocked fraction} = \pi_N\end{aligned}\]
+</div>
+<div class="chk">
+<p class="sub">Restated: \(\lambda = 24\)/h; clerks \(\mu = 10\)/h each; super-clerk \(\mu = 30\)/h; room \(N = 3\).</p>
+<div class="chk-row">(i) \(W\) in minutes = <input data-key="g7_wsep"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">(ii) \(\pi_0\) = <input data-key="g7_p0"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">(ii) \(W\) in minutes = <input data-key="g7_wm"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">(iv) blocked fraction \(\pi_3\) = <input data-key="g7_block"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Solution as tables</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="mx">
+<tr><th>\(\pi_0\) term</th><th>\(k=0\)</th><th>\(k=1\)</th><th>\(k=2\)</th><th>tail \(2.4^3/(3!\cdot0.2)\)</th><th>sum</th></tr>
+<tr><td class="rl">value</td><td>1</td><td>2.4</td><td>2.88</td><td>11.52</td><td>17.8, \(\pi_0 = 0.0562\)</td></tr>
+</table></div>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Set-up</th><th>\(W\)</th><th>minutes</th></tr>
+<tr><td class="rl">(i) separate</td><td>\(1/(10-8)\)</td><td>30</td></tr>
+<tr><td class="rl">(ii) pooled</td><td>\(Q = \frac{0.8(13.824)(0.0562)}{6(0.04)} = 2.589\); \(W = 2.589/24 + 0.1 = 0.2079\) h</td><td>12.47</td></tr>
+<tr><td class="rl">(iii) fast</td><td>\(1/(30-24)\)</td><td class="k-b">10</td></tr>
+</table></div>
+<p>Ranking: fast single &lt; pooled &lt; separate. Pooling helps because no clerk sits idle while another line is long. (iv) \(\pi_3 = \frac{0.8^3(0.2)}{1 - 0.8^4} = \frac{0.1024}{0.5904} = 0.1734\): about 17 % are turned away.</p>
+</div></details>
+<div class="rule"><b>Rule:</b> separate lines split \(\lambda\) by \(m\) and keep \(\mu\); pooling keeps \(\lambda\) and uses M/M/m; a capacity \(N\) means M/M/1/N and the lost fraction is \(\pi_N\).</div>
+<div class="refs"><b>Source:</b> <a class="cite" href="../../resources/part-2/lecture-02-queuing-models.pdf#page=17" data-pages="lecture-02-queuing-models:17,18,19,20,21,22,23,24,25,26,27">Lec 2 pp. 17&ndash;27 (M/M/1/N, M/M/m, pooling)</a></div>
+</div>
+
+<!-- ============ G8 ============ -->
+<h2 id="s-g8">8 &middot; Branch and bound (lecturer flag)</h2>
+<div class="card" data-k="g8" id="g8">
+<h3>G8. A full B&amp;B tree on a 2-variable integer LP <span class="tag">Part 1A</span></h3>
+<p><b>Question.</b> \(\max z = 3x_1 + 2x_2\) s.t. \(2x_1 + 2x_2 \le 9\), \(3x_1 + x_2 \le 9\), \(x_1, x_2 \ge 0\) and integer. Solve by branch and bound (enumerating lattice points gets zero marks, per the lecturer).</p>
+<div class="tbl-wrap"><table class="sym">
+<tr><th>Word</th><th>Meaning</th></tr>
+<tr><td>node</td><td>the LP relaxation with the branching bounds added so far</td></tr>
+<tr><td>incumbent</td><td>best integer solution found so far (its \(z\) is the bar to beat)</td></tr>
+<tr><td>fathom</td><td>stop branching: LP integer, LP infeasible, or LP \(z \le\) incumbent (bound)</td></tr>
+</table></div>
+<div class="formula is-base"><div class="fhead"><span>Method</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\text{fractional } x_k = f \Rightarrow \text{children } x_k \le \lfloor f\rfloor,\ \ x_k \ge \lceil f\rceil;\qquad \text{child LP optimum lies on its new bound}\]
+</div>
+<div class="chk">
+<p class="sub">Restated: \(\max 3x_1+2x_2\); \(2x_1+2x_2 \le 9\); \(3x_1+x_2 \le 9\); integers.</p>
+<div class="chk-row">Root LP \(z\) = <input data-key="g8_root"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">Node \(x_1 \le 2,\ x_2 \ge 3\): LP \(z\) = <input data-key="g8_n2"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">Its child \(x_1 \le 1\) has LP \(z = 10\) with incumbent 10. Action: <select data-key="g8_act"><option value="">choose</option><option>branch again</option><option>fathom: integer</option><option>fathom: bound</option><option>fathom: infeasible</option></select> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">Integer optimum \(z\) = <input data-key="g8_z"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Solution as a node table</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Node</th><th>Bounds</th><th>LP optimum</th><th>\(z\)</th><th>Action</th><th>Incumbent</th></tr>
+<tr><td class="rl">0</td><td>none</td><td>(2.25, 2.25)</td><td>11.25</td><td>branch \(x_1\)</td><td>&ndash;</td></tr>
+<tr><td class="rl">1</td><td>\(x_1 \ge 3\)</td><td>(3, 0)</td><td>9</td><td>fathom: integer</td><td>9</td></tr>
+<tr><td class="rl">2</td><td>\(x_1 \le 2\)</td><td>(2, 2.5)</td><td>11</td><td>branch \(x_2\)</td><td>9</td></tr>
+<tr><td class="rl">3</td><td>\(x_1 \le 2,\ x_2 \le 2\)</td><td>(2, 2)</td><td>10</td><td>fathom: integer</td><td class="k-b">10</td></tr>
+<tr><td class="rl">4</td><td>\(x_1 \le 2,\ x_2 \ge 3\)</td><td>(1.5, 3)</td><td>10.5</td><td>branch \(x_1\) (10.5 &gt; 10)</td><td>10</td></tr>
+<tr><td class="rl">5</td><td>\(x_1 \le 1,\ x_2 \ge 3\)</td><td>(1, 3.5)</td><td>10</td><td class="k-s">fathom: bound (10 &le; 10)</td><td>10</td></tr>
+<tr><td class="rl">6</td><td>\(x_1 = 2,\ x_2 \ge 3\)</td><td>none (\(4 + 6 \gt 9\))</td><td>&ndash;</td><td>fathom: infeasible</td><td>10</td></tr>
+</table></div>
+<p>Optimum \((2, 2)\), \(z = 10\). Root: the two constraints meet where \(x_1 + x_2 = 4.5\) and \(3x_1 + x_2 = 9\), so \(x_1 = 2.25\). Node 4: with \(x_2 = 3\), the first constraint gives \(x_1 \le 1.5\).</p>
+</div></details>
+<div class="rule"><b>Rule:</b> keep the node table (bounds, LP optimum, \(z\), action, incumbent). A node whose LP \(z\) cannot beat the incumbent is fathomed even if fractional.</div>
+<div class="refs"><b>Source:</b> <a class="cite" href="../../resources/EE6204_Exercises-part1.pdf#page=1" data-pages="EE6204_Exercises-part1:1,2,3">Week 3 Exercise Class pp. 1&ndash;3 (Q3 Branch &amp; Bound)</a></div>
+</div>
+
+<!-- ============ G9 ============ -->
+<h2 id="s-g9">9 &middot; KKT check (lecturer flag)</h2>
+<div class="card" data-k="g9" id="g9">
+<h3>G9. Verify a candidate, reject another <span class="tag">Part 1B</span></h3>
+<p><b>Question.</b> Minimize \(f = (x_1-3)^2 + (x_2-2)^2\) subject to \(x_1 + x_2 \le 4\). (a) Show that \(x^* = (2.5, 1.5)\) satisfies KKT and find \(\mu^*\). Is it the global minimum? (b) Is \((2, 2)\) a KKT point? (c) Estimate \(\Delta f^*\) if the limit 4 becomes 4.2.</p>
+<div class="tbl-wrap"><table class="sym">
+<tr><th>Symbol</th><th>Meaning</th><th>Here</th></tr>
+<tr><td>\(g(x) \le 0\)</td><td>inequality in standard form</td><td>\(g = x_1 + x_2 - 4\)</td></tr>
+<tr><td>\(\mu\)</td><td>multiplier of \(g\), must be \(\ge 0\)</td><td>to find</td></tr>
+<tr><td>\(\beta\)</td><td>the RHS of \(g\)</td><td>4, \(\Delta\beta = 0.2\)</td></tr>
+</table></div>
+<div class="formula is-base"><div class="fhead"><span>KKT conditions (min, \(g \le 0\))</span><span class="prov base">Memorize &middot; Base</span></div>
+\[\begin{aligned}&\nabla f + \mu\nabla g = 0,\quad g \le 0,\quad \mu \ge 0,\quad \mu g = 0\\ &f \text{ convex},\ g \text{ convex} \Rightarrow \text{KKT point is global};\qquad \Delta f^* \approx -\mu\,\Delta\beta\end{aligned}\]
+</div>
+<div class="chk">
+<p class="sub">Restated: \(\min (x_1-3)^2 + (x_2-2)^2\), \(g = x_1 + x_2 - 4 \le 0\).</p>
+<div class="chk-row">\(\mu^*\) at (2.5, 1.5) = <input data-key="g9_mu"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">\(f^*\) = <input data-key="g9_f"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">Is (2, 2) a KKT point? <select data-key="g9_22"><option value="">choose</option><option>Yes</option><option>No</option></select> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">(c) \(\Delta f^* \approx\) <input data-key="g9_df"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Solution as a table</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Condition</th><th>At (2.5, 1.5)</th><th>At (2, 2)</th></tr>
+<tr><td class="rl">\(\nabla f\)</td><td>\((-1, -1)\)</td><td>\((-2, 0)\)</td></tr>
+<tr><td class="rl">\(g\) active?</td><td>\(2.5 + 1.5 - 4 = 0\), yes</td><td>\(2 + 2 - 4 = 0\), yes</td></tr>
+<tr><td class="rl">\(\nabla f + \mu(1, 1) = 0\)</td><td>\(\mu = 1\) works in both rows</td><td class="k-c">needs \(\mu = 2\) and \(\mu = 0\): impossible</td></tr>
+<tr><td class="rl">\(\mu \ge 0\), \(\mu g = 0\)</td><td class="k-b">\(1 \ge 0\), \(1 \cdot 0 = 0\)</td><td>&ndash;</td></tr>
+<tr class="zrow"><td class="rl">verdict</td><td>KKT point</td><td>not KKT</td></tr>
+</table></div>
+<p>\(f\) is a convex bowl and \(g\) is linear, so the KKT point is the global minimum: \(f^* = 0.25 + 0.25 = 0.5\). (c) \(\Delta f^* \approx -1(0.2) = -0.2\): more room lets the point move toward (3, 2).</p>
+</div></details>
+<div class="rule"><b>Rule:</b> to verify KKT, fill the four rows (stationarity, feasibility, \(\mu \ge 0\), complementary slackness) for the given point. For a max problem, first convert to \(\min(-f)\) and \(g \le 0\) form.</div>
+<div class="refs"><b>Source:</b> <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=129" data-pages="lecture-01-04-linear-and-nonlinear-programming:129,130,131,132,133,134">Lec 4 pp. 129&ndash;134 (KKT)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=135" data-pages="lecture-01-04-linear-and-nonlinear-programming:135,136,137,138">pp. 135&ndash;138 (convexity)</a> &middot; <a class="cite" href="../../resources/lecture-01-04-linear-and-nonlinear-programming.pdf#page=139" data-pages="lecture-01-04-linear-and-nonlinear-programming:139,140,141">pp. 139&ndash;141 (sensitivity)</a></div>
+</div>
+
+<!-- ============ G10 ============ -->
+<h2 id="s-g10">10 &middot; AHP (lecturer sample)</h2>
+<div class="card" data-k="g10" id="g10">
+<h3>G10. Weights and consistency of one comparison matrix <span class="tag">Part 3</span></h3>
+<p><b>Question.</b> A buyer compares three criteria: Price, Comfort, Safety. Price is 6 times as important as Comfort and 2 times as important as Safety; Safety is 4 times as important as Comfort. Find the weights and the consistency ratio (\(RI = 0.58\) for \(n = 3\), given).</p>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>\(a_{ij}\)</th><th>Price</th><th>Comfort</th><th>Safety</th></tr>
+<tr><td class="rl">Price</td><td>1</td><td>6</td><td>2</td></tr>
+<tr><td class="rl">Comfort</td><td>1/6</td><td>1</td><td>1/4</td></tr>
+<tr><td class="rl">Safety</td><td>1/2</td><td>4</td><td>1</td></tr>
+</table></div>
+<div class="formula is-base"><div class="fhead"><span>Formulas this question needs</span><span class="prov base">Memorize &middot; Base</span> <span class="prov qgiven">RI given</span></div>
+\[w_i = \text{average of row } i \text{ after dividing each column by its sum};\quad \lambda_{\max} = \frac1n\sum_i\frac{(Aw)_i}{w_i};\quad CI = \frac{\lambda_{\max}-n}{n-1};\quad CR = \frac{CI}{RI} \le 0.1\]
+</div>
+<div class="chk">
+<p class="sub">Restated: rows Price [1, 6, 2], Comfort [1/6, 1, 1/4], Safety [1/2, 4, 1]; \(RI = 0.58\).</p>
+<div class="chk-row">\(w_{\text{Price}}\) = <input data-key="g10_w1"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">\(w_{\text{Safety}}\) = <input data-key="g10_w3"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">\(\lambda_{\max}\) = <input data-key="g10_lmax"> <button class="btn">check</button><span class="fb"></span></div>
+<div class="chk-row">\(CR\) = <input data-key="g10_cr"> <button class="btn">check</button><span class="fb"></span></div>
+</div>
+<details class="sol"><summary>Solution as tables</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Normalised</th><th>Price</th><th>Comfort</th><th>Safety</th><th>\(w\) (row avg)</th></tr>
+<tr><td class="rl">column sum</td><td>5/3</td><td>11</td><td>13/4</td><td></td></tr>
+<tr><td class="rl">Price</td><td>0.6000</td><td>0.5455</td><td>0.6154</td><td class="k-b">0.5869</td></tr>
+<tr><td class="rl">Comfort</td><td>0.1000</td><td>0.0909</td><td>0.0769</td><td>0.0893</td></tr>
+<tr><td class="rl">Safety</td><td>0.3000</td><td>0.3636</td><td>0.3077</td><td class="k-b">0.3238</td></tr>
+</table></div>
+<div class="tbl-wrap"><table class="mx">
+<tr><th>Row</th><th>\((Aw)_i\)</th><th>\((Aw)_i / w_i\)</th></tr>
+<tr><td class="rl">Price</td><td>\(0.5869 + 6(0.0893) + 2(0.3238) = 1.7702\)</td><td>3.016</td></tr>
+<tr><td class="rl">Comfort</td><td>\(0.0978 + 0.0893 + 0.0809 = 0.2680\)</td><td>3.002</td></tr>
+<tr><td class="rl">Safety</td><td>\(0.2935 + 0.3571 + 0.3238 = 0.9744\)</td><td>3.009</td></tr>
+</table></div>
+<p>\(\lambda_{\max} = 3.009\), \(CI = 0.0046\), \(CR = 0.0046/0.58 = 0.008 \le 0.1\): consistent. (Keep 4 decimals throughout; rounding \(w\) early shifts the third decimal of \(\lambda_{\max}\).)</p>
+</div></details>
+<div class="rule"><b>Rule:</b> normalise columns, average rows, then \(Aw\) with the <b>original</b> matrix, divide by \(w\), average. CR uses the RI the question gives.</div>
+<div class="refs"><b>Source:</b> <a class="cite" href="../../resources/part-3/decision-analysis-ahp.pdf#page=11" data-pages="decision-analysis-ahp:11,12,13,14,15,16,17,18,19,20,21,22,23,24">AHP pp. 11&ndash;24 (pairwise matrix, synthesis)</a> &middot; <a class="cite" href="../../resources/part-3/decision-analysis-ahp.pdf#page=25" data-pages="decision-analysis-ahp:25,26,27,28,29,30,31">pp. 25&ndash;31 (CR, RI)</a></div>
+</div>
+
+</main>
+</div>
+<dialog id="srcDlg"><div class="row" style="justify-content:space-between;position:sticky;top:-14px;background:var(--surface);padding:6px 0;z-index:2;border-bottom:1px solid var(--border)"><b id="srcTitle"></b><span><a id="srcOpen" target="_blank">Open PDF</a> <button class="btn" id="srcClose">Close</button></span></div><div id="srcImgs"></div></dialog>
+<script type="application/json" id="keys">{"g1_x1": 4.0, "g1_l2": -6.0, "g1_f": 36.0, "g1_df": -3.0, "g2_z": 20.0, "g2_y1": 1.6667, "g2_cut": 3.0, "g2_zcut": 15.0, "g3_c31": 20.0, "g3_u3": -4.0, "g3_r13": 0.0, "g3_cost": 1240.0, "g4_q11": -3.0, "g4_pi0": 0.36, "g4_pi2": 0.16, "g4_R": 1.44, "g4_T1": 20.0, "g5_lap": "A3", "g5_mmr": "A1", "g5_reg1": 30.0, "g5_c": 0.4667, "g6_p40": 0.0656, "g6_p01": 0.1255, "g6_ET": 1.2872, "g7_wsep": 30.0, "g7_p0": 0.0562, "g7_wm": 12.4719, "g7_block": 0.1734, "g8_root": 11.25, "g8_n2": 10.5, "g8_act": "fathom: bound", "g8_z": 10.0, "g9_mu": 1.0, "g9_f": 0.5, "g9_22": "No", "g9_df": -0.2, "g10_w1": 0.5869, "g10_w3": 0.3238, "g10_lmax": 3.0092, "g10_cr": 0.0079}</script>
+<script>
+(function () {
+  var KEY = 'ee6204-final-gap-drill-v1';
+  var KEYS = JSON.parse(document.getElementById('keys').textContent);
+  var WRONG_HINTS = {
+      "g5_lap:A1": "A1 and A2 both average 30; A3 averages 33.3.",
+      "g5_lap:A2": "A2 averages (80 + 20 - 10)/3 = 30 < 33.3 for A3.",
+      "g5_mmr:A2": "A2's worst regret is 35 (in S3); A1's is only 30.",
+      "g5_mmr:A3": "A3's worst regret is 40 (in S1, 80 - 40).",
+      "g8_act:branch again": "LP z = 10 is the most any integer point below this node can reach, and the incumbent already has 10.",
+      "g8_act:fathom: integer": "(1, 3.5) is not integer; the reason to stop is the bound.",
+      "g8_act:fathom: infeasible": "The LP is feasible: (1, 3.5) satisfies both constraints.",
+      "g9_22:Yes": "grad f = (-2, 0) cannot equal -mu(1, 1): the two rows need mu = 2 and mu = 0."
+  };
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+  function parseNum(s) {
+    s = (s || '').trim();
+    var m = s.match(/^(-?[\d.]+)\s*\/\s*(-?[\d.]+)$/);
+    if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+    return parseFloat(s);
+  }
+
+  var checks = [];
+  document.querySelectorAll('.card[data-k]').forEach(function (card) {
+    card.querySelectorAll('.chk-row button').forEach(function (btn) {
+      var field = btn.previousElementSibling;
+      var fb = btn.nextElementSibling;
+      var id = field.dataset.key;
+      var ans = KEYS[id];
+      var isSelect = field.tagName === 'SELECT';
+      function evalAns() {
+        if (isSelect) return field.value === ans;
+        var v = parseNum(field.value);
+        return isFinite(v) && Math.abs(v - ans) <= Math.max(0.0015, Math.abs(ans) * 0.0025);
+      }
+      function show(good) {
+        if (good) {
+          fb.textContent = '\u2713 correct';
+          fb.style.color = 'var(--success)';
+        } else {
+          var hint = isSelect && WRONG_HINTS[id + ':' + field.value];
+          fb.textContent = hint ? ('\u2717 ' + hint) : '\u2717 not yet \u2014 recheck the formulas beside the question';
+          fb.style.color = 'var(--danger)';
+        }
+      }
+      checks.push({ id: id, card: card });
+      if (st[id]) { field.value = st[id].v; show(st[id].ok); }
+      function run() {
+        var g = evalAns();
+        st[id] = { v: field.value, ok: g };
+        save(); show(g); refresh();
+      }
+      btn.addEventListener('click', run);
+      if (!isSelect) field.addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
+    });
+  });
+
+  var toc = document.getElementById('toc-links');
+  var secs = Array.prototype.map.call(document.querySelectorAll('main h2[id]'), function (h) {
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.innerHTML = '<span>' + h.firstChild.textContent.trim() + '</span><span class="sc"></span>';
+    toc.appendChild(a);
+    var cards = [];
+    var n = h.nextElementSibling;
+    while (n && n.tagName !== 'H2') {
+      if (n.matches('.card[data-k]')) cards.push(n);
+      n = n.nextElementSibling;
+    }
+    return { a: a, cards: cards };
+  });
+
+  function refresh() {
+    var tot = 0, ok = 0;
+    secs.forEach(function (s) {
+      var t = 0, o = 0;
+      checks.forEach(function (c) {
+        if (s.cards.indexOf(c.card) >= 0) { t++; if (st[c.id] && st[c.id].ok) o++; }
+      });
+      var sc = s.a.querySelector('.sc');
+      sc.textContent = o + '/' + t;
+      sc.classList.toggle('ok', t > 0 && o === t);
+      tot += t; ok += o;
+    });
+    document.querySelectorAll('.card[data-k]').forEach(function (card) {
+      var mine = checks.filter(function (c) { return c.card === card; });
+      card.classList.toggle('done', mine.length > 0 && mine.every(function (c) { return st[c.id] && st[c.id].ok; }));
+    });
+    document.getElementById('score').textContent = ok;
+    document.getElementById('total').textContent = tot;
+  }
+  refresh();
+
+  document.getElementById('reset').onclick = function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  };
+  var root = document.documentElement;
+  try { var th = localStorage.getItem('ee6204-theme'); if (th) root.dataset.theme = th; } catch (e) {}
+  document.getElementById('theme').onclick = function () {
+    var n = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = n;
+    try { localStorage.setItem('ee6204-theme', n); } catch (e) {}
+  };
+
+  var dlg = document.getElementById('srcDlg');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-pages]');
+    if (!a) return;
+    e.preventDefault();
+    var parts = a.dataset.pages.split(':'), box = document.getElementById('srcImgs');
+    box.innerHTML = '';
+    parts[1].split(',').forEach(function (p) {
+      var img = document.createElement('img');
+      img.loading = 'lazy';
+      img.alt = parts[0] + ' page ' + p;
+      img.src = (parts[0].indexOf('test-final') === 0 ? 'ntu-only/' : 'final-pages/') + parts[0] + '-p' + ('00' + p).slice(-3) + '.jpg';
+      box.appendChild(img);
+    });
+    var t = a.cloneNode(true);
+    t.querySelectorAll('.katex-mathml').forEach(function (m) { m.remove(); });
+    document.getElementById('srcTitle').textContent = t.textContent;
+    document.getElementById('srcOpen').href = a.getAttribute('href');
+    dlg.showModal();
+  });
+  document.getElementById('srcClose').onclick = function () { dlg.close(); };
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>
