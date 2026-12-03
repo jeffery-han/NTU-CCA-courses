@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE6204 Final — Equation Quick Glance</title>
+<link rel="stylesheet" href="quiz-assets/katex/katex.min.css">
+<style>:root {
+  --bg: #f6f7f9; --surface: #fff; --surface-2: #eef1f5; --text: #14181f; --muted: #5b6472; --border: #d8dee7;
+  --accent: #1f6feb; --accent-soft: #e5efff; --success: #17794b; --success-soft: #e2f5ec;
+  --warning: #9a6200; --warning-soft: #fdf1dc; --danger: #b32130; --danger-soft: #fdeaec;
+  --teal: #0b7285; --teal-soft: #e3fafc; --purple: #6741d9; --purple-soft: #f3f0ff;
+  --radius: 14px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1117; --surface: #161b23; --surface-2: #1d232d; --text: #e7ecf3; --muted: #99a3b3; --border: #2a323e;
+  --accent: #6ea8ff; --accent-soft: #17233a; --success: #56d39b; --success-soft: #10281f;
+  --warning: #e5b567; --warning-soft: #2b2113; --danger: #ff8189; --danger-soft: #2e1519;
+  --teal: #66d9e8; --teal-soft: #0f2930; --purple: #b197fc; --purple-soft: #23193d; } }
+:root[data-theme="dark"] {
+  --bg: #0e1117; --surface: #161b23; --surface-2: #1d232d; --text: #e7ecf3; --muted: #99a3b3; --border: #2a323e;
+  --accent: #6ea8ff; --accent-soft: #17233a; --success: #56d39b; --success-soft: #10281f;
+  --warning: #e5b567; --warning-soft: #2b2113; --danger: #ff8189; --danger-soft: #2e1519;
+  --teal: #66d9e8; --teal-soft: #0f2930; --purple: #b197fc; --purple-soft: #23193d; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+h1 { font-size: 1.65rem; margin: 0 0 .4rem; }
+h2 { font-size: 1.28rem; margin: 2.5rem 0 .5rem; padding-top: .75rem; border-top: 2px solid var(--border); }
+h3 { font-size: 1.08rem; margin: 0 0 .6rem; }
+p { margin: .5rem 0; }
+.sub { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin: 16px 0; }
+.prov { display: inline-block; font-size: .71rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-radius: 999px; padding: 1px 9px; vertical-align: middle; text-decoration: none !important; line-height: 1.5; }
+.prov.appx { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); cursor: zoom-in; }
+.prov.qgiven { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal); }
+.prov.base { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+.prov.derived { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning); }
+.tbl-wrap { overflow-x: auto; margin: 10px 0; }
+table.sym { width: 100%; border-collapse: collapse; font-size: .91rem; }
+table.sym th, table.sym td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.sym th { background: var(--surface-2); font-weight: 600; color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .03em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+  .card { padding: 14px 14px; }
+}
+.rule { background: var(--success-soft); border-left: 3px solid var(--success); border-radius: 8px; padding: 9px 13px; margin: 12px 0 6px; font-size: .95rem; }
+.eqr td:nth-child(2) { min-width: 15em; }
+.eqr tr.grp td { background: var(--surface-2); font-weight: 700; color: var(--accent); }
+.eqr td:nth-child(3), .eqr td:nth-child(4) { white-space: nowrap; }
+main { max-width: 980px; margin: 0 auto; padding: 20px 14px 60px; }
+ol.traps li { margin: .35rem 0; }
+</style>
+<script defer src="quiz-assets/katex/katex.min.js"></script>
+<script defer src="quiz-assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="quiz-assets/render-math.js"></script>
+</head>
+<body>
+<main>
+<h1>EE6204 Final &mdash; Equation Quick Glance</h1>
+<p class="sub">One screen to read right before the test. Only <span class="prov appx">Appendix A</span> rows are printed in the exam; <span class="prov base">Base</span> = memorize, <span class="prov derived">Derived</span> = rebuild from a base row. Unofficial study aid; formulas follow the cited slides. Drills: <code>final-primer-review.html</code>, <code>final-relearn-2025-26-s2.html</code>.</p>
+<div class="card rule"><h3>Your traps from the 2025-26 S2 sitting (51.5/100)</h3><ol class="traps"><li><b>Queues (M/M/m vs one fast M/M/1):</b> fill the 4&times;2 table \(L, Q, W, D\) from Appendix A. One fast server wins \(L, W\); \(m\) servers win \(Q, D\). Pick \(W\) and name the option.</li>
+<li><b>Dual:</b> write the recipe first, then end with &ldquo;\(w^* = \dots,\ g^* = \dots\)&rdquo;.</li>
+<li><b>All primal costs +&Delta;:</b> they are the dual RHS &rarr; check \(B^{-1}c(\Delta) \ge 0\).</li>
+<li><b>DTMC:</b> finish the numbers. Equal rows of \(P\) &rArr; lump them; \(P^3\) as three steps \(\pi(n+1) = \pi(n)P\).</li>
+<li><b>Option fee threshold:</b> (value with option) &minus; (best of <i>all</i> other branches, incl. same site without option).</li>
+<li><b>Contingent fee &beta;:</b> cancel the shared branch, divide by its probability, isolate \(\sqrt{W-\beta}\), square.</li>
+<li><b>Graphical LP:</b> scaled axes, intercepts, every corner in a table.</li></ol></div>
+<div class="card"><div class="tbl-wrap"><table class="sym eqr">
+<tr><th>What it gives</th><th>Equation</th><th>Status</th><th>Source</th></tr>
+<tr class="grp"><td colspan="4">Q1 &middot; LP, sensitivity, transportation, B&amp;B</td></tr>
+<tr><td>Slack form</td><td>\(A^*X^* \le B \ \to\ AX = B,\ \ A = [A^* \mid I],\ \ C^T = [C^{*T} \mid 0]\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Basic solution</td><td>\(S = A_B^{-1},\quad X_B = SB \ge 0\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Shadow prices</td><td>\(y^T = C_B^TS\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Optimal value</td><td>\(z^* = C_B^TX_B = C_B^TSB = y^TB\)</td><td><span class="prov derived">Derived</span></td><td></td></tr>
+<tr><td>Reduced cost (max)</td><td>\(y^TA^*_j - c_j \ge 0\ \ \forall j \Rightarrow\) optimal</td><td><span class="prov derived">Derived</span></td><td></td></tr>
+<tr><td>RHS change \(B_c\)</td><td>basis stays while \(SB_c \ge 0\); then \(z^* = y^TB_c\)</td><td><span class="prov derived">Derived</span></td><td></td></tr>
+<tr><td>Cost change \(C^*_c\)</td><td>\(y_c^T = C_{B,c}^TS\); basis stays while every \(y_c^TA^*_j - c_{j,c} \ge 0\) and \(y_c \ge 0\)</td><td><span class="prov derived">Derived</span></td><td>Lec 2 pp. 48&ndash;58</td></tr>
+<tr><td>Dual</td><td>\(\max C^{*T}X^*,\ A^*X^* \le B,\ X^* \ge 0\ \Leftrightarrow\ \min B^Ty,\ A^{*T}y \ge C^*,\ y \ge 0\); equal optima</td><td><span class="prov base">Base</span></td><td>Lec 2 pp. 41&ndash;47</td></tr>
+<tr><td>Dual of a min (&ge; rows)</td><td>\(\min c^Tx,\ Ax \ge b,\ x \ge 0\ \Leftrightarrow\ \max b^Tw,\ A^Tw \le c,\ w \ge 0\)</td><td><span class="prov base">Base</span></td><td>Lec 2 pp. 41&ndash;47</td></tr>
+<tr><td>Primal cost change via dual</td><td>primal costs \(=\) dual RHS: basis stays while \(B^{-1}c(\Delta) \ge 0\) (\(B^{-1}\) = slack columns of final dual tableau)</td><td><span class="prov derived">Derived</span></td><td>Lec 2 pp. 48&ndash;58</td></tr>
+<tr><td>Ratio test</td><td>\(\min_i b_i/a_{ik}\) over rows with \(a_{ik} \gt 0\) only</td><td><span class="prov base">Base</span></td><td>Lec 1</td></tr>
+<tr><td>Potentials</td><td>\(u_i + v_j = c_{ij}\) on basic cells; set one to 0</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Reduced cost (transport)</td><td>\(\bar c_{ij} = c_{ij} - u_i - v_j\); all \(\ge 0 \Rightarrow\) optimal</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Pivot</td><td>\(\theta = \min(-\text{cells on loop})\); new cost \(=\) old \(+\ \bar c\,\theta\); \(m + n - 1\) basic cells</td><td><span class="prov derived">Derived</span></td><td></td></tr>
+<tr><td>B&amp;B fathom (max)</td><td>integer optimum, or infeasible, or \(z_{LP} \le\) incumbent</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr class="grp"><td colspan="4">Q2 &middot; Lagrange (equality constraints)</td></tr>
+<tr><td>Lagrangian</td><td>\(L = f + \sum_i\lambda_ih_i\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>First order</td><td>\(\nabla f + \sum_i\lambda_i\nabla h_i = 0,\quad h_i(X^*) = 0\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Second order</td><td>\(M = \{Y : \nabla h_i^TY = 0\}\); \(Y^T\nabla^2_{xx}L\,Y \gt 0\) on \(M\) \(\Rightarrow\) min; \(\nabla^2_{xx}L = H_f + \sum\lambda_iH_{h_i}\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Sensitivity</td><td>\(h_i = h'_i - \alpha_i\): \(\Delta f^* \approx -\sum_i\lambda_i^*\,\Delta\alpha_i\)</td><td><span class="prov base">Base</span></td><td>Lec 4 pp. 139&ndash;141</td></tr>
+<tr class="grp"><td colspan="4">Q3 &middot; Inventory DTMC</td></tr>
+<tr><td>Poisson demand</td><td>\(P(D = k) = e^{-\lambda}\lambda^k/k!,\quad P(D \ge k) = 1 - \sum_{i=0}^{k-1}P(D = i)\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Stock update</td><td>\(X_{n+1} = \max(0,\ I_{\text{start}} - D)\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>TPM entries</td><td>\(p_{ij} = P(D = I_{\text{start}} - j)\) for \(1 \le j \le I_{\text{start}}\); \(p_{i0} = P(D \ge I_{\text{start}})\)</td><td><span class="prov derived">Derived</span></td><td></td></tr>
+<tr><td>\(n\) steps, steady state</td><td>\(\pi(n) = \pi(0)P^n;\quad Y = YP,\ \sum_jy_j = 1\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Mean stay in state \(i\)</td><td>\(E(T_i) = 1/(1 - p_{ii})\)</td><td><span class="prov base">Base</span></td><td>Lec 1 pp. 20&ndash;24</td></tr>
+<tr class="grp"><td colspan="4">Q4 &middot; CTMC and queues</td></tr>
+<tr><td>Generator</td><td>\(q_{ij}\) = rate \(i \to j\); rows of \(Q\) sum to 0; \(\pi Q = 0\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Rate balance</td><td>(total exit rate of \(i\))\(\,\pi_i = \sum_k(\text{rate } k \to i)\,\pi_k\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Birth&ndash;death</td><td>\(\pi_k\lambda_k = \pi_{k+1}\mu_{k+1}\)</td><td><span class="prov derived">Derived</span></td><td></td></tr>
+<tr><td>Production rate</td><td>\(R = p\,\pi_1\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Little's law (not in Appendix A)</td><td>\(L = \lambda W,\quad Q = \lambda D,\quad W = D + 1/\mu\)</td><td><span class="prov base">Base</span></td><td>Lec 2 pp. 4&ndash;16</td></tr>
+<tr><td>M/M/1</td><td>\(\rho = \tfrac{\lambda}{\mu},\ L = \tfrac{\lambda}{\mu-\lambda},\ Q = \tfrac{\lambda^2}{\mu(\mu-\lambda)},\ W = \tfrac{1}{\mu-\lambda},\ D = \tfrac{\lambda}{\mu(\mu-\lambda)}\)</td><td><span class="prov appx">Appendix A</span></td><td></td></tr>
+<tr><td>M/M/m</td><td>\(\rho = \tfrac{\lambda}{m\mu},\ \pi_0 = \Bigl[\tfrac{(m\rho)^m}{m!(1-\rho)} + \sum_{k=0}^{m-1}\tfrac{(m\rho)^k}{k!}\Bigr]^{-1},\ Q = \tfrac{\rho(m\rho)^m\pi_0}{m!(1-\rho)^2},\ L = Q + \tfrac{\lambda}{\mu}\)</td><td><span class="prov appx">Appendix A</span></td><td></td></tr>
+<tr class="grp"><td colspan="4">Q5 &middot; Decision analysis</td></tr>
+<tr><td>AHP weights</td><td>normalise columns, average rows \(\to w\)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Consistency</td><td>\(\lambda_{\max} = \tfrac1n\sum_i(Aw)_i/w_i,\ CI = \tfrac{\lambda_{\max}-n}{n-1},\ CR = \tfrac{CI}{RI} \le 0.1\) (\(RI\) given)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Composite</td><td>\(P_i = \sum_jw_j\,p_{ij}\); 2&times;2 with ratio \(a\): \(p = [\tfrac{a}{a+1},\ \tfrac{1}{a+1}]\)</td><td><span class="prov derived">Derived</span></td><td></td></tr>
+<tr><td>Fold-back</td><td>&#9675; \(= \sum p\cdot\)value; &square; \(=\) max; \(EVSI = EVWSI - EVWOI\) (fee 0 in EVWSI)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Utility</td><td>\(u(CE) = E[u(L)],\quad RP = EV - CE\) (\(\gt 0\) averse)</td><td><span class="prov base">Base</span></td><td></td></tr>
+<tr><td>Uncertainty (payoffs)</td><td>maximin \(\max_i\min_jg_{ij}\); maximax \(\max_i\max_jg_{ij}\); Laplace \(\max_i\tfrac1m\sum_jg_{ij}\)</td><td><span class="prov base">Base</span></td><td>Uncertainty pp. 2&ndash;15</td></tr>
+<tr><td>Hurwicz (payoffs)</td><td>\(H_i = C_{\text{opt}}\max_jg_{ij} + (1 - C_{\text{opt}})\min_jg_{ij}\), choose max \(H_i\)</td><td><span class="prov base">Base</span></td><td>Uncertainty pp. 2&ndash;15</td></tr>
+<tr><td>Savage regret</td><td>\(r_{ij} = |g_j^* - g_{ij}|\) (\(g_j^*\) = column best), then \(\min_i\max_jr_{ij}\)</td><td><span class="prov base">Base</span></td><td>Uncertainty pp. 2&ndash;15</td></tr>
+</table></div>
+<p class="sub">For a <b>cost</b> table flip each criterion: minimax for pessimism, minimin for optimism, swap max/min inside Hurwicz; regret uses the column <b>smallest</b> cost as \(g_j^*\).</p></div>
+</main>
+</body>
+</html>
