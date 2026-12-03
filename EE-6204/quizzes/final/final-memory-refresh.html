@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE6204 Final — Memory Refresh</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#14181f;--mu:#5b6472;--bd:#d8dee7;--ac:#1f6feb;--ok:#17794b;--oks:#e2f5ec;--wa:#9a6200;--was:#fdf1dc;--da:#b32130;--das:#fdeaec}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1117;--card:#161b23;--tx:#e7ecf3;--mu:#99a3b3;--bd:#2a323e;--ac:#6ea8ff;--ok:#56d39b;--oks:#10281f;--wa:#e5b567;--was:#2b2113;--da:#ff8189;--das:#2e1519}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.55rem;margin:0 0 .3rem}
+h2{font-size:1.2rem;margin:0 0 .4rem}
+.sub{color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 18px;margin:14px 0}
+.ask{color:var(--mu);font-style:italic;margin:.2rem 0 .6rem}
+ol,ul{margin:.3rem 0;padding-left:1.3rem}
+li{margin:.2rem 0}
+code,.m{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+td,th{border-bottom:1px solid var(--bd);padding:5px 8px;text-align:left;vertical-align:top}
+th{color:var(--mu);font-size:.8rem;text-transform:uppercase}
+.tag{font-size:.7rem;font-weight:700;border-radius:99px;padding:0 7px;border:1px solid}
+.b{color:var(--da);background:var(--das)} .d{color:var(--wa);background:var(--was)} .g{color:var(--ok);background:var(--oks)}
+.trap{background:var(--das);border-left:3px solid var(--da);border-radius:8px;padding:7px 12px;margin:8px 0}
+.win{background:var(--oks);border-left:3px solid var(--ok);border-radius:8px;padding:7px 12px;margin:8px 0}
+details{margin:6px 0}summary{cursor:pointer;color:var(--ac)}
+nav a{margin-right:10px}
+</style>
+</head>
+<body><main>
+<h1>EE6204 Final — Memory Refresh</h1>
+<p class="sub">Read top to bottom in ~20 minutes. One card per exam slot, in the order every official paper uses (5 questions × 20 marks, 3 h, closed book; source: <code>final-intel.md</code> slot table, five NTU Library finals). Tags: <span class="tag b">base</span> memorize · <span class="tag d">derived</span> rebuild from a base line · <span class="tag g">Appx A</span> printed in the exam. Unofficial study aid; deeper drills: <a href="final-relearn-2025-26-s2.html">relearn page</a>, <a href="final-primer-review.html">primer review</a>, <a href="final-equation-glance.html">equation glance</a>.</p>
+<nav><a href="#plan">Plan</a><a href="#q1">Q1 LP</a><a href="#q2">Q2 Dual/NLP</a><a href="#q3">Q3 Markov</a><a href="#q4">Q4 Queues</a><a href="#q5">Q5 Decisions</a><a href="#recall">Recall</a></nav>
+
+<div class="card" id="plan">
+<h2>Pass plan (my advice, not official)</h2>
+<p>Your 2025-26 S2 sitting: 51.5/100, and <b>36 of the 48.5 lost marks were blank or unfinished</b>, not wrong. Finishing the numbers is the fastest way to pass.</p>
+<ul>
+<li>36 min per question. At 30 min, write the method for what is left and move on: set-ups earn marks (Q5(b) set-up alone got 5/8).</li>
+<li>Every part ends with one boxed line: <i>“x* = …, z* = …”</i>, <i>“choose Option 2 because W is lower”</i>.</li>
+<li>Start with Q4 (formulas are printed) and Q5 (you scored 14/20), then Q1, Q3, Q2.</li>
+</ul>
+</div>
+
+<div class="card" id="q1">
+<h2>Q1 · LP: formulate → simplex / graph → sensitivity</h2>
+<p class="ask">Typical: “Formulate to maximize profit (5) … solve by simplex / graphically (12–15) … how far can budget/cost change? (3–5)”</p>
+<table>
+<tr><th>Step</th><th>What to write</th><th></th></tr>
+<tr><td>Formulate</td><td>Define x₁, x₂… in words · max z = Σ cⱼxⱼ · each resource row ≤ limit · x ≥ 0</td><td><span class="tag b">base</span></td></tr>
+<tr><td>Simplex (max)</td><td>Add slacks. Entering = most negative entry in z-row. Ratio test: min bᵢ/aᵢₖ over rows with <b>aᵢₖ &gt; 0 only</b>. Pivot. Stop when z-row ≥ 0.</td><td><span class="tag b">base</span></td></tr>
+<tr><td>Graphical</td><td>Scaled axes, both intercepts per line, shade, <b>table of every corner</b> with its z. Corner = solve the two line equations.</td><td><span class="tag b">base</span></td></tr>
+<tr><td>Read final tableau</td><td>S = B⁻¹ = columns under the slacks. Shadow prices yᵀ = C_Bᵀ S = z-row under slacks. z* = yᵀb.</td><td><span class="tag d">derived from X_B = B⁻¹b</span></td></tr>
+<tr><td>RHS b changes</td><td>Basis stays while S·b(Δ) ≥ 0; then z* = yᵀ b(Δ).</td><td><span class="tag d">derived: X_B = Sb must stay feasible</span></td></tr>
+<tr><td>Cost c changes</td><td>Recompute y = C_Bᵀ S; basis stays while every reduced cost yᵀAⱼ − cⱼ ≥ 0.</td><td><span class="tag d">derived: optimality test</span></td></tr>
+<tr><td>Transportation</td><td>uᵢ + vⱼ = cᵢⱼ on basic cells (set u₁ = 0); c̄ᵢⱼ = cᵢⱼ − uᵢ − vⱼ; all ≥ 0 ⇒ optimal; else loop, θ = min of “−” cells; m+n−1 basic cells.</td><td><span class="tag b">base</span></td></tr>
+</table>
+<div class="trap">Your traps: pivoting on a −1 entry; writing 5/6 for 60/50 = 6/5; unscaled sketch with no corner table.</div>
+</div>
+
+<div class="card" id="q2">
+<h2>Q2 · Duality + sensitivity, or Lagrange</h2>
+<p class="ask">Latest paper: “Write the dual of this min LP (≥ rows), solve by simplex (10); all costs +Δ, range keeping basis (10).” Earlier papers: Lagrange with 2 equality constraints + Δf*.</p>
+<table>
+<tr><th>Item</th><th>Rule</th><th></th></tr>
+<tr><td>Dual recipe</td><td><span class="m">min cᵀx, Ax ≥ b, x ≥ 0 ⇔ max bᵀw, Aᵀw ≤ c, w ≥ 0</span>. Rows ↔ variables, RHS ↔ costs, transpose A. Optima equal.</td><td><span class="tag b">base</span></td></tr>
+<tr><td>Primal from dual tableau</td><td>Primal x* = z-row entries under the dual’s slacks.</td><td><span class="tag d">derived: complementary slackness</span></td></tr>
+<tr><td>All primal costs +Δ</td><td>Primal costs = dual RHS. New dual RHS: B⁻¹·c(Δ) ≥ 0, B⁻¹ = slack columns of final dual tableau. Solve each row for Δ.</td><td><span class="tag d">derived: RHS-change rule on the dual</span></td></tr>
+<tr><td>Lagrangian</td><td>L = f + Σ λᵢhᵢ; ∇ₓL = 0 and hᵢ = 0 → solve for x*, λ*.</td><td><span class="tag b">base</span></td></tr>
+<tr><td>2nd order</td><td>On M = {Y: ∇hᵢᵀY = 0}: Yᵀ(H_f + Σλᵢ H_hᵢ)Y &gt; 0 ⇒ min, &lt; 0 ⇒ max.</td><td><span class="tag b">base</span></td></tr>
+<tr><td>Δf*</td><td>Write hᵢ = h′ᵢ − αᵢ; Δf* ≈ −Σ λᵢ* Δαᵢ (Lec 4 pp. 139–141).</td><td><span class="tag b">base</span></td></tr>
+</table>
+<div class="trap">Your traps: “Cᵀw ≤ A” (wrong shape — A always goes transposed on the left); never stating w*, g*; leaving the +Δ part blank.</div>
+</div>
+
+<div class="card" id="q3">
+<h2>Q3 · Markov chain (inventory DTMC, sometimes CTMC)</h2>
+<p class="ask">Typical: “State space + P (5–9); steady state and meaning (4–8); n-step probability (7); sojourn time (3).”</p>
+<table>
+<tr><th>Item</th><th>Rule</th><th></th></tr>
+<tr><td>Poisson demand</td><td>P(D=k) = e^{−λ}λᵏ/k!; P(D≥k) = 1 − Σ_{i&lt;k} P(D=i)</td><td><span class="tag b">base</span></td></tr>
+<tr><td>Build P</td><td>State = stock at end of period. Row i: next stock = (restock level) − D, floored at 0; the “0” column collects P(D ≥ stock). Each row sums to 1.</td><td><span class="tag b">base</span></td></tr>
+<tr><td>Steady state</td><td>π = πP, Σπ = 1. Drop one balance equation. Equal rows in P ⇒ lump those states.</td><td><span class="tag b">base</span></td></tr>
+<tr><td>n-step</td><td>π(n) = π(0)Pⁿ — do it as n row-vector × P steps, not a full matrix power.</td><td><span class="tag d">derived from π(n+1)=π(n)P</span></td></tr>
+<tr><td>Sojourn</td><td>E(Tᵢ) = 1/(1 − pᵢᵢ) periods</td><td><span class="tag d">derived: geometric stay</span></td></tr>
+<tr><td>CTMC</td><td>Q rows sum to 0; πQ = 0; rate in = rate out per state. Birth–death: πₖ = π₀ Π (λⱼ/μⱼ₊₁).</td><td><span class="tag b">base</span></td></tr>
+</table>
+<div class="trap">Your trap: equations written, never solved. Always finish with numbers <b>and</b> a sentence of meaning (“sold out at 22 % of month-ends”).</div>
+</div>
+
+<div class="card" id="q4">
+<h2>Q4 · Queues: m slow servers vs one fast server (5 of 5 papers)</h2>
+<p class="ask">Typical: “Identify models; find L, Q, W, D for each (12); compare (4); which measure matters, recommend (4).”</p>
+<table>
+<tr><th>Item</th><th>Rule</th><th></th></tr>
+<tr><td>Identify</td><td>m parallel servers rate μ → M/M/m. One team m× faster → M/M/1 with mμ. m separate lines → m × M/M/1 with λ/m.</td><td><span class="tag b">base</span></td></tr>
+<tr><td>M/M/1</td><td>ρ = λ/μ &lt; 1; L = ρ/(1−ρ); Q = ρ²/(1−ρ); W = 1/(μ−λ); D = ρ/(μ−λ)</td><td><span class="tag g">Appx A</span></td></tr>
+<tr><td>M/M/m</td><td>π₀, Q from Appendix A; then D = Q/λ, W = D + 1/μ, L = λW</td><td><span class="tag g">Appx A</span></td></tr>
+<tr><td>Little</td><td>L = λW, Q = λD, W = D + 1/μ</td><td><span class="tag b">base</span></td></tr>
+<tr><td>Compare rule</td><td><b>One fast server wins L and W; m servers win Q and D.</b></td><td><span class="tag d">derived: fast server never idles part-capacity</span></td></tr>
+</table>
+<p>Answer layout: a 4-row × 2-column table (L, Q, W, D × option), units in minutes, then <i>“Customers care about total time W → choose the fast single server.”</i></p>
+<div class="win">Check numbers (2025-26 S2 key, verified by checker): M/M/1 μ=60/h, λ=50/h → L=5, Q=4.167, W=6 min, D=5 min. M/M/3 μ=20/h → L=6.011, Q=3.511, W=7.21, D=4.21 min.</div>
+</div>
+
+<div class="card" id="q5">
+<h2>Q5 · Decision analysis</h2>
+<p class="ask">Typical: “Decision tree + fee threshold (12); √x utility max fee (8)” or “pessimism / optimism / Laplace / regret / Hurwicz ranges.”</p>
+<table>
+<tr><th>Item</th><th>Rule</th><th></th></tr>
+<tr><td>Tree fold-back</td><td>Right to left: chance node = Σ p·value; decision node = max. Mark chosen branch.</td><td><span class="tag b">base</span></td></tr>
+<tr><td>Fee threshold</td><td>Max fee = (value with option) − (best of <b>all</b> other branches, incl. same choice without the option).</td><td><span class="tag d">derived: indifference</span></td></tr>
+<tr><td>Utility</td><td>EU = Σ p·U(wealth); CE = U⁻¹(EU); RP = EV − CE. With √x: CE = (EU)².</td><td><span class="tag b">base</span></td></tr>
+<tr><td>Max fee β</td><td>Set EU(pay β) ≥ EU(don’t): cancel shared branches, divide by the probability, isolate √(W − β), square.</td><td><span class="tag d">derived from EU comparison</span></td></tr>
+<tr><td>Criteria</td><td>Pessimism = max of row minima · Optimism = max of row maxima · Laplace = max row average · Regret = column best − entry, pick min of max regret · Hurwicz = α·max + (1−α)·min</td><td><span class="tag b">base</span></td></tr>
+<tr><td>Info value</td><td>EVPI = EV with perfect info − EV without; EVSI = EVWSI − EVWOI</td><td><span class="tag b">base</span></td></tr>
+<tr><td>AHP (0 of 5, low)</td><td>Normalize columns, average rows → weights; λmax; CI = (λmax − n)/(n − 1); CR = CI/RI ≤ 0.1 (RI given)</td><td><span class="tag b">base</span></td></tr>
+</table>
+<div class="trap">Your trap: comparing the partner option with Office (11) instead of Tourist-without-partner (11.5).</div>
+</div>
+
+<div class="card" id="recall">
+<h2>30-second recall (cover, answer, open)</h2>
+<details><summary>Ratio test uses which rows?</summary>Only rows whose pivot-column entry is &gt; 0.</details>
+<details><summary>Where is B⁻¹ in a final tableau?</summary>The columns under the slack variables.</details>
+<details><summary>Dual of min cᵀx, Ax ≥ b, x ≥ 0?</summary>max bᵀw, Aᵀw ≤ c, w ≥ 0.</details>
+<details><summary>Primal costs all +Δ — which dual quantity changes?</summary>The dual RHS; keep B⁻¹c(Δ) ≥ 0. (2025-26 S2: Δ ≥ −12/5.)</details>
+<details><summary>Steady state equations?</summary>π = πP and Σπ = 1; drop one redundant balance equation.</details>
+<details><summary>Fast single server vs m servers?</summary>Fast server: lower L, W. m servers: lower Q, D. Recommend by W.</details>
+<details><summary>Little’s law trio?</summary>L = λW, Q = λD, W = D + 1/μ.</details>
+<details><summary>CE with √x utility?</summary>CE = (Σ p√x)²; RP = EV − CE.</details>
+<details><summary>Regret matrix?</summary>Each entry = best in its column − entry; choose the row with smallest maximum regret.</details>
+</div>
+</main></body></html>
