@@ -3,18 +3,22 @@
 Built 2026-12-04.  Times and exams: `timetable-ay2026-27-s2.md` (official, GSLink).  Rules: `curriculum.md`.
 Difficulty verdicts are **unofficial** student opinion (RedNote, GitHub); treat them as hints, not facts.
 
-## Decision (learner, 2026-12-04): W3
+## Decision (learner, 2026-12-04): E3, all easy
 
-**EE6009 + EE6102 + EE6111 + EE7207**, with no attendance-based course.
+The learner is doing an internship and wants everything as easy as possible; career fit is now the lowest priority.  So EE7207, the only medium-difficulty course in W3, is replaced by EE6010.
 
-| Course | Class (optional) | Final |
-|---|---|---|
-| EE6009 Graduate Professional Internship | – | none (pass/fail) |
-| EE6102 Cyber Security & Blockchain | Fri 18:30 | Fri 23 Apr 2027 14:30–17:30 |
-| EE7207 Neural Networks & Deep Learning | Thu 18:30 | Tue 27 Apr 2027 17:00–20:00 |
-| EE6111 5G Communication & Beyond | Tue 18:30 | Wed 5 May 2027 09:00–12:00 |
+**EE6009 + EE6102 + EE6111 + EE6010**: all easy to pass, no attendance-based course, no exam clash.
 
-Still to do: find the S2 registration and add/drop window (not found on an EEE page); keep the remaining 2 courses for the Special Term (EE6231 RL, EE6230 Multi-Robot) or Aug 2027.
+| Course | Class (optional) | Final | Why easy (unofficial) |
+|---|---|---|---|
+| EE6009 Graduate Professional Internship | – | none (pass/fail) | – |
+| EE6102 Cyber Security & Blockchain | Fri 18:30 | Fri 23 Apr 2027 14:30–17:30 | Common-sense MCQ quiz, essay with no AI check, a revision PDF from the lecturer (R7) |
+| EE6010 Project Mgmt & Technopreneurship | Mon 18:30 | Mon 3 May 2027 13:00–15:00 (2 h) | Essay (AI use reportedly OK) + group report + MCQ/short-answer final "like IELTS"; 0–1 day of revision.  Hard to score high; no official past papers (S1, S2) |
+| EE6111 5G Communication & Beyond | Tue 18:30 | Wed 5 May 2027 09:00–12:00 | Quizzes reuse PPT exercises; final reuses past papers, "most comfortable to revise" (R7); 2 paper quizzes on campus |
+
+Trade-off: taking 3 now leaves 2 courses for later (Special Term or Aug 2027).  The previous choice (W3, with EE7207) is kept below for reference.
+
+Still to do: find the S2 registration and add/drop window (not found on an EEE page).  For the remaining 2 courses (Special Term or Aug 2027), pick by ease again once those timetables are published.
 
 ## Constraints
 
