@@ -8,7 +8,7 @@ Difficulty verdicts are **unofficial** student opinion (RedNote, GitHub); treat 
 - Done in S1: EE6203, EE6204, EE6221, EE6407, which are the 4 specialized electives.  Every remaining course can be any elective.
 - Need 10 courses total → 6 left.  **EE6009 internship is already one of them**, and the limit is 5 courses per semester, so S2 = EE6009 + **3 or 4** others.
 - Rule from the learner: take 4 only if all four are easy to pass; otherwise take 3.
-- Assumption: the internship fills weekdays, so prefer **evening** classes.  Daytime options are marked ☀.
+- Class time does not matter when no attendance is taken (learner, 2026-12-04), so two classes in the same slot are fine too.  What does constrain the plan: **exam clashes**, and **in-person graded events** (attendance marks, quizzes sat on campus).  The ☀ marks below only mean daytime class.
 - Career direction (from the learner's EE6221 CA2 report, Sec. 9): **AI infrastructure for the robot-learning train → deploy → collect → retrain cycle**.  So the plan favours deep learning, foundation models, vision and NLP over power and comms.
 
 ## Candidates
@@ -29,46 +29,38 @@ Difficulty verdicts are **unofficial** student opinion (RedNote, GitHub); treat 
 | EE6010 Project Mgmt & Technopreneurship | Mon eve | Mon 3 May 13:00 | ✗ | Easy to pass, hard to score high | RedNote S1, S2 |
 
 Exam clashes to avoid (same date and time): EE6102 + EE6483; EE6497 + EE7403; EE6285 + EE6406.
-Class clashes: EE7207, EE6406, EE6483 A and EE6516 all run on Thursday evening; EE6405 sits inside Friday evening with EE6102 and EE7403.
+In-person graded events (unofficial, R3): EE6497 has 5 % attendance (online sign-in, reportedly doable remotely, R2) and in-person on-computer quizzes; EE6483's quiz is also on computer on campus; EE6405 has per-lecture mini quizzes (mode unknown).  EE6222 takes no attendance (R2).
 
-## Combinations (checked: no class or exam clash)
+## Combinations (exam clash check only; class times ignored)
 
-**Plan A: 4 courses, evening only, career-first (recommended if EE7208 turns out light)**
-EE6009 + **EE7207 + EE7208 + EE6405 + EE6222**
-- Mon free · Tue EE7208 · Wed EE6222 · Thu EE7207 · Fri EE6405.
-- Only **2 written finals**: Fri 23 Apr (EE6222) and Tue 27 Apr (EE7207), finished by 27 Apr.  EE7208 and EE6405 have no exam.
-- Risk: EE7208's workload is unknown.  If it is project-heavy, coursework piles up mid-semester alongside the internship.
+All plans below have **no exam clash**.  Written finals in brackets; EE6405 and EE7208 have none.
 
-**Plan B: 3 courses, the safe version of A**
-EE6009 + **EE7207 + EE6405 + EE6222**
-- Drops the unknown course.  Two finals (23 and 27 Apr) and one no-exam course.
-- Add EE7208 later only if it reappears; foundation-model skills can also come from the internship.
+| Plan | EE6009 + | Finals | Notes |
+|---|---|---|---|
+| **P1 (recommended)** | EE7207 + EE6405 + EE6483 | 23 Apr, 27 Apr | Every course has an easy or medium reputation.  EE6483 reuses much of the EE6407 ML half (decision trees, k-means, SVM, Bayes, BP), so it costs you less than it costs others |
+| P2 | P1 + EE7208 | 23 Apr, 27 Apr | Same exams as P1; EE7208 adds only coursework, but how much is unknown |
+| P3 | EE7207 + EE6405 + EE6497 | 27 Apr, 30 Apr | Most career-aligned 3; EE6497 has many small tasks + attendance |
+| P4 | P1 + EE6497 | 23, 27, 30 Apr | 4 real courses; fails the "all easy" rule (EE6497) |
+| P5 | EE7207 + EE6405 + EE6222 | 23 Apr, 27 Apr | Previous Plan B; EE6222 reviews conflict |
+| P6 | P1 + EE6222 | 23 Apr ×2 (09:00 + 14:30), 27 Apr | Two finals on one day; not advised |
 
-**Plan C: 4 courses, deep-learning heavy, needs one free weekday morning ☀**
-EE6009 + **EE6497 + EE7207 + EE7208 + EE6405**
-- EE6497 and EE7207 overlap (NN/CNN, probability), so they reinforce each other; EE6497's final is open-book.
-- Finals: 27 Apr (EE7207) and 30 Apr (EE6497).  Cost: Tuesday 09:30–12:20 class, plus a group survey report.
+## Recommendation (revised 2026-12-04, class times ignored)
 
-**Plan D: 4 courses, swap vision for data mining ☀**
-EE6009 + EE7207 + EE7208 + EE6405 + **EE6483 Group B** (Thu morning; Group A clashes with EE7207).
+**Register P1: EE6009 + EE7207 + EE6405 + EE6483.**  Swapping EE6222 for EE6483 is safer for you: EE6483 has easy coursework, a group project and an open-book final, and it overlaps the EE6407 ML material you just studied.  Its catch is the 2-hour final's question volume, so drill speed.
 
-## Recommendation (after the RedNote check, 2026-12-04)
+Go to 4 only through **P2**: check EE7208's assessment in week 1, then add it in add/drop if it is a light project/report course.  It adds no exam and is the closest fit to the career goal.
 
-No 4-course plan meets the "all easy" rule: EE7208 has no reviews at all, EE6222's reviews conflict, and EE6497 has too many graded tasks to count as easy.
-
-**Register Plan B: EE6009 + EE7207 + EE6405 + EE6222.**  Then, in week 1, sit in on EE7208 (Tuesday evening, no clash) and read its assessment breakdown.  If it turns out to be a light project/report course, add it during the add/drop period (Plan A); otherwise stay at 3.  The S2 add/drop dates were not found; confirm them on GSLink before week 1.
-
-If you can spare Tuesday mornings (EE6497 sign-in is reportedly doable remotely), a career-heavier 3-course alternative is EE6009 + **EE7207 + EE6497 + EE6405**.  EE6497 and EE7207 overlap, but EE6497 brings more weekly work.
+If you would rather have the strongest deep-learning base and accept more weekly work, take **P3** instead of P1.
 
 ## Remaining after S2
 
-- Plan A/C/D: 9 of 10 done → 1 left.  Plan B: 8 done → 2 left.
+- A 4-course plan (P2, P4, P6) leaves 1 course; a 3-course plan (P1, P3, P5) leaves 2.
 - Best career fit for the remainder: the Special Term electives **EE6231 Special Topics on Reinforcement Learning** and **EE6230 Multi-Robot Systems** (curriculum list; Special Term timetable not yet published).
 
 ## Open checks
 
 1. EE7208 assessment breakdown: check it in week 1 (no review exists anywhere).
-2. Whether the internship really blocks daytime, and whether lectures are recorded (unverified).
+2. That lectures are recorded or slides suffice, and which quizzes must be sat in person (EE6405 mini quizzes, EE6483 and EE6497 quizzes); this matters only for the internship schedule.
 3. Registration and add/drop dates for S2 (not found on an EEE page; MAE's page lists S1 dates only).
 
 ## Sources
