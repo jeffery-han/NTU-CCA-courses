@@ -329,3 +329,20 @@ Post links:
 - R3 — <https://www.xiaohongshu.com/explore/69fedc00000000001a02dbca>
 - R4 — <https://www.xiaohongshu.com/explore/6a00d7fe000000000702bf8b>
 - R5 — <https://www.xiaohongshu.com/explore/69608cfc00000000220337a8>
+
+### Added 2026-12-04 (attendance and easy-course check)
+
+| ID | Author / title | Date | Likes | Covers |
+|----|----------------|------|-------|--------|
+| R6 | 悯尘 — "EE6405狠狠避雷" (25 comments) | 2026-06-02 | 32 | EE6405 (poster got A-; also A in EE7207) |
+| R7 | 香草慕斯球（ntu版） — "NTU-CE sem1回顾（未出分版）" | 2026-12-03 | 10 | EE6111, EE6102, EE6427, EE6108, EE6122 (AY2026-27 S1) |
+
+- **EE6405 is effectively attendance-based (R6).**  Weekly self-study of notes + recorded video; in class the lecturer extends past the notes for ~30 min, then a mini quiz.  Weights: quizzes 40 % (**8 in-class quizzes**, author's reply), midterm 35 %, project 25 % (no presentation that semester).  Quizzes test knowledge that isn't in the notes ("unfriendly to non-CS switchers").  Midterm: mostly numeric fill-in, a mock paper is given, "novel and very detailed".  Lecturer at week 1: "don't worry about your grades, everyone will pass in this course".  Verdict: pass-safe, hard to score high.  An older post also warns against it ("避雷EE6405", Zane学长, 2024-06-03, not read).
+- **EE6102 (R7, AY2026-27 S1).**  Assignment: essay 20 %, given topic, no AI check.  Quiz 2: computer MCQ 30 %, 30 questions, mostly common sense.  "Everyone agrees it's a good course."  Final 50 %: past-paper fitting worked well; the lecturer releases "Revision AY 2026-S1.pdf" in the last lectures, which is "basically the exam focus — memorise it".  Lecturer still teaching, so R1's retirement claim has not happened yet.
+- **EE6111 (R7).**  Quiz 1 paper 20 % (fits past RedNote recollections); Quiz 2 paper 20 %, several paper versions, 2 calculation + 2 theory questions taken from PPT exercises; final 60 %, theory often past-paper originals, calculations similar to past years.  "The most comfortable course to revise."
+- **EE6427 (R7).**  Quiz 1 now computer-based 20 % (no past papers since the format changed, tricky multi-option MCQs); Quiz 2 20 % includes a DL model; final 60 % "gentler than previous years".
+- R7's author mostly watched lecture recordings, which confirms recordings exist for these courses.
+
+Post links:
+- R6 — <https://www.xiaohongshu.com/explore/6a1e497e0000000035033413>
+- R7 — <https://www.xiaohongshu.com/explore/6b106a4a000000002c036426>
