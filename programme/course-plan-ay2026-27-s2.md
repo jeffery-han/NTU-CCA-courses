@@ -44,11 +44,21 @@ All plans below have **no exam clash**.  Written finals in brackets; EE6405 and 
 | P5 | EE7207 + EE6405 + EE6222 | 23 Apr, 27 Apr | Previous Plan B; EE6222 reviews conflict |
 | P6 | P1 + EE6222 | 23 Apr ×2 (09:00 + 14:30), 27 Apr | Two finals on one day; not advised |
 
+## Check: are 7000-series courses "PhD courses" and hard? (2026-12-04)
+
+- **Official, partly true.**  The NTU graduate bulletin (AY2010-11, old) says EEE PhD candidates need at least 6 AU from the **7000/9000 series** and M.Eng. candidates at least 3 AU; the rest can come from "the 6000 series courses offered by the M.Sc. programmes" (<https://www3.ntu.edu.sg/oas2/nanyangbulletin/GNB1011/html/GS_prdc_CoE_EEE_req.html>).  So 7xxx is the research-student series.  No current page was found that restates this.
+- **But they are open to MSc CCA.**  EE7204, EE7207, EE7401 and EE7403 are listed as general electives in `curriculum.md`, and EE7207/EE7208/EE7403 appear on the programme-255 timetable.
+- **Difficulty depends on the course, not the number:**
+  - EE7207: 360 seats.  Students call it recommended for AI switchers: the first half is easy, the second half is a fitting risk, and "3 past papers + one PPT pass → 3.5" (S3, S7).  **Medium, not PhD-hard.**
+  - EE7403: students do call it "a PhD course", harder than EE6222, with a proof-heavy final (R3, S8).  **Hard.**
+  - EE7208: 90 seats, new, no exam, no reviews.  A small PhD-series course without an exam is likely paper-reading/project based.  **Treat as not-easy until week 1 shows otherwise.**
+- Effect on the plan: keep EE7207; P2 (adding EE7208) is now an unlikely upgrade; avoid EE7403.
+
 ## Recommendation (revised 2026-12-04, class times ignored)
 
 **Register P1: EE6009 + EE7207 + EE6405 + EE6483.**  Swapping EE6222 for EE6483 is safer for you: EE6483 has easy coursework, a group project and an open-book final, and it overlaps the EE6407 ML material you just studied.  Its catch is the 2-hour final's question volume, so drill speed.
 
-Go to 4 only through **P2**: check EE7208's assessment in week 1, then add it in add/drop if it is a light project/report course.  It adds no exam and is the closest fit to the career goal.
+Go to 4 only through **P2**: check EE7208's assessment in week 1, then add it in add/drop if it is a light project/report course.  It adds no exam and is the closest fit to the career goal, but as a new 7000-series course it is more likely research-style than light (see the check above), so plan on staying at 3.
 
 If you would rather have the strongest deep-learning base and accept more weekly work, take **P3** instead of P1.
 
