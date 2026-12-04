@@ -30,7 +30,22 @@ How the 4th course was chosen (must have no attendance and no clash with the 23 
 
 After S2: 9 of 10 courses done, **1 left** for Aug 2027 (or the Special Term).  Pick it by ease once that timetable is out.
 
-**Registration (GSCRS):** registration and add/drop run together, **Thu 7 Jan 2027 10:30 to Wed 20 Jan 2027 17:00**; no changes after it closes.  Source: NTU MSE "Semester 2 Courses" page, read 2026-12-04 (<https://www.ntu.edu.sg/mse/admissions/postgraduates/current-students/postgraduate-courses/semester-2-courses>).  GSCRS is NTU-wide, but this is an MSE page, so confirm the window on GSCRS or with EEE.  Classes start 11 Jan, so week 1 falls inside the window.
+**Registration (GSCRS), two rounds:**
+
+| Round | Who | When |
+|---|---|---|
+| 1 | existing students only (us, Aug 2026 intake) | **Wed 30 Dec 2026, 10:00–17:00, one day** |
+| 2 | new and existing students; also add/drop | Thu 7 Jan 2027 10:30 – Wed 20 Jan 2027 17:00 |
+
+Round 2 is official (NTU MSE "Semester 2 Courses" page, read 2026-12-04, <https://www.ntu.edu.sg/mse/admissions/postgraduates/current-students/postgraduate-courses/semester-2-courses>).  Round 1 is unofficial: it was quoted in the CCA WeChat group (30 Nov and 3 Dec 2026) from a registration email sent to Aug-intake students; confirm it in that NTU email.  S1 results come out 29 Dec.  EE6009 is not registered here: it is added to the timetable automatically once the internship application is approved (WeChat, unofficial).
+
+**Registering in round 1 (WeChat, unofficial):** registration is first come, first served.  EE6102 is the most contested: in S1 people sat 100–220 places down its waitlist.  EE6111 has no waitlist ("pure hand speed, closes when full").  So at 10:00 on 30 Dec add EE6102 first, then EE6111, then EE7207 and EE6010.  Keep a backup ready (EE6223 or EE6008) in case one is full.
+
+**WeChat intel on the four (2026-08 to 12-03, unofficial):**
+- EE6102: "all of it — assignment, quiz and final — is one day of study"; "0.1 of a course".
+- EE6111: "easy", "pure memorisation"; the lecturer hands out the question pool before the final, and the short answers are about 7–8 drawn from roughly 20; quiz easy.
+- EE7207: asked about on 30 Nov; nobody answered.
+- EE6010: only named in someone's plan; no review.
 
 ## Constraints
 
@@ -108,11 +123,13 @@ All three have no exam clash (checked).
 
 1. EE7208 assessment breakdown: check it in week 1 (no review exists anywhere).
 2. That lectures are recorded or slides suffice, and which quizzes must be sat in person (EE6405 mini quizzes, EE6483 and EE6497 quizzes); this matters only for the internship schedule.
-3. Confirm that EEE uses the same S2 GSCRS window as MSE (7–20 Jan 2027).
+3. Confirm the round-1 date (30 Dec, existing students) in the NTU registration email.
+4. Confirm EE6009 shows as approved; one WeChat question put the application deadline at 11 Dec 2026 (unconfirmed).
 
 ## Sources
 
 - Official: `timetable-ay2026-27-s2.md`, `curriculum.md`.
+- WeChat groups "CCA Msc 26-27 S1&S2" and "NTU EEE MSc 26 August", exported 2026-12-04 to `~/Projects/wechat-export-data/` (local only, not in this repo).
 - RedNote S1–S14 (compiled 2026-09-03) and R1–R5 (2026-12-04): `../ntu-eee-course-reviews-rednote.md`.
 - GitHub: <https://github.com/Wccurate/NTU_EE6497_Cheatsheets>, <https://github.com/503133214/ee6497-survey-template>, <https://github.com/yichatani/NTU_EE6497_83_Sheets>, <https://github.com/Dennis-JwWeng/NTU-EE7207-Peer-Tutoring>, <https://github.com/Wccurate/NTU_EE6483_Cheat_Sheet>, <https://github.com/bibuzhang-crypto/NTU_EEE_SPML>.
 - Web search (2026-12-04) found no reviews for EE6497, EE6285, EE6406 or EE7208.
