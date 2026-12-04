@@ -3,6 +3,19 @@
 Built 2026-12-04.  Times and exams: `timetable-ay2026-27-s2.md` (official, GSLink).  Rules: `curriculum.md`.
 Difficulty verdicts are **unofficial** student opinion (RedNote, GitHub); treat them as hints, not facts.
 
+## Decision (learner, 2026-12-04): W3
+
+**EE6009 + EE6102 + EE6111 + EE7207**, with no attendance-based course.
+
+| Course | Class (optional) | Final |
+|---|---|---|
+| EE6009 Graduate Professional Internship | – | none (pass/fail) |
+| EE6102 Cyber Security & Blockchain | Fri 18:30 | Fri 23 Apr 2027 14:30–17:30 |
+| EE7207 Neural Networks & Deep Learning | Thu 18:30 | Tue 27 Apr 2027 17:00–20:00 |
+| EE6111 5G Communication & Beyond | Tue 18:30 | Wed 5 May 2027 09:00–12:00 |
+
+Still to do: find the S2 registration and add/drop window (not found on an EEE page); keep the remaining 2 courses for the Special Term (EE6231 RL, EE6230 Multi-Robot) or Aug 2027.
+
 ## Constraints
 
 - Done in S1: EE6203, EE6204, EE6221, EE6407, which are the 4 specialized electives.  Every remaining course can be any elective.
