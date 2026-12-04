@@ -346,3 +346,14 @@ Post links:
 Post links:
 - R6 — <https://www.xiaohongshu.com/explore/6a1e497e0000000035033413>
 - R7 — <https://www.xiaohongshu.com/explore/6b106a4a000000002c036426>
+
+### Added 2026-12-04 (EE6008 check)
+
+| ID | Author / title | Date | Likes | Covers |
+|----|----------------|------|-------|--------|
+| R8 | 集光片羽 — "Ntu 6008详细介绍" (38 comments) | 2025-08-08 | 87 | EE6008 |
+
+- **EE6008 Collaborative R&D Project (R8).**  One semester, 3 AU, class **every Wednesday morning**.  Once you are allocated EE6008 you cannot also choose the dissertation.  Students rank projects; the office allocates by preference and opens a project only once it has enough people.  Groups of 3–5 (one year, 4 people put the same project first and the 4th was moved elsewhere).  Graded **pass / no pass only**; nobody failed in the two semesters before the post.  Workload depends entirely on the supervisor and teammates.  Not every supervisor meets weekly on Wednesday morning; some hand you to their PhD student.  Previous semester: some found it easy, some "a stressful whole semester but learned a lot".
+
+Post link:
+- R8 — <https://www.xiaohongshu.com/explore/6782246e0000000018010a6b>

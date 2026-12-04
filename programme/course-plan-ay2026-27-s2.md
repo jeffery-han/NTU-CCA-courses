@@ -3,22 +3,32 @@
 Built 2026-12-04.  Times and exams: `timetable-ay2026-27-s2.md` (official, GSLink).  Rules: `curriculum.md`.
 Difficulty verdicts are **unofficial** student opinion (RedNote, GitHub); treat them as hints, not facts.
 
-## Decision (learner, 2026-12-04): E3, all easy
+## Decision (learner, 2026-12-04): E4, four courses + internship
 
-The learner is doing an internship and wants everything as easy as possible; career fit is now the lowest priority.  So EE7207, the only medium-difficulty course in W3, is replaced by EE6010.
+The learner is interning and wants everything easy.  They chose 4 courses + EE6009 (the 5-course maximum) now, so the last semester has just 1 course, leaving time for job hunting and travel.  Career fit is the lowest priority.
 
-**EE6009 + EE6102 + EE6111 + EE6010**: all easy to pass, no attendance-based course, no exam clash.
+**EE6009 + EE6102 + EE6111 + EE6010 + EE7207**: no exam clash, no attendance-based course, and the finals are spread out (23 Apr, 27 Apr, 3 May, 5 May).
 
-| Course | Class (optional) | Final | Why easy (unofficial) |
+| Course | Class (optional) | Final | Why (unofficial) |
 |---|---|---|---|
 | EE6009 Graduate Professional Internship | – | none (pass/fail) | – |
-| EE6102 Cyber Security & Blockchain | Fri 18:30 | Fri 23 Apr 2027 14:30–17:30 | Common-sense MCQ quiz, essay with no AI check, a revision PDF from the lecturer (R7) |
-| EE6010 Project Mgmt & Technopreneurship | Mon 18:30 | Mon 3 May 2027 13:00–15:00 (2 h) | Essay (AI use reportedly OK) + group report + MCQ/short-answer final "like IELTS"; 0–1 day of revision.  Hard to score high; no official past papers (S1, S2) |
-| EE6111 5G Communication & Beyond | Tue 18:30 | Wed 5 May 2027 09:00–12:00 | Quizzes reuse PPT exercises; final reuses past papers, "most comfortable to revise" (R7); 2 paper quizzes on campus |
+| EE6102 Cyber Security & Blockchain | Fri 18:30 | Fri 23 Apr 2027 14:30–17:30 | Easy: common-sense MCQ quiz, essay with no AI check, revision PDF from the lecturer (R7) |
+| EE7207 Neural Networks & Deep Learning | Thu 18:30 | Tue 27 Apr 2027 17:00–20:00 | The only medium course.  Mao Kezhi's half is clean, and 3 past papers on GitHub reportedly get you to 3.5; quizzes are concept Q&A (S3, S7, R5); one reviewer got an A (R6) |
+| EE6010 Project Mgmt & Technopreneurship | Mon 18:30 | Mon 3 May 2027 13:00–15:00 | Easy to pass: essay + group report + "IELTS-like" MCQ/short-answer final, 0–1 day revision; hard to score high (S1, S2) |
+| EE6111 5G Communication & Beyond | Tue 18:30 | Wed 5 May 2027 09:00–12:00 | Easy: quizzes reuse PPT exercises, final reuses past papers (R7); 2 paper quizzes on campus |
 
-Trade-off: taking 3 now leaves 2 courses for later (Special Term or Aug 2027).  The previous choice (W3, with EE7207) is kept below for reference.
+How the 4th course was chosen (must have no attendance and no clash with the 23 Apr / 3 May / 5 May finals):
 
-Still to do: find the S2 registration and add/drop window (not found on an EEE page).  For the remaining 2 courses (Special Term or Aug 2027), pick by ease again once those timetables are published.
+| Option | Final | Verdict |
+|---|---|---|
+| **EE7207** | Tue 27 Apr | **Chosen.**  Medium but well documented (past papers on GitHub), and its final falls in a free gap |
+| EE6223 Computer Control Networks | Thu 6 May 09:00, the day after EE6111 | Part 1 easy (lecturer gives the scope); Part 2 graph/control-theory math, "couldn't understand a word" (S2) |
+| EE6222 Machine Vision | Fri 23 Apr 09:00, the same day as EE6102 | No attendance, lenient marking, but reviews conflict on difficulty (R2 vs R3) |
+| EE6008 Collaborative R&D Project | none (pass/fail) | **Weekly Wednesday-morning sessions**, groups of 3–5 assigned, workload depends on supervisor and team, "stressful" for some (R8).  Clashes with an internship |
+| EE6405 NLP | none | 8 in-class quizzes (R6): attendance-based |
+| EE6483 AI & Data Mining | Fri 23 Apr 14:30 | Same exam time as EE6102 |
+
+After S2: 9 of 10 courses done, **1 left** for Aug 2027 (or the Special Term).  Pick it by ease once that timetable is out.  Still to do: find the S2 registration and add/drop window on GSLink (not found on an EEE page).
 
 ## Constraints
 
