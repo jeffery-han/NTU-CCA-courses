@@ -296,3 +296,36 @@ courses — near-zero ongoing pressure, online quizzes.
 - S12 — <https://www.xiaohongshu.com/explore/68623031000000002203f8ba>
 - S13 — <https://www.xiaohongshu.com/explore/67721d4200000000140234aa>
 - S14 — <https://www.xiaohongshu.com/explore/667bee79000000001d01b2e4>
+
+---
+
+## Update 2026-12-04: semester-2 elective gaps (R1–R5)
+
+Searched for the AY2026-27 S2 course plan (`programme/course-plan-ay2026-27-s2.md`).  Same caveat: unofficial, subjective.
+**EE7208 (Foundation Models): no post found** under "EE7208", "NTU EE7208" or "foundation models"; it appears to be new.
+
+| ID | Author / title | Date | Likes | Covers |
+|----|----------------|------|-------|--------|
+| R1 | 奋斗有我！ — "NTU EEE 25-26 Sem2 Final 总结" | 2026-05-13 | 35 | EE6407, EE6102, EE6285, EE6129 |
+| R2 | 水平试车间短跑goat — "NTU EEE SPML AY25 Sem2课程测评" | 2026-06-03 | 39 (12 comments) | EE6222, EE6403/EE6427, EE6497 |
+| R3 | 骷萝 — "NTU EEE学院 课程测评 & 选课推荐 偏CS方向" (11 images) | 2026-05-09 | 116 | EE6407, EE6427, EE6221, EE6402, EE6204, EE6222, EE7403, EE6483, EE6497, EE6111 |
+| R4 | 卡卡卡卡卡皮巴拉 — "NTU EE6406测评（内含quiz范围）" | 2026-06-03 | 85 | EE6406 |
+| R5 | 梵高先生不姓梵 — "NTU EE7207 两次quiz" (account also advertises exam materials) | edited 2026-07-09 | 99 | EE7207 quizzes |
+
+- **EE6497 Pattern Recognition & Deep Learning (Tay Wee Peng).**  First half probability/statistics (distributions, EM, sampling), second half basic deep learning; easy if you have done DL projects (R2).  Assessment (R3): final 60 % open-book + 2 quizzes × 10 % (on computer, in person) + 2 homework × 5 % + assignment 5 % + **attendance 5 %**.  Online sign-in in class, "though it can be done remotely" (R2).  Final needs real understanding; **past-paper fitting "has zero effect"**; few free marks; grading OK; ≥ 2 days revision (R2).  R3: difficulty 3/5, usefulness 5/5, "lots of weekly tasks, worth little each".
+- **EE6406 Analytic & Ensemble ML (Lin + Toh, then Simon).**  Part 1: data preprocessing, linear parameter equations, under/over-determined systems, classification, penalised learning; Part 2: ensemble learning, bagging, boosting (GB, LightGBM, EFB).  **Three quizzes**; closed-book 3 h final with derivation questions, "felt I didn't understand".  Recommend 4/5, "final not simple, too many quizzes", grading OK (R4).  Quiz and final draw on the book *Analytic Learning Methods for Pattern Recognition*.
+- **EE6285 Computational Intelligence (Su Rong).**  Part 1 fuzzy logic: "pure math", many definitions and theorems, fine once learned; prepare Quiz 1 well.  Part 2 neural networks: very easy; Q3 has a fixed type; later part trending to simple CNN calculations (R1).
+- **EE6222 Machine Vision (Jiang, then an A*STAR lecturer).**  *Conflict.*  R2 (S2 2025-26): weeks 1–9 traditional CV + CNN/transformer basics, report + one quiz (no lockdown), little time; Part 2 asks one question on a random PPT pipeline; generous grading, Jiang marks key points, 1–2 days revision; **no attendance all semester** (author's reply in comments).  R3: difficulty 5/5, final 60 % + quiz 10 % + 2 assignments × 15 %; questions "getting more creative", fitting past papers risky, grind the PPT; Part 2 memory-heavy.  Both agree: quiz easy, grading lenient.
+- **EE7403** is harder than EE6222 (quiz harder, final proof-heavy, fitting risky) (R3).
+- **EE6427 Video.**  R2: light if paired with EE6403; 1 cheat sheet + 1 assignment + 1 quiz; Part 2 deep-learning architecture calculations + random PPT pipeline.  R3: difficulty 4/5, usefulness 4/5, final 60 % + quiz 20 % + assignment 20 %, needs memorising lots of DL content, calculations fixed.
+- **EE6483 AI & Data Mining.**  R3: difficulty 3/5 ("brain and stamina test"), usefulness 5/5; final 60 % open-book (one A4 sheet) + quiz 10 % + homework 2 × 5 % + group project 20 %; 2 h with so many step-by-step questions "nobody finishes".
+- **EE7207 NN & DL.**  Two quizzes, mostly conceptual Q&A; answer only the key points or you will not finish; Quiz 1 in week 3 (R5).
+- **EE6102 Cyber Security & Blockchain.**  Do every calculation type first (RSA, DH need real study; the rest trivial); paper has many essay questions even though calculations are said to be 70 %; review PPT from the lecturer.  Poster said the lecturer was retiring (R1, May 2026), but GSLink still lists Assoc Prof Siyal for Jan 2027.
+- **EE6111 5G.**  Quiz medium; final changed format this year, more short-answer memorisation; S1 and S2 versions differ (R3).
+
+Post links:
+- R1 — <https://www.xiaohongshu.com/explore/6a03ee7d0000000006037462>
+- R2 — <https://www.xiaohongshu.com/explore/6a1f99e6000000000702130c>
+- R3 — <https://www.xiaohongshu.com/explore/69fedc00000000001a02dbca>
+- R4 — <https://www.xiaohongshu.com/explore/6a00d7fe000000000702bf8b>
+- R5 — <https://www.xiaohongshu.com/explore/69608cfc00000000220337a8>

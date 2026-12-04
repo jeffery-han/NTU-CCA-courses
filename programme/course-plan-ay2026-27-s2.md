@@ -16,14 +16,14 @@ Difficulty verdicts are **unofficial** student opinion (RedNote, GitHub); treat 
 | Course | Class | Exam | Career fit | Pass difficulty (unofficial) | Evidence |
 |---|---|---|---|---|---|
 | EE7207 Neural Networks & Deep Learning | Thu eve | Tue 27 Apr 17:00 | ★★★ | Medium.  Weeks 1–7 (Mao Kezhi, also taught the EE6407 ML half) are clean, and the exam has ~1 past + 1 modified question from them.  The second half is a fitting risk (question types change yearly).  "3 past papers + one PPT pass → 3.5" | RedNote S3, S7; 3 past papers in GitHub `Dennis-JwWeng/NTU-EE7207-Peer-Tutoring` |
-| EE7208 Advances in Foundation Models | Tue eve | **none** | ★★★ (VLA / LLM training is the career core) | **Unknown**: a new course with no reviews found.  No final exam, so likely project/report heavy | official timetable only; *RedNote search pending (login)* |
+| EE7208 Advances in Foundation Models | Tue eve | **none** | ★★★ (VLA / LLM training is the career core) | **Unknown**: no review exists on RedNote, GitHub or the web (searched 2026-12-04); likely a new course.  No final exam, so likely project/report heavy | official timetable only |
 | EE6405 Natural Language Processing | Fri 19:00–20:50 | **none** | ★★ (transformers, LLM basics) | Easy.  Per-lecture mini quizzes + coursework; "can't really fail" | RedNote S4 |
-| EE6222 Machine Vision | Wed eve | Fri 23 Apr 09:00 | ★★ (robot perception) | Medium-easy.  Quiz is concept-only; Jiang draws a narrow exam scope; needs signals + probability | RedNote S5, S8; cheat sheets in `bibuzhang-crypto/NTU_EEE_SPML` |
-| EE6497 Pattern Recognition & Deep Learning ☀ | Tue 09:30 | Fri 30 Apr 09:00 (2 h) | ★★★ | Medium.  Topics: Bayes, EM/GMM, HMM, MCMC, NN/CNN.  Quiz 1 + Quiz 2 + **open-book** final (cheat sheets on GitHub) + a group survey report (≥ 2 IEEE pages per member) | GitHub `Wccurate/NTU_EE6497_Cheatsheets`, `503133214/ee6497-survey-template`; *RedNote pending* |
-| EE6483 AI & Data Mining | Thu eve (A) / Thu 09:30 ☀ (B) | Fri 23 Apr 14:30 (2 h) | ★★ | Easy coursework; the 2-hour half-open-book final has brutal question volume | RedNote S4, S5, S11 |
-| EE6427 Video Analysis & Processing | Wed eve | Mon 26 Apr 13:00 | ★★ (neural nets + transformers) | Needs real time; great lecturer, curved | RedNote S1, S2 |
-| EE6406 Analytic & Ensemble ML | Thu eve | Thu 29 Apr 13:00 | ★★ | No reviews found | *RedNote pending* |
-| EE6285 Computational Intelligence ☀ | Thu 13:30 | Thu 29 Apr 13:00 | ★ (fuzzy / NN / GA; overlaps EE6407) | No reviews found; Prof Su Rong | *RedNote pending* |
+| EE6222 Machine Vision | Wed eve | Fri 23 Apr 09:00 | ★★ (robot perception) | Medium; **reviews conflict**.  All agree the quiz is easy, grading is lenient and there is no attendance.  One 2025-26 poster says 1–2 days of revision with Jiang's key points; another rates it 5/5 hard, with questions "getting more creative" and fitting past papers risky | RedNote S5, S8, R2, R3; cheat sheets in `bibuzhang-crypto/NTU_EEE_SPML` |
+| EE6497 Pattern Recognition & Deep Learning ☀ | Tue 09:30 | Fri 30 Apr 09:00 (2 h) | ★★★ | Medium, **not "easy"**.  Many small graded tasks (2 quizzes, 2 homeworks, 1 assignment/survey report, 5 % attendance by online sign-in, reportedly doable remotely).  Open-book final, but past papers "have zero effect", so you need real understanding.  Easy if you've done DL projects | R2, R3; GitHub `Wccurate/NTU_EE6497_Cheatsheets`, `503133214/ee6497-survey-template` |
+| EE6483 AI & Data Mining | Thu eve (A) / Thu 09:30 ☀ (B) | Fri 23 Apr 14:30 (2 h) | ★★ | Easy coursework + group project; the 2-hour open-book final has so many questions that "nobody finishes" | RedNote S4, S5, S11, R3 |
+| EE6427 Video Analysis & Processing | Wed eve | Mon 26 Apr 13:00 | ★★ (neural nets + transformers) | Medium; mixed: "light" (R2) vs difficulty 4/5 with lots of DL to memorise (R3) | RedNote S1, S2, R2, R3 |
+| EE6406 Analytic & Ensemble ML | Thu eve | Thu 29 Apr 13:00 | ★★ | **Not easy**: 3 quizzes, closed-book 3 h final with derivation questions, "felt I didn't understand" | R4 |
+| EE6285 Computational Intelligence ☀ | Thu 13:30 | Thu 29 Apr 13:00 | ★ (fuzzy / NN / GA; overlaps EE6407) | Medium: the fuzzy-logic half is definition-heavy "pure math"; the NN half is easy (fixed question type, simple CNN calculations); Prof Su Rong | R1 |
 | EE6223 Computer Control Networks | Tue eve | Thu 6 May 09:00 | ★ (control networking) | Part 1 easy (Shao draws scope); Part 2 graph/control math is hard | RedNote S2 |
 | EE6102 Cyber Security & Blockchain | Fri eve | Fri 23 Apr 14:30 | ✗ | Easy ("strongly recommended" water course) | RedNote S1, S4 |
 | EE6010 Project Mgmt & Technopreneurship | Mon eve | Mon 3 May 13:00 | ✗ | Easy to pass, hard to score high | RedNote S1, S2 |
@@ -52,7 +52,13 @@ EE6009 + **EE6497 + EE7207 + EE7208 + EE6405**
 **Plan D: 4 courses, swap vision for data mining ☀**
 EE6009 + EE7207 + EE7208 + EE6405 + **EE6483 Group B** (Thu morning; Group A clashes with EE7207).
 
-Default pick if the internship is strictly daytime: **Plan B now, upgrade to Plan A** once EE7208's assessment is known (ask at the first lecture, or from RedNote).
+## Recommendation (after the RedNote check, 2026-12-04)
+
+No 4-course plan meets the "all easy" rule: EE7208 has no reviews at all, EE6222's reviews conflict, and EE6497 has too many graded tasks to count as easy.
+
+**Register Plan B: EE6009 + EE7207 + EE6405 + EE6222.**  Then, in week 1, sit in on EE7208 (Tuesday evening, no clash) and read its assessment breakdown.  If it turns out to be a light project/report course, add it during the add/drop period (Plan A); otherwise stay at 3.  The S2 add/drop dates were not found; confirm them on GSLink before week 1.
+
+If you can spare Tuesday mornings (EE6497 sign-in is reportedly doable remotely), a career-heavier 3-course alternative is EE6009 + **EE7207 + EE6497 + EE6405**.  EE6497 and EE7207 overlap, but EE6497 brings more weekly work.
 
 ## Remaining after S2
 
@@ -61,13 +67,13 @@ Default pick if the internship is strictly daytime: **Plan B now, upgrade to Pla
 
 ## Open checks
 
-1. RedNote reviews for EE7208, EE6497, EE6406, EE6285: search was blocked by the login wall on 2026-12-04.
+1. EE7208 assessment breakdown: check it in week 1 (no review exists anywhere).
 2. Whether the internship really blocks daytime, and whether lectures are recorded (unverified).
-3. Registration dates for S2 (not found on an EEE page; MAE's page lists S1 dates only).
+3. Registration and add/drop dates for S2 (not found on an EEE page; MAE's page lists S1 dates only).
 
 ## Sources
 
 - Official: `timetable-ay2026-27-s2.md`, `curriculum.md`.
-- RedNote S1–S14: `../ntu-eee-course-reviews-rednote.md` (compiled 2026-09-03).
+- RedNote S1–S14 (compiled 2026-09-03) and R1–R5 (2026-12-04): `../ntu-eee-course-reviews-rednote.md`.
 - GitHub: <https://github.com/Wccurate/NTU_EE6497_Cheatsheets>, <https://github.com/503133214/ee6497-survey-template>, <https://github.com/yichatani/NTU_EE6497_83_Sheets>, <https://github.com/Dennis-JwWeng/NTU-EE7207-Peer-Tutoring>, <https://github.com/Wccurate/NTU_EE6483_Cheat_Sheet>, <https://github.com/bibuzhang-crypto/NTU_EEE_SPML>.
 - Web search (2026-12-04) found no reviews for EE6497, EE6285, EE6406 or EE7208.
