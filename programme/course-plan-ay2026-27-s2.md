@@ -28,7 +28,9 @@ How the 4th course was chosen (must have no attendance and no clash with the 23 
 | EE6405 NLP | none | 8 in-class quizzes (R6): attendance-based |
 | EE6483 AI & Data Mining | Fri 23 Apr 14:30 | Same exam time as EE6102 |
 
-After S2: 9 of 10 courses done, **1 left** for Aug 2027 (or the Special Term).  Pick it by ease once that timetable is out.  Still to do: find the S2 registration and add/drop window on GSLink (not found on an EEE page).
+After S2: 9 of 10 courses done, **1 left** for Aug 2027 (or the Special Term).  Pick it by ease once that timetable is out.
+
+**Registration (GSCRS):** registration and add/drop run together, **Thu 7 Jan 2027 10:30 to Wed 20 Jan 2027 17:00**; no changes after it closes.  Source: NTU MSE "Semester 2 Courses" page, read 2026-12-04 (<https://www.ntu.edu.sg/mse/admissions/postgraduates/current-students/postgraduate-courses/semester-2-courses>).  GSCRS is NTU-wide, but this is an MSE page, so confirm the window on GSCRS or with EEE.  Classes start 11 Jan, so week 1 falls inside the window.
 
 ## Constraints
 
@@ -106,7 +108,7 @@ All three have no exam clash (checked).
 
 1. EE7208 assessment breakdown: check it in week 1 (no review exists anywhere).
 2. That lectures are recorded or slides suffice, and which quizzes must be sat in person (EE6405 mini quizzes, EE6483 and EE6497 quizzes); this matters only for the internship schedule.
-3. Registration and add/drop dates for S2 (not found on an EEE page; MAE's page lists S1 dates only).
+3. Confirm that EEE uses the same S2 GSCRS window as MSE (7–20 Jan 2027).
 
 ## Sources
 
