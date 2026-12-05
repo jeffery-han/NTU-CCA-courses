@@ -8,14 +8,44 @@ This file holds the rules that apply to every task.  Task-specific rules are in 
 |---|---|
 | Anything in a course | that course's `STATUS.md` (current state; under 100 lines) |
 | Write or edit `notes/*.tex` | `docs/notes-style.md` |
-| Build or edit an HTML lesson, primer or mock | `docs/html-lessons.md` |
+| Build or edit an HTML lesson, primer or mock | the `quiz-prep` skill's `references/html-pages.md`, then `docs/toolkit-overrides.md` |
 | A message starting `/update` or `/synthesize` | `docs/shortcuts.md` |
-| Quiz or exam preparation: primer, mock, grading, mistake review | `docs/quiz-prep.md` (the `quiz-prep` skill points to the same file) |
-| Before handing over any page that has an answer key | run `sh docs/run-checkers.sh EE-XXXX` |
+| Quiz or exam preparation: primer, mock, grading, mistake review | the `quiz-prep` skill, then `docs/toolkit-overrides.md` |
+| Before handing over any page that has an answer key | run the checkers (`docs/toolkit-overrides.md` "Checkers") |
+| The learner asks to add or change a workflow instruction | "Workflow skills" below |
 | "When did X change?" / an old path | that course's `LOG.md` (history; search it, do not read it whole) |
 | Programme curriculum, course choice, semester timetable | `programme/` (`curriculum.md`, `timetable-ayYYYY-YY-sN.md`; refresh from GSLink, programme 255) |
 
-Use one workflow for practice material: `docs/quiz-prep.md`.  The `course-assessment` skill (JSON question bank in `assessment/`) and the `self-study` skill (notes bank in `output/self-studying/`) are separate tools with their own folders; use them only when the learner names them, or to maintain pages they already built (`EE-6204/assessment/`, `EE-6221/output/self-studying/`).  For NTULearn use `ntulearn-browser` to sync and `ntulearn` to query what is already local; for RedNote use `rednote`.
+Use one workflow for practice material: the `quiz-prep` skill.  The `course-assessment` skill (JSON question bank in `assessment/`) and the `self-study` skill (notes bank in `output/self-studying/`) are separate tools with their own folders; use them only when the learner names them, or to maintain pages they already built (`EE-6204/assessment/`, `EE-6221/output/self-studying/`).  For NTULearn use `ntulearn-browser` to sync and `ntulearn` to query what is already local; for RedNote use `rednote`.
+
+## Workflow skills
+
+The workflow instructions live in the public toolkit `~/Projects/STEM-student-toolkit` (GitHub `jeffery-han/STEM-student-toolkit`), one git submodule per pack.  There is no other copy: this repository keeps only `docs/toolkit-overrides.md`.
+
+| Skill | Source under `~/Projects/STEM-student-toolkit/packs/` | Linked from |
+|---|---|---|
+| `quiz-prep`, `rednote` | `quiz-prep/skills/<skill>/` | `~/.claude/skills/`, `~/.agents/skills/` |
+| `course-assessment` | `quiz-test-prep/skills/course-assessment/` | `.claude/skills/` here |
+| `self-study` | `self-studying/skills/self-study/` | `.claude/skills/` here |
+
+The links are symlinks, so an edit in the toolkit takes effect at once.
+
+When the learner asks to add or change an instruction ("add this to the instructions", "remember this rule for pages"):
+
+1. Decide where it belongs.  A rule that would help any student goes into the toolkit skill: process in `SKILL.md`, page rules in `references/html-pages.md` (or the pack's equivalent).  Anything tied to NTU, a course code, a file here or this machine goes into `docs/toolkit-overrides.md`.  A rule for every task in this workspace goes into this file.
+2. A toolkit rule is written generally: no course codes, names, course material or past papers (a course only as a labelled example), and it follows the pack's own `AGENTS.md`.  Keep the failure it records in one clause.
+3. Publish it in the same task, on `main` (the learner asked for direct pushes in the toolkit repositories too):
+
+   ```sh
+   P=~/Projects/STEM-student-toolkit/packs/<pack>     # quiz-prep, quiz-test-prep or self-studying
+   git -C "$P" pull --ff-only origin main            # before editing
+   # ...edit...
+   git -C "$P" commit -am "<rule and the failure it fixes>" && git -C "$P" push origin main
+   cd ~/Projects/STEM-student-toolkit && git pull --ff-only origin main
+   git add packs/<pack> && git commit -m "Update <pack>: <rule>" && git push origin main
+   ```
+
+4. Tell the learner which file got the rule and the pushed commit.
 
 ## Course layout
 
@@ -26,7 +56,7 @@ EE-XXXX/
   index.html     # launcher linking every HTML page (Safari needs it)
   resources/     # supplied material: slides, readings, transcripts-raw/, public archive
   notes/         # beginner-notes.tex, notes.tex and their PDFs
-  quizzes/       # one folder per assessment: quiz-01/, quiz-02/, final/ (see docs/quiz-prep.md)
+  quizzes/       # one folder per assessment: quiz-01/, quiz-02/, final/ (see the quiz-prep skill)
     final/       #   final-intel.md, pages, keys, checkers, final-pages/, quiz-assets/, attempts/
   tests/         # past exam papers (final papers are git-ignored: NTU-only)
   assignments/  projects/  figures/

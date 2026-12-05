@@ -42,7 +42,7 @@ Robotics and Intelligent Sensors.  Part 1: manipulator kinematics, robot control
 
 ## Study pages
 
-Open from `index.html`.  All are unofficial practice.  Each assessment has its own folder under `quizzes/` (`quiz-01/`, `quiz-02/`, `final/`) holding its pages, keys, checkers, intel, page images, its own `quiz-assets/` (KaTeX + figures) and `attempts/`; rule in `docs/quiz-prep.md` "Folder layout".
+Open from `index.html`.  All are unofficial practice.  Each assessment has its own folder under `quizzes/` (`quiz-01/`, `quiz-02/`, `final/`) holding its pages, keys, checkers, intel, page images, its own `quiz-assets/` (KaTeX + figures) and `attempts/`; rule in the `quiz-prep` skill "Folder layout".
 
 - Quiz 1 (`quizzes/quiz-01/`): `quiz-01-mock-01.html` … `-05.html` with keys in the matching `.md` (checker for 05: `quiz-01-mock-05-check.py`); `quiz-01-mock-02-q1-visual-answer.html` (interactive walkthrough); `quiz-01-stretch-01.html`; `quiz-01-tutor-kinematics-mock.html`; intel `quiz-01-intel.md`.  Marked attempts: `quiz-01-mock-0{1,2,5}-attempt-*-marked.md`, scans in `attempts/`.
 - Part 2 teaching: `output/self-studying/beginner-notes-quiz-2.html` (full lessons for Lec 1–4), `beginner-notes.html` (Quiz 1 topics), `review-page.html`.  Built from `output/self-studying/notes-bank.json` by `build-beginner.py`; validate with `node output/self-studying/check-visual-lessons.cjs`.  Never rebuild with `--mode both`.
